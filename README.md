@@ -1,1 +1,1 @@
-# AayatGameStore
+A game storefront and repository created by Aayat, an aspiring 11-year-old developer experimenting with AI tools. Built to showcase her creativity, learn coding concepts, and track her game development journey!

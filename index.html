@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoorQuest — Learn Islam the Fun Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=73">
+  <link rel="stylesheet" href="scenery-places.css?v=51">
+</head>
+<body class="opening-active">
+
+  <!-- Opening splash -->
+  <div class="opening-splash opening-splash--in" id="openingSplash" role="dialog" aria-modal="true" aria-label="Welcome" tabindex="-1">
+    <div class="opening-splash__sky" aria-hidden="true">
+      <div class="opening-sun"></div>
+      <div class="opening-cloud opening-cloud--1"></div>
+      <div class="opening-cloud opening-cloud--2"></div>
+      <div class="opening-cloud opening-cloud--3"></div>
+      <div class="opening-rainbow"></div>
+      <span class="opening-shape opening-shape--spark opening-float opening-float--1"></span>
+      <span class="opening-shape opening-shape--moon opening-float opening-float--2"></span>
+      <span class="opening-shape opening-shape--star opening-float opening-float--3"></span>
+      <span class="opening-shape opening-shape--spark opening-float opening-float--4"></span>
+      <span class="opening-shape opening-shape--star opening-float opening-float--5"></span>
+      <span class="opening-shape opening-shape--star opening-float opening-float--6"></span>
+      <span class="opening-shape opening-shape--heart opening-float opening-float--7"></span>
+      <span class="opening-shape opening-shape--spark opening-float opening-float--8"></span>
+      <div class="opening-hills"></div>
+    </div>
+    <div class="opening-splash__inner">
+      <div class="opening-card">
+        <p class="opening-logo" aria-hidden="true">
+          <span class="opening-logo__star opening-logo__star--left"></span>
+          NoorQuest
+          <span class="opening-logo__star opening-logo__star--right"></span>
+        </p>
+        <div class="opening-mascot-stage">
+          <div class="opening-mascot-podium"></div>
+          <div class="opening-mascot-wrap">
+            <div class="opening-mascot mascot mascot--large mascot--celebrate mascot--idle" id="openingMascot" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="opening-arabic" aria-hidden="true">ٱلسَّلَامُ عَلَيْكُمْ</p>
+        <h1 class="opening-greeting" id="openingGreeting">Assalam o Alaikum!</h1>
+        <p class="opening-sub" data-i18n="opening.welcome">Welcome to NoorQuest</p>
+        <button type="button" class="opening-continue-btn" id="openingContinueBtn" data-i18n="opening.tap">Tap to continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Stats Bar -->
+  <header class="top-bar" id="topBar">
+    <div class="top-bar-actions top-bar-actions--right">
+      <button class="badges-btn" id="badgesBtn" type="button" data-i18n-title="badges.open" title="Your badges" aria-label="Your badges"></button>
+      <button class="language-badge" id="languageBadge" type="button" aria-label="Language" title="Language">🇬🇧</button>
+    </div>
+    <div class="top-bar-actions top-bar-actions--left">
+      <button class="settings-btn" id="settingsBtn" type="button" aria-label="Open settings" title="Settings"></button>
+      <button class="rewards-btn" id="rewardsBtn" type="button" data-i18n-title="rewards.open" title="Rewards shop" aria-label="Rewards shop"></button>
+    </div>
+    <div class="top-bar-stats">
+    <div class="stat stat-pill streak-stat" title="Day streak">
+      <span class="stat-graphic stat-graphic--fire" aria-hidden="true">
+        <svg viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 34c6-4 10-8.5 10-15.5C26 11 22 6 16 2 10 6 6 11 6 18.5 6 25.5 10 30 16 34z" fill="url(#fireOuter)"/>
+          <path d="M16 30c3.5-2.5 6-5.5 6-10.5 0-4-2.5-7-6-9.5-3.5 2.5-6 5.5-6 9.5 0 5 2.5 8 6 10.5z" fill="url(#fireInner)"/>
+          <path d="M16 24c1.8-1.2 3-3 3-5.8 0-2.2-1.2-4-3-5.2-1.8 1.2-3 3-3 5.2 0 2.8 1.2 4.6 3 5.8z" fill="#fff8dc" opacity=".95"/>
+          <defs>
+            <linearGradient id="fireOuter" x1="16" y1="2" x2="16" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffb347"/><stop offset=".5" stop-color="#ff7b00"/><stop offset="1" stop-color="#e65100"/>
+            </linearGradient>
+            <linearGradient id="fireInner" x1="16" y1="10" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffe066"/><stop offset="1" stop-color="#ff9600"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="stat-value" id="streakCount">0</span>
+    </div>
+    <div class="stat stat-pill xp-stat" title="Total XP">
+      <span class="stat-graphic stat-graphic--star" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2l4.2 9.5 10.3 1.1-7.7 6.8 2.3 10.1L16 24.5 6.9 29.5l2.3-10.1-7.7-6.8 10.3-1.1L16 2z" fill="url(#starMain)" stroke="#e6a800" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M16 7l2.8 6.4 7 0.8-5.2 4.6 1.5 6.8L16 21l-6.1 4.6 1.5-6.8-5.2-4.6 7-0.8L16 7z" fill="url(#starShine)" opacity=".85"/>
+          <circle cx="12" cy="11" r="2" fill="#fff" opacity=".45"/>
+          <defs>
+            <linearGradient id="starMain" x1="8" y1="2" x2="24" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffe566"/><stop offset=".45" stop-color="#ffc800"/><stop offset="1" stop-color="#f5a300"/>
+            </linearGradient>
+            <linearGradient id="starShine" x1="16" y1="7" x2="16" y2="21" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff9c4"/><stop offset="1" stop-color="#ffd54f"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="stat-value" id="xpCount">0</span>
+    </div>
+    <div class="stat stat-pill hearts-stat" title="Hearts remaining">
+      <span class="stat-graphic stat-graphic--heart" aria-hidden="true">
+        <svg viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 28.5S2 20 2 11.5C2 6.5 6 3 10.2 3c2.8 0 5.4 1.4 5.8 3.6C16.6 4.4 19.2 3 22 3 26.2 3 30 6.5 30 11.5 30 20 16 28.5 16 28.5z" fill="url(#heartMain)" stroke="#c62828" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M10 8c-2.5 0-4.5 1.8-4.5 4.2 0 5.2 10.5 11.8 10.5 11.8S26 17.4 26 12.2C26 9.8 24 8 21.5 8c-2 0-3.8 1-5.5 2.8C14.3 9 12.5 8 10 8z" fill="url(#heartShine)" opacity=".35"/>
+          <ellipse cx="11" cy="10" rx="3" ry="2.5" fill="#fff" opacity=".35" transform="rotate(-25 11 10)"/>
+          <defs>
+            <linearGradient id="heartMain" x1="16" y1="3" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ff6b6b"/><stop offset=".5" stop-color="#ff4b4b"/><stop offset="1" stop-color="#e53935"/>
+            </linearGradient>
+            <linearGradient id="heartShine" x1="16" y1="8" x2="16" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff"/><stop offset="1" stop-color="#ff8a80"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="stat-value" id="heartsCount">5</span>
+    </div>
+    </div>
+  </header>
+
+  <!-- HOME: Learning Path -->
+  <main class="screen" id="homeScreen">
+    <div class="home-top">
+      <div class="mascot-banner mascot-banner--compact">
+        <div class="mascot mascot--large mascot--idle" id="homeMascot" aria-hidden="true"></div>
+        <div class="speech-bubble" id="homeSpeech">Assalamu Alaikum! Ready to learn today?</div>
+      </div>
+      <div class="names-progress" id="namesProgress"></div>
+    </div>
+
+    <div class="learning-path" id="learningPath"></div>
+  </main>
+
+  <!-- STORY: Interactive Islamic Stories -->
+  <main class="screen" id="storyScreen">
+    <div class="lesson-top story-top">
+      <button class="back-btn" id="storyBackBtn" aria-label="Go back"></button>
+      <div class="lesson-progress-wrap">
+        <div class="lesson-progress-bar">
+          <div class="lesson-progress-fill story-progress-fill" id="storyProgress"></div>
+        </div>
+      </div>
+      <div class="lesson-hearts" id="storyHearts" aria-label="Hearts remaining"></div>
+    </div>
+
+    <div class="story-player">
+      <div class="story-toolbar">
+        <button class="voice-toggle" id="voiceToggle" type="button" aria-pressed="false" title="Voice off — tap to hear the story"></button>
+        <button class="story-replay-btn" id="storyReplayBtn" type="button" data-i18n-title="story.replay" title="Hear this part again" data-i18n="story.replay">Replay</button>
+      </div>
+      <p class="story-chapter" id="storyTitle"></p>
+      <div class="story-body" id="storyBody"></div>
+      <div class="exercise-feedback" id="storyFeedback" hidden></div>
+      <div class="lesson-action-bar lesson-action-bar--story">
+        <button class="check-btn" id="storyCheckBtn" hidden disabled data-i18n="story.check">Check</button>
+        <button class="continue-btn" id="storyContinueBtn" data-i18n="story.start">Start Story</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LESSON: Exercise Screen -->
+  <main class="screen" id="lessonScreen">
+    <div class="lesson-top">
+      <button class="back-btn" id="backBtn" data-i18n-title="aria.goBack" aria-label="Go back"></button>
+      <div class="lesson-progress-wrap">
+        <div class="lesson-progress-bar">
+          <div class="lesson-progress-fill" id="lessonProgress"></div>
+        </div>
+      </div>
+      <div class="lesson-hearts" id="lessonHearts" aria-label="Hearts remaining"></div>
+      <button class="lesson-restart-btn" id="lessonRestartBtn" type="button" data-i18n="lesson.startOver">Start over</button>
+    </div>
+
+    <div class="lesson-content">
+      <div class="mascot mascot--lesson mascot--idle" id="lessonMascot" aria-hidden="true"></div>
+      <div class="speech-bubble speech-bubble--lesson" id="lessonSpeech"></div>
+
+      <div class="exercise-card" id="exerciseCard">
+        <div class="exercise-prompt" id="exercisePrompt"></div>
+        <div class="exercise-body" id="exerciseBody"></div>
+        <div class="exercise-feedback" id="exerciseFeedback" hidden></div>
+      </div>
+
+      <div class="lesson-action-bar">
+        <button class="check-btn" id="checkBtn" disabled data-i18n="lesson.check">Check</button>
+        <button class="continue-btn" id="continueBtn" hidden data-i18n="lesson.continue">Continue</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPLETE: Lesson Summary -->
+  <main class="screen" id="completeScreen">
+    <div class="complete-content">
+      <div class="confetti" aria-hidden="true"></div>
+      <div class="mascot mascot--large mascot--idle" id="completeMascot" aria-hidden="true"></div>
+      <h2 class="complete-title" data-i18n="complete.title">MashaAllah!</h2>
+      <p class="complete-subtitle" id="completeSubtitle" data-i18n="complete.finishedLesson">You finished the lesson!</p>
+      <div class="complete-stats">
+        <div class="complete-stat">
+          <span class="complete-stat-value" id="completeXp">+20</span>
+          <span class="complete-stat-label" data-i18n="complete.xp">XP earned</span>
+        </div>
+        <div class="complete-stat" id="completeStarsWrap" hidden>
+          <span class="complete-stat-value" id="completeStars">+2</span>
+          <span class="complete-stat-label" data-i18n="complete.stars">Stars earned</span>
+        </div>
+        <div class="complete-stat">
+          <span class="complete-stat-value" id="completeAccuracy">100%</span>
+          <span class="complete-stat-label" data-i18n="complete.accuracy">Accuracy</span>
+        </div>
+      </div>
+      <div class="complete-actions">
+        <button class="primary-btn" id="homeBtn" data-i18n="complete.backToPath">Back to Path</button>
+        <button class="secondary-btn" id="completeRetryBtn" type="button" hidden data-i18n="review.tryAgain">Try Review Again</button>
+        <button class="secondary-btn" id="completeRedoBtn" type="button" hidden data-i18n="complete.redoLesson">Redo from beginning</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal settings-modal" id="settingsModal" hidden>
+    <div class="modal-card settings-modal-card">
+      <div class="settings-modal-header">
+        <h2 data-i18n="settings.title">Settings</h2>
+        <button class="back-btn" id="settingsCloseBtn" type="button" data-i18n-title="aria.closeSettings" aria-label="Close settings"></button>
+      </div>
+
+      <div class="settings-card">
+        <p class="settings-label" data-i18n="settings.profiles">Learners</p>
+        <div class="profile-picker-row">
+          <div class="profile-picker" id="profilePicker" role="group" aria-label="Learner profiles"></div>
+          <button type="button" class="profile-add-btn" id="addProfileBtn" aria-label="Add a learner">+</button>
+        </div>
+        <p class="settings-hint" data-i18n="settings.profilesHint">Each learner keeps their own name, settings, and progress.</p>
+        <p class="settings-hint profile-max-hint" id="profileMaxHint" hidden data-i18n="settings.maxProfiles">You can add up to 5 learners.</p>
+      </div>
+
+      <div class="settings-card">
+        <label class="settings-label" for="userNameInput" data-i18n="settings.yourName">Your name</label>
+        <input class="settings-input" id="userNameInput" type="text" maxlength="20"
+               data-i18n-placeholder="settings.yourName"
+               placeholder="What should we call you?" autocomplete="nickname">
+        <p class="settings-hint" data-i18n="settings.nameHint">Your encourager will greet you by name!</p>
+      </div>
+
+      <div class="settings-card">
+        <p class="settings-label" data-i18n="settings.language">Language</p>
+        <p class="settings-language-current" id="currentLanguageDisplay" aria-live="polite">🇬🇧 English</p>
+        <p class="settings-hint" data-i18n="settings.languageHint">Stories, lessons, and voice use this language.</p>
+        <div class="language-picker" id="languagePicker"></div>
+      </div>
+
+      <div class="settings-card">
+        <p class="settings-label" data-i18n="settings.encourager">Pick your encourager</p>
+        <div class="encourager-picker">
+          <button type="button" class="encourager-option active" data-encourager="moon" aria-pressed="true">
+            <span class="encourager-preview encourager-preview--moon" aria-hidden="true">
+              <span class="encourager-preview-face"></span>
+              <span class="encourager-preview-blush encourager-preview-blush--left"></span>
+              <span class="encourager-preview-blush encourager-preview-blush--right"></span>
+              <span class="encourager-preview-smile"></span>
+            </span>
+            <span class="encourager-name" data-i18n="settings.moon">Moon</span>
+          </button>
+          <button type="button" class="encourager-option" data-encourager="star" aria-pressed="false">
+            <span class="encourager-preview encourager-preview--star" aria-hidden="true">
+              <span class="encourager-preview-face"></span>
+              <span class="encourager-preview-blush encourager-preview-blush--left"></span>
+              <span class="encourager-preview-blush encourager-preview-blush--right"></span>
+              <span class="encourager-preview-smile"></span>
+            </span>
+            <span class="encourager-name" data-i18n="settings.star">Star</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <label class="settings-toggle-row" for="voiceSettingToggle">
+          <span>
+            <strong data-i18n="settings.storyVoice">Story voice</strong>
+            <small data-i18n="settings.storyVoiceHint">Read-aloud in your chosen language</small>
+          </span>
+          <input type="checkbox" id="voiceSettingToggle">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <button class="primary-btn" id="settingsDoneBtn" type="button" data-i18n="settings.done">Done</button>
+    </div>
+  </div>
+
+  <!-- REWARDS SHOP -->
+  <main class="screen" id="rewardsScreen">
+    <div class="rewards-top">
+      <button class="back-btn" id="rewardsBackBtn" type="button" data-i18n-title="aria.goBack" aria-label="Go back"></button>
+      <h1 class="rewards-screen-title" data-i18n="rewards.title">Rewards Shop</h1>
+    </div>
+    <div class="rewards-screen-body">
+      <p class="rewards-balance" id="rewardsShopBalance" aria-live="polite">0 stars</p>
+      <p class="rewards-hint" data-i18n="rewards.hint">Earn stars by finishing lessons and stories. Spend them on treats and fun upgrades!</p>
+      <div class="rewards-grid" id="rewardsGrid"></div>
+    </div>
+  </main>
+
+  <!-- BADGES MODAL -->
+  <div class="modal badges-modal" id="badgesModal" hidden>
+    <div class="modal-card badges-modal-card">
+      <div class="settings-modal-header">
+        <h2 data-i18n="badges.title">Your Badges</h2>
+        <button class="back-btn" id="badgesCloseBtn" type="button" data-i18n-title="aria.closeBadges" aria-label="Close badges"></button>
+      </div>
+      <p class="badges-summary" id="badgesSummary" aria-live="polite">0 / 16 badges earned</p>
+      <div class="badges-grid" id="badgesGrid"></div>
+      <button class="primary-btn" id="badgesDoneBtn" type="button" data-i18n="badges.done">Done</button>
+    </div>
+  </div>
+
+  <!-- OUT OF HEARTS -->
+  <div class="modal" id="heartsModal" hidden>
+    <div class="modal-card">
+      <div class="mascot mascot--large mascot--sad" aria-hidden="true"></div>
+      <h3 data-i18n="hearts.title">Out of hearts!</h3>
+      <p data-i18n="hearts.body">Take a short break and try again. Learning takes patience — that's a sunnah too!</p>
+      <button class="primary-btn" id="retryBtn" data-i18n="hearts.retry">Try Again</button>
+      <button class="secondary-btn" id="quitBtn" data-i18n="hearts.quit">Back to Path</button>
+    </div>
+  </div>
+
+  <script src="progress-store.js?v=65"></script>
+  <script src="profiles.js?v=65"></script>
+  <script src="names99.js?v=32"></script>
+  <script src="icons.js?v=66"></script>
+  <script src="name-story-scenarios.js?v=2"></script>
+  <script src="name-stories.js?v=64"></script>
+  <script src="story-illustrations.js?v=32"></script>
+  <script src="tile-images.js?v=70"></script>
+  <script src="lesson-images.js?v=61"></script>
+  <script src="arabic-speech.js?v=62"></script>
+  <script src="lesson-quizzes.js?v=62"></script>
+  <script src="story-locations.js?v=32"></script>
+  <script src="story-characters.js?v=32"></script>
+  <script src="stories.js?v=70"></script>
+  <script src="prophet-stories.js?v=32"></script>
+  <script src="curriculum.js?v=72"></script>
+  <script src="cycle-review.js?v=58"></script>
+  <script src="i18n.js?v=48"></script>
+  <script src="i18n-locales.js?v=70"></script>
+  <script src="name-meanings-i18n.js?v=47"></script>
+  <script src="i18n-prophet-stories.js?v=48"></script>
+  <script src="i18n-stories-extended.js?v=49"></script>
+  <script src="i18n-lessons.js?v=48"></script>
+  <script src="i18n-ui-extra.js?v=66"></script>
+  <script src="i18n-places-extra.js?v=47"></script>
+  <script src="i18n-extended-langs.js?v=47"></script>
+  <script src="i18n-localize.js?v=61"></script>
+  <script src="voice-pronunciation.js?v=32"></script>
+  <script src="voice-characters.js?v=32"></script>
+  <script src="tile-games.js?v=59"></script>
+  <script src="settings.js?v=65"></script>
+  <script src="badges.js?v=64"></script>
+  <script src="rewards-shop.js?v=68"></script>
+  <script src="story-player.js?v=65"></script>
+  <script src="script.js?v=72"></script>
+</body>
+</html>

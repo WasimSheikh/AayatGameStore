@@ -1,0 +1,1603 @@
+/* ===== Custom place scenery (levels 9–33) ===== */
+
+.scenery-olive-tree,
+.scenery-snow-mountain,
+.scenery-snow-slope,
+.scenery-snow-patch,
+.scenery-village-ground,
+.scenery-village-house,
+.scenery-village-well,
+.scenery-school-building,
+.scenery-school-kid,
+.scenery-library-building,
+.scenery-farm-barn,
+.scenery-farm-field,
+.scenery-farm-rows,
+.scenery-canyon-layer,
+.scenery-canyon-river,
+.scenery-bamboo,
+.scenery-cherry-tree,
+.scenery-cherry-path,
+.scenery-wheat-rows,
+.scenery-oasis-pool,
+.scenery-oasis-palm,
+.scenery-coral,
+.scenery-waterfall,
+.scenery-mist,
+.scenery-rainbow,
+.scenery-rainbow-hill,
+.scenery-pond,
+.scenery-lily,
+.scenery-market-stall,
+.scenery-river,
+.scenery-river-bank,
+.scenery-crescent,
+.scenery-harbor-pier,
+.scenery-harbor-boat,
+.scenery-lantern,
+.scenery-trail-path,
+.scenery-hive,
+.scenery-bee,
+.scenery-meadow-ground,
+.scenery-sheep,
+.scenery-sunset-glow {
+  display: none;
+  position: absolute;
+}
+
+/* —— Olive trees —— */
+.scenery-olive-tree {
+  bottom: 8%;
+  width: 18px;
+  background: linear-gradient(90deg, #78716c, #a8a29e 50%, #78716c);
+  border-radius: 8px;
+  transform-origin: bottom center;
+}
+
+.scenery-olive-tree::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 90px;
+  height: 70px;
+  margin-left: -45px;
+  background:
+    radial-gradient(ellipse 28px 22px at 20% 70%, #84cc16 55%, transparent 72%),
+    radial-gradient(ellipse 32px 24px at 45% 45%, #a3e635 50%, transparent 72%),
+    radial-gradient(ellipse 30px 22px at 70% 55%, #65a30d 55%, transparent 72%),
+    radial-gradient(ellipse 24px 18px at 55% 25%, #4d7c0f 60%, transparent 75%);
+  filter: saturate(.85);
+}
+
+.scenery-olive-tree::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 24px;
+  margin-left: -18px;
+  background:
+    radial-gradient(circle 4px at 25% 40%, #78716c 90%, transparent),
+    radial-gradient(circle 4px at 50% 60%, #57534e 90%, transparent),
+    radial-gradient(circle 3px at 70% 35%, #78716c 90%, transparent),
+    radial-gradient(circle 3px at 40% 75%, #57534e 90%, transparent);
+}
+
+.scenery-olive-tree--1 { left: -2%; height: 100px; transform: rotate(-6deg) scale(1.35); }
+.scenery-olive-tree--2 { left: 38%; height: 120px; transform: rotate(4deg) scale(1.55); }
+.scenery-olive-tree--3 { right: -2%; left: auto; height: 95px; transform: rotate(8deg) scale(1.3); }
+
+/* —— Snow peak —— */
+.scenery-snow-mountain {
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 200px solid transparent;
+  border-right: 200px solid transparent;
+  border-bottom: 260px solid #64748b;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .2));
+}
+
+.scenery-snow-mountain::before {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: -90px;
+  border-left: 90px solid transparent;
+  border-right: 90px solid transparent;
+  border-bottom: 110px solid #f8fafc;
+}
+
+.scenery-snow-mountain::after {
+  content: '';
+  position: absolute;
+  top: 90px;
+  left: -50px;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 70px solid #e2e8f0;
+}
+
+.scenery-snow-slope {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28%;
+  background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 40%, #cbd5e1 100%);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+}
+
+.scenery-snow-patch {
+  width: 80px;
+  height: 24px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: .85;
+  box-shadow: 0 0 12px rgba(255, 255, 255, .6);
+}
+
+.scenery-snow-patch--1 { bottom: 32%; left: 12%; }
+.scenery-snow-patch--2 { bottom: 26%; right: 15%; width: 100px; }
+
+/* —— Village well —— */
+.scenery-village-ground {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 35%;
+  background: linear-gradient(180deg, #d9f99d 0%, #86efac 60%, #4ade80 100%);
+}
+
+.scenery-village-house {
+  bottom: 22%;
+  width: 56px;
+  height: 44px;
+  background: #fef3c7;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -4px 0 #d97706;
+}
+
+.scenery-village-house::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-bottom: 22px solid #c2410c;
+}
+
+.scenery-village-house::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 18px;
+  background: #92400e;
+  border-radius: 3px 3px 0 0;
+}
+
+.scenery-village-house--1 { left: 4%; transform: scale(1.1); }
+.scenery-village-house--2 { right: 6%; left: auto; transform: scale(.95); }
+.scenery-village-house--3 { left: 72%; transform: scale(.85); opacity: .9; }
+
+.scenery-village-well {
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #64748b, #334155 55%, #1e293b 100%);
+  box-shadow:
+    inset 0 8px 16px rgba(0, 0, 0, .35),
+    0 6px 0 #475569,
+    0 0 0 8px #78716c,
+    0 0 0 12px #a8a29e;
+}
+
+.scenery-village-well::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #38bdf8, #0284c7 60%, #0369a1 100%);
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, .35);
+}
+
+.scenery-village-well::after {
+  content: '';
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 32px;
+  background: #78350f;
+  border-radius: 4px;
+  box-shadow: 36px 0 0 -4px #92400e, -36px 0 0 -4px #92400e;
+}
+
+/* —— School yard —— */
+.scenery-school-building {
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 110px;
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 30%, #facc15 100%);
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 -8px 0 #ca8a04, 0 10px 0 #a16207;
+}
+
+.scenery-school-building::before {
+  content: '';
+  position: absolute;
+  top: -24px;
+  left: -8px;
+  right: -8px;
+  height: 28px;
+  background: #dc2626;
+  border-radius: 4px 4px 0 0;
+}
+
+.scenery-school-building::after {
+  content: 'SCHOOL';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .55rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: #92400e;
+  white-space: nowrap;
+}
+
+.scenery-school-kid {
+  bottom: 18%;
+  width: 14px;
+  height: 28px;
+  border-radius: 7px 7px 4px 4px;
+  animation: schoolKidWalk 3s ease-in-out infinite;
+}
+
+.scenery-school-kid::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fcd34d;
+}
+
+.scenery-school-kid--1 { left: 8%; --kid-color: #60a5fa; background: var(--kid-color); animation-delay: 0s; }
+.scenery-school-kid--2 { left: 18%; --kid-color: #f472b6; background: var(--kid-color); animation-delay: .4s; }
+.scenery-school-kid--3 { left: 28%; --kid-color: #34d399; background: var(--kid-color); animation-delay: .8s; }
+.scenery-school-kid--4 { left: 38%; --kid-color: #a78bfa; background: var(--kid-color); animation-delay: 1.2s; }
+
+@keyframes schoolKidWalk {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(18px) translateY(-4px); }
+}
+
+/* —— Library garden —— */
+.scenery-library-building {
+  bottom: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 90px;
+  background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 50%, #8b5cf6 100%);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 8px 0 #6d28d9;
+}
+
+.scenery-library-building::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0px, #fff 8px, #ddd6fe 8px, #ddd6fe 10px);
+  border-radius: 4px;
+  opacity: .9;
+}
+
+.scenery-library-building::after {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 22px;
+  background: #7c3aed;
+  border-radius: 3px;
+  box-shadow:
+    inset 4px 0 0 #fff,
+    inset 8px 0 0 #c4b5fd,
+    inset 12px 0 0 #fff,
+    inset 16px 0 0 #c4b5fd;
+}
+
+/* —— Farm fields —— */
+.scenery-farm-barn {
+  bottom: 24%;
+  left: 8%;
+  width: 90px;
+  height: 70px;
+  background: #dc2626;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -6px 0 #991b1b;
+}
+
+.scenery-farm-barn::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-left: 55px solid transparent;
+  border-right: 55px solid transparent;
+  border-bottom: 36px solid #7f1d1d;
+}
+
+.scenery-farm-field {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: repeating-linear-gradient(
+    90deg,
+    #84cc16 0px,
+    #84cc16 40px,
+    #65a30d 40px,
+    #65a30d 42px
+  );
+}
+
+.scenery-farm-rows {
+  bottom: 28%;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: repeating-linear-gradient(
+    0deg,
+    #ca8a04 0px,
+    #eab308 8px,
+    #a16207 8px,
+    #a16207 10px
+  );
+  opacity: .75;
+  transform: perspective(200px) rotateX(12deg);
+  transform-origin: bottom center;
+}
+
+/* —— Grand canyon —— */
+.scenery-canyon-layer {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.scenery-canyon-layer--back {
+  height: 55%;
+  background: linear-gradient(180deg, #c2410c 0%, #9a3412 60%, #7c2d12 100%);
+  clip-path: polygon(0 40%, 15% 25%, 30% 35%, 45% 15%, 60% 30%, 75% 10%, 90% 28%, 100% 20%, 100% 100%, 0 100%);
+  opacity: .7;
+}
+
+.scenery-canyon-layer--mid {
+  height: 45%;
+  background: linear-gradient(180deg, #ea580c 0%, #c2410c 70%, #9a3412 100%);
+  clip-path: polygon(0 50%, 20% 30%, 40% 45%, 55% 20%, 70% 38%, 85% 18%, 100% 35%, 100% 100%, 0 100%);
+  opacity: .85;
+}
+
+.scenery-canyon-layer--front {
+  height: 35%;
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 60%, #c2410c 100%);
+  clip-path: polygon(0 60%, 25% 35%, 50% 50%, 75% 30%, 100% 45%, 100% 100%, 0 100%);
+}
+
+.scenery-canyon-river {
+  bottom: 8%;
+  left: 30%;
+  width: 40%;
+  height: 6%;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  border-radius: 50%;
+  opacity: .8;
+  box-shadow: 0 0 20px rgba(56, 189, 248, .4);
+}
+
+/* —— Bamboo forest —— */
+.scenery-bamboo {
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(90deg, #15803d, #22c55e 40%, #15803d);
+  border-radius: 5px;
+  transform-origin: bottom center;
+}
+
+.scenery-bamboo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #14532d;
+  box-shadow: 0 28px 0 #14532d, 0 56px 0 #14532d, 0 84px 0 #14532d;
+}
+
+.scenery-bamboo::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -18px;
+  width: 46px;
+  height: 24px;
+  background:
+    radial-gradient(ellipse 20px 10px at 30% 60%, #22c55e 60%, transparent),
+    radial-gradient(ellipse 18px 10px at 70% 50%, #4ade80 55%, transparent);
+}
+
+.scenery-bamboo--1 { left: 2%; height: 140px; transform: scale(1.2); }
+.scenery-bamboo--2 { left: 14%; height: 170px; transform: scale(1.45); }
+.scenery-bamboo--3 { left: 26%; height: 155px; transform: scale(1.35); }
+.scenery-bamboo--4 { left: 38%; height: 185px; transform: scale(1.55); }
+.scenery-bamboo--5 { left: 52%; height: 160px; transform: scale(1.4); }
+.scenery-bamboo--6 { left: 66%; height: 175px; transform: scale(1.5); }
+.scenery-bamboo--7 { left: 78%; height: 145px; transform: scale(1.25); }
+.scenery-bamboo--8 { left: 90%; height: 165px; transform: scale(1.38); }
+
+/* —— Cherry blossom —— */
+.scenery-cherry-tree {
+  bottom: 6%;
+  width: 14px;
+  background: #78350f;
+  border-radius: 6px;
+  transform-origin: bottom center;
+}
+
+.scenery-cherry-tree::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 100px;
+  height: 80px;
+  margin-left: -50px;
+  background:
+    radial-gradient(ellipse 40px 28px at 20% 60%, #fbcfe8 55%, transparent 72%),
+    radial-gradient(ellipse 44px 30px at 45% 40%, #f9a8d4 50%, transparent 72%),
+    radial-gradient(ellipse 38px 26px at 70% 55%, #fda4af 55%, transparent 72%),
+    radial-gradient(ellipse 30px 20px at 50% 25%, #fce7f3 60%, transparent 75%);
+}
+
+.scenery-cherry-tree--1 { left: -4%; height: 110px; transform: scale(1.3); }
+.scenery-cherry-tree--2 { left: 16%; height: 130px; transform: scale(1.5); }
+.scenery-cherry-tree--3 { left: 36%; height: 100px; transform: scale(1.2); }
+.scenery-cherry-tree--4 { right: 16%; left: auto; height: 125px; transform: scale(1.45); }
+.scenery-cherry-tree--5 { right: -4%; left: auto; height: 115px; transform: scale(1.35); }
+
+.scenery-cherry-path {
+  bottom: 0;
+  left: 42%;
+  width: 16%;
+  height: 38%;
+  background: linear-gradient(180deg, #fde68a 0%, #d6d3d1 40%, #a8a29e 100%);
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, .08);
+  opacity: .85;
+}
+
+.scenery-cherry-path::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(120, 113, 108, .15) 6px,
+    rgba(120, 113, 108, .15) 8px
+  );
+  border-radius: inherit;
+}
+
+/* —— Wheat field —— */
+.scenery-wheat-rows {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #eab308 0px,
+      #facc15 6px,
+      #ca8a04 6px,
+      #ca8a04 8px
+    ),
+    linear-gradient(180deg, #fde047 0%, #f59e0b 50%, #d97706 100%);
+}
+
+.scenery-wheat-rows::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 4px,
+    rgba(234, 179, 8, .4) 4px,
+    rgba(234, 179, 8, .4) 6px
+  );
+}
+
+/* —— Moonlit oasis —— */
+.scenery-oasis-pool {
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  height: 14%;
+  background: radial-gradient(ellipse, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 8px 20px rgba(255, 255, 255, .25),
+    0 0 30px rgba(99, 102, 241, .35);
+}
+
+.scenery-oasis-palm {
+  bottom: 14%;
+  width: 16px;
+  height: 100px;
+  background: linear-gradient(90deg, #78350f, #92400e);
+  border-radius: 8px;
+  transform-origin: bottom center;
+}
+
+.scenery-oasis-palm::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 90px;
+  height: 50px;
+  margin-left: -45px;
+  background:
+    radial-gradient(ellipse 38px 18px at 15% 75%, #15803d 60%, transparent),
+    radial-gradient(ellipse 38px 18px at 50% 40%, #22c55e 55%, transparent),
+    radial-gradient(ellipse 38px 18px at 85% 75%, #15803d 60%, transparent);
+}
+
+.scenery-oasis-palm--1 { left: 8%; transform: rotate(-10deg) scale(1.3); }
+.scenery-oasis-palm--2 { right: 8%; left: auto; transform: rotate(8deg) scale(1.4); }
+
+/* —— Coral bay —— */
+.scenery-coral {
+  border-radius: 50% 50% 40% 60%;
+}
+
+.scenery-coral--1 {
+  bottom: 14%;
+  left: 10%;
+  width: 36px;
+  height: 48px;
+  background: linear-gradient(180deg, #fb7185, #e11d48);
+  transform: rotate(-12deg);
+}
+
+.scenery-coral--2 {
+  bottom: 10%;
+  left: 28%;
+  width: 28px;
+  height: 56px;
+  background: linear-gradient(180deg, #f472b6, #db2777);
+  border-radius: 40% 60% 50% 50%;
+}
+
+.scenery-coral--3 {
+  bottom: 12%;
+  right: 25%;
+  left: auto;
+  width: 44px;
+  height: 40px;
+  background: linear-gradient(180deg, #fda4af, #f43f5e);
+  transform: rotate(15deg);
+}
+
+.scenery-coral--4 {
+  bottom: 8%;
+  right: 10%;
+  left: auto;
+  width: 32px;
+  height: 52px;
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+  border-radius: 60% 40% 50% 50%;
+}
+
+.scenery-coral--5 {
+  bottom: 16%;
+  left: 48%;
+  width: 24px;
+  height: 36px;
+  background: linear-gradient(180deg, #c084fc, #9333ea);
+  transform: rotate(-8deg);
+}
+
+/* —— Misty waterfall —— */
+.scenery-waterfall {
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85) 0%, #bae6fd 30%, #38bdf8 70%, #0ea5e9 100%);
+  border-radius: 8px;
+  box-shadow: 0 0 24px rgba(186, 230, 253, .6);
+  animation: waterfallFlow 2s ease-in-out infinite;
+}
+
+.scenery-waterfall::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+  border-bottom: 50px solid #64748b;
+}
+
+.scenery-waterfall::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, .7), transparent 70%);
+  border-radius: 50%;
+}
+
+.scenery-mist {
+  background: rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: mistDrift 4s ease-in-out infinite;
+}
+
+.scenery-mist--1 { bottom: 35%; left: 20%; width: 80px; height: 40px; }
+.scenery-mist--2 { bottom: 42%; left: 55%; width: 100px; height: 50px; animation-delay: 1s; }
+.scenery-mist--3 { bottom: 28%; right: 15%; left: auto; width: 70px; height: 36px; animation-delay: 2s; }
+
+@keyframes waterfallFlow {
+  0%, 100% { opacity: .9; transform: translateX(-50%) scaleY(1); }
+  50% { opacity: 1; transform: translateX(-50%) scaleY(1.02); }
+}
+
+@keyframes mistDrift {
+  0%, 100% { opacity: .4; transform: translateX(0); }
+  50% { opacity: .65; transform: translateX(8px); }
+}
+
+/* ===== Theme visibility rules ===== */
+
+/* Reset elements that are globally visible outside base themes 1–8 */
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--crescent-meadow, .duo-scenery--village-well, .duo-scenery--school-yard,
+  .duo-scenery--library-garden, .duo-scenery--farm-fields, .duo-scenery--harbor-cove,
+  .duo-scenery--lantern-night, .duo-scenery--spring-meadow, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls, .duo-scenery--honey-garden,
+  .duo-scenery--peaceful-meadow
+) .scenery-tree--1,
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--crescent-meadow, .duo-scenery--village-well, .duo-scenery--school-yard,
+  .duo-scenery--library-garden, .duo-scenery--farm-fields, .duo-scenery--harbor-cove,
+  .duo-scenery--lantern-night, .duo-scenery--spring-meadow, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls, .duo-scenery--honey-garden,
+  .duo-scenery--peaceful-meadow
+) .scenery-tree--2,
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--village-well, .duo-scenery--school-yard, .duo-scenery--farm-fields,
+  .duo-scenery--harbor-cove, .duo-scenery--lantern-night, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls
+) .scenery-flower--1,
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--village-well, .duo-scenery--school-yard, .duo-scenery--farm-fields,
+  .duo-scenery--harbor-cove, .duo-scenery--lantern-night, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls
+) .scenery-flower--2,
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--village-well, .duo-scenery--school-yard, .duo-scenery--farm-fields,
+  .duo-scenery--harbor-cove, .duo-scenery--lantern-night, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls
+) .scenery-flower--3,
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--village-well, .duo-scenery--school-yard, .duo-scenery--farm-fields,
+  .duo-scenery--harbor-cove, .duo-scenery--lantern-night, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls
+) .scenery-flower--4,
+:is(
+  .duo-scenery--rainbow-valley, .duo-scenery--lily-pond, .duo-scenery--market-square,
+  .duo-scenery--river-bank, .duo-scenery--olive-grove, .duo-scenery--snow-peak,
+  .duo-scenery--village-well, .duo-scenery--school-yard, .duo-scenery--farm-fields,
+  .duo-scenery--harbor-cove, .duo-scenery--lantern-night, .duo-scenery--rocky-canyon,
+  .duo-scenery--bamboo-grove, .duo-scenery--cherry-blossom, .duo-scenery--wheat-field,
+  .duo-scenery--moonlit-oasis, .duo-scenery--coral-bay, .duo-scenery--pine-trail,
+  .duo-scenery--sunset-dunes, .duo-scenery--misty-falls
+) .scenery-flower--5 {
+  display: none !important;
+}
+
+.duo-scenery--olive-grove .scenery-olive-tree--1,
+.duo-scenery--olive-grove .scenery-olive-tree--2,
+.duo-scenery--olive-grove .scenery-olive-tree--3,
+.duo-scenery--olive-grove .scenery-hill--back { display: block; }
+
+.duo-scenery--olive-grove .scenery-date-palm,
+.duo-scenery--olive-grove .scenery-tree,
+.duo-scenery--olive-grove .scenery-flower { display: none !important; }
+
+.duo-scenery--snow-peak .scenery-snow-mountain,
+.duo-scenery--snow-peak .scenery-snow-slope,
+.duo-scenery--snow-peak .scenery-snow-patch--1,
+.duo-scenery--snow-peak .scenery-snow-patch--2 { display: block; }
+
+.duo-scenery--snow-peak .scenery-mountain,
+.duo-scenery--snow-peak .scenery-tree,
+.duo-scenery--snow-peak .scenery-pine,
+.duo-scenery--snow-peak .scenery-lake { display: none !important; }
+
+.duo-scenery--snow-peak .scenery-cloud { opacity: .5; }
+
+.duo-scenery--village-well .scenery-village-ground,
+.duo-scenery--village-well .scenery-village-well,
+.duo-scenery--village-well .scenery-village-house--1,
+.duo-scenery--village-well .scenery-village-house--2,
+.duo-scenery--village-well .scenery-village-house--3 { display: block; }
+
+.duo-scenery--village-well .scenery-masjid-building,
+.duo-scenery--village-well .scenery-tree,
+.duo-scenery--village-well .scenery-masjid-folk { display: none !important; }
+
+.duo-scenery--school-yard .scenery-school-building,
+.duo-scenery--school-yard .scenery-school-kid--1,
+.duo-scenery--school-yard .scenery-school-kid--2,
+.duo-scenery--school-yard .scenery-school-kid--3,
+.duo-scenery--school-yard .scenery-school-kid--4,
+.duo-scenery--school-yard .scenery-hill--back { display: block; }
+
+.duo-scenery--school-yard .scenery-tree,
+.duo-scenery--school-yard .scenery-bench,
+.duo-scenery--school-yard .scenery-kids-play { display: none !important; }
+
+.duo-scenery--library-garden .scenery-library-building,
+.duo-scenery--library-garden .scenery-flower--1,
+.duo-scenery--library-garden .scenery-flower--2,
+.duo-scenery--library-garden .scenery-flower--3,
+.duo-scenery--library-garden .scenery-flower--4,
+.duo-scenery--library-garden .scenery-flower--5,
+.duo-scenery--library-garden .scenery-garden-bushes,
+.duo-scenery--library-garden .scenery-butterflies { display: block; }
+
+.duo-scenery--library-garden .scenery-tree--1,
+.duo-scenery--library-garden .scenery-tree--2 { display: none !important; }
+
+.duo-scenery--farm-fields .scenery-farm-barn,
+.duo-scenery--farm-fields .scenery-farm-field,
+.duo-scenery--farm-fields .scenery-farm-rows { display: block; }
+
+.duo-scenery--farm-fields .scenery-date-palm,
+.duo-scenery--farm-fields .scenery-tree { display: none !important; }
+
+.duo-scenery--rocky-canyon .scenery-canyon-layer--back,
+.duo-scenery--rocky-canyon .scenery-canyon-layer--mid,
+.duo-scenery--rocky-canyon .scenery-canyon-layer--front,
+.duo-scenery--rocky-canyon .scenery-canyon-river { display: block; }
+
+.duo-scenery--rocky-canyon .scenery-cactus,
+.duo-scenery--rocky-canyon .scenery-desert-ground,
+.duo-scenery--rocky-canyon .scenery-sand-dune { display: none !important; }
+
+.duo-scenery--rocky-canyon .scenery-sun {
+  top: 10px;
+  width: 48px;
+  height: 48px;
+}
+
+.duo-scenery--bamboo-grove .scenery-bamboo--1,
+.duo-scenery--bamboo-grove .scenery-bamboo--2,
+.duo-scenery--bamboo-grove .scenery-bamboo--3,
+.duo-scenery--bamboo-grove .scenery-bamboo--4,
+.duo-scenery--bamboo-grove .scenery-bamboo--5,
+.duo-scenery--bamboo-grove .scenery-bamboo--6,
+.duo-scenery--bamboo-grove .scenery-bamboo--7,
+.duo-scenery--bamboo-grove .scenery-bamboo--8 { display: block; }
+
+.duo-scenery--bamboo-grove .scenery-tree,
+.duo-scenery--bamboo-grove .scenery-flower,
+.duo-scenery--bamboo-grove .scenery-butterflies { display: none !important; }
+
+.duo-scenery--cherry-blossom .scenery-cherry-tree--1,
+.duo-scenery--cherry-blossom .scenery-cherry-tree--2,
+.duo-scenery--cherry-blossom .scenery-cherry-tree--3,
+.duo-scenery--cherry-blossom .scenery-cherry-tree--4,
+.duo-scenery--cherry-blossom .scenery-cherry-tree--5,
+.duo-scenery--cherry-blossom .scenery-cherry-path { display: block; }
+
+.duo-scenery--cherry-blossom .scenery-tree,
+.duo-scenery--cherry-blossom .scenery-flower { display: none !important; }
+
+.duo-scenery--wheat-field .scenery-wheat-rows { display: block; }
+
+.duo-scenery--wheat-field .scenery-desert-ground,
+.duo-scenery--wheat-field .scenery-cactus,
+.duo-scenery--wheat-field .scenery-sand-dune { display: none !important; }
+
+.duo-scenery--moonlit-oasis .scenery-oasis-pool,
+.duo-scenery--moonlit-oasis .scenery-oasis-palm--1,
+.duo-scenery--moonlit-oasis .scenery-oasis-palm--2,
+.duo-scenery--moonlit-oasis .scenery-moon,
+.duo-scenery--moonlit-oasis .scenery-star--1,
+.duo-scenery--moonlit-oasis .scenery-star--2,
+.duo-scenery--moonlit-oasis .scenery-star--3,
+.duo-scenery--moonlit-oasis .scenery-desert-ground { display: block; }
+
+.duo-scenery--moonlit-oasis .scenery-sun,
+.duo-scenery--moonlit-oasis .scenery-cactus { display: none !important; }
+
+.duo-scenery--moonlit-oasis .scenery-moon {
+  top: 12px;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 0 24px rgba(254, 240, 138, .5);
+}
+
+.duo-scenery--moonlit-oasis .scenery-cloud { opacity: .15; }
+
+.duo-scenery--coral-bay .scenery-beach-sand,
+.duo-scenery--coral-bay .scenery-ocean,
+.duo-scenery--coral-bay .scenery-ocean-foam,
+.duo-scenery--coral-bay .scenery-coral--1,
+.duo-scenery--coral-bay .scenery-coral--2,
+.duo-scenery--coral-bay .scenery-coral--3,
+.duo-scenery--coral-bay .scenery-coral--4,
+.duo-scenery--coral-bay .scenery-coral--5 { display: block; }
+
+.duo-scenery--coral-bay .scenery-beach-palm,
+.duo-scenery--coral-bay .scenery-beach-umbrella { display: none !important; }
+
+.duo-scenery--coral-bay .scenery-ocean {
+  height: 38%;
+}
+
+.duo-scenery--misty-falls .scenery-waterfall,
+.duo-scenery--misty-falls .scenery-mist--1,
+.duo-scenery--misty-falls .scenery-mist--2,
+.duo-scenery--misty-falls .scenery-mist--3,
+.duo-scenery--misty-falls .scenery-hill--back { display: block; }
+
+.duo-scenery--misty-falls .scenery-mountain,
+.duo-scenery--misty-falls .scenery-lake,
+.duo-scenery--misty-falls .scenery-pine { display: none !important; }
+
+.duo-scenery--misty-falls .scenery-cloud { opacity: .6; }
+
+/* Big hero waterfall — fills most of the tile */
+.duo-scenery--misty-falls .scenery-hill--back {
+  bottom: 0;
+  left: -15%;
+  width: 130%;
+  height: 55%;
+  border-radius: 45% 45% 0 0;
+  background: linear-gradient(180deg, #475569 0%, #334155 45%, #1e293b 100%);
+  opacity: 1;
+}
+
+.duo-scenery--misty-falls .scenery-waterfall {
+  bottom: 6%;
+  left: 50%;
+  width: 38%;
+  min-width: 110px;
+  max-width: 200px;
+  height: 78%;
+  border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, .95) 0%,
+    rgba(224, 242, 254, .92) 12%,
+    #bae6fd 28%,
+    #7dd3fc 52%,
+    #38bdf8 72%,
+    #0ea5e9 88%,
+    #0284c7 100%
+  );
+  box-shadow:
+    inset -8px 0 16px rgba(255, 255, 255, .35),
+    inset 8px 0 16px rgba(14, 165, 233, .25),
+    0 0 40px rgba(186, 230, 253, .75);
+  animation: waterfallFlow 2s ease-in-out infinite;
+}
+
+.duo-scenery--misty-falls .scenery-waterfall::before {
+  top: -14%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-bottom: 72px solid #475569;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .2));
+}
+
+.duo-scenery--misty-falls .scenery-waterfall::after {
+  bottom: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170%;
+  height: 48px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, .85) 0%, rgba(186, 230, 253, .55) 45%, transparent 72%);
+  border-radius: 50%;
+}
+
+.duo-scenery--misty-falls .scenery-mist {
+  filter: blur(14px);
+  background: rgba(255, 255, 255, .55);
+}
+
+.duo-scenery--misty-falls .scenery-mist--1 {
+  bottom: 18%;
+  left: 4%;
+  width: 55%;
+  height: 28%;
+  animation: mistDrift 5s ease-in-out infinite;
+}
+
+.duo-scenery--misty-falls .scenery-mist--2 {
+  bottom: 28%;
+  left: 38%;
+  width: 58%;
+  height: 32%;
+  animation-delay: 1.2s;
+}
+
+.duo-scenery--misty-falls .scenery-mist--3 {
+  bottom: 10%;
+  right: 2%;
+  left: auto;
+  width: 48%;
+  height: 24%;
+  animation-delay: 2.4s;
+}
+
+/* ===== Additional unique locations (levels 9–33) ===== */
+
+/* —— Rainbow valley —— */
+.scenery-rainbow {
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 38%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #ef4444 12%,
+    #f97316 22%,
+    #eab308 32%,
+    #22c55e 42%,
+    #3b82f6 52%,
+    #8b5cf6 62%,
+    #ec4899 72%,
+    transparent 88%
+  );
+  opacity: .75;
+  filter: blur(1px);
+}
+
+.scenery-rainbow-hill {
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+
+.scenery-rainbow-hill--1 {
+  left: -8%;
+  width: 45%;
+  height: 32%;
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 100%);
+}
+
+.scenery-rainbow-hill--2 {
+  left: 28%;
+  width: 50%;
+  height: 38%;
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+}
+
+.scenery-rainbow-hill--3 {
+  right: -6%;
+  left: auto;
+  width: 42%;
+  height: 28%;
+  background: linear-gradient(180deg, #fda4af 0%, #f472b6 100%);
+}
+
+/* —— Lily pond —— */
+.scenery-pond {
+  bottom: 8%;
+  left: 5%;
+  right: 5%;
+  height: 42%;
+  background: radial-gradient(ellipse at 50% 40%, #7dd3fc 0%, #0ea5e9 55%, #0369a1 100%);
+  border-radius: 50% 50% 12px 12px / 35% 35% 12px 12px;
+  box-shadow: inset 0 10px 24px rgba(255, 255, 255, .3);
+}
+
+.scenery-lily {
+  bottom: 28%;
+  width: 36px;
+  height: 36px;
+}
+
+.scenery-lily::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4ade80, #15803d 70%);
+  box-shadow: 0 2px 0 #166534;
+}
+
+.scenery-lily::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbcfe8, #ec4899 65%, #be185d 100%);
+}
+
+.scenery-lily--1 { left: 12%; }
+.scenery-lily--2 { left: 32%; bottom: 32%; }
+.scenery-lily--3 { left: 52%; }
+.scenery-lily--4 { left: 68%; bottom: 30%; }
+.scenery-lily--5 { left: 82%; }
+
+/* —— Market square —— */
+.scenery-market-stall {
+  bottom: 18%;
+  width: 64px;
+  height: 52px;
+  background: #fef3c7;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -6px 0 #d97706;
+}
+
+.scenery-market-stall::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: -4px;
+  right: -4px;
+  height: 18px;
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #ef4444 0 12px,
+    #fff 12px 24px,
+    #3b82f6 24px 36px
+  );
+}
+
+.scenery-market-stall::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 22px;
+  background: #92400e;
+  border-radius: 2px;
+  box-shadow: -18px 0 0 -4px #b45309, 18px 0 0 -4px #b45309;
+}
+
+.scenery-market-stall--1 { left: 6%; transform: scale(1.05); }
+.scenery-market-stall--2 { left: 28%; transform: scale(.95); }
+.scenery-market-stall--3 { right: 28%; left: auto; transform: scale(1); }
+.scenery-market-stall--4 { right: 4%; left: auto; transform: scale(.9); }
+
+/* —— River bank —— */
+.scenery-river {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 45%, #0369a1 100%);
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+}
+
+.scenery-river::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 10%;
+  width: 35%;
+  height: 6px;
+  background: rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  animation: riverShimmer 3s ease-in-out infinite;
+}
+
+.scenery-river-bank {
+  bottom: 32%;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 70%, #16a34a 100%);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+@keyframes riverShimmer {
+  0%, 100% { transform: translateX(0); opacity: .35; }
+  50% { transform: translateX(12px); opacity: .55; }
+}
+
+/* —— Crescent meadow —— */
+.scenery-crescent {
+  top: 10%;
+  right: 14%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 14px -10px 0 0 #fef08a;
+  filter: drop-shadow(0 0 16px rgba(254, 240, 138, .6));
+}
+
+/* —— Harbor cove —— */
+.scenery-harbor-pier {
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  height: 10px;
+  background: linear-gradient(180deg, #92400e, #78350f);
+  border-radius: 4px;
+  box-shadow: 0 6px 0 #57534e;
+}
+
+.scenery-harbor-pier::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    #78350f 0 14px,
+    transparent 14px 22px
+  );
+}
+
+.scenery-harbor-boat {
+  bottom: 28%;
+  width: 52px;
+  height: 28px;
+  background: #fef3c7;
+  border-radius: 0 40% 8px 8px / 0 60% 8px 8px;
+  box-shadow: inset 0 -4px 0 #d97706;
+  animation: boatBob 3s ease-in-out infinite;
+}
+
+.scenery-harbor-boat::before {
+  content: '';
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 32px;
+  background: #57534e;
+}
+
+.scenery-harbor-boat::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 22px solid transparent;
+  border-bottom: 22px solid transparent;
+  border-left: 28px solid #dc2626;
+}
+
+.scenery-harbor-boat--1 { left: 18%; animation-delay: 0s; }
+.scenery-harbor-boat--2 { right: 20%; left: auto; animation-delay: 1.2s; }
+
+@keyframes boatBob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+/* —— Lantern night —— */
+.scenery-lantern {
+  width: 22px;
+  height: 30px;
+  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
+  border-radius: 4px 4px 8px 8px;
+  box-shadow: 0 0 18px rgba(251, 191, 36, .75);
+  animation: lanternGlow 2.5s ease-in-out infinite;
+}
+
+.scenery-lantern::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 8px;
+  background: #78350f;
+  border-radius: 3px 3px 0 0;
+}
+
+.scenery-lantern::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  background: #57534e;
+}
+
+.scenery-lantern--1 { top: 18%; left: 10%; }
+.scenery-lantern--2 { top: 24%; left: 28%; animation-delay: .4s; }
+.scenery-lantern--3 { top: 16%; left: 52%; animation-delay: .8s; }
+.scenery-lantern--4 { top: 22%; right: 22%; left: auto; animation-delay: 1.2s; }
+.scenery-lantern--5 { top: 30%; right: 8%; left: auto; animation-delay: 1.6s; }
+
+@keyframes lanternGlow {
+  0%, 100% { box-shadow: 0 0 14px rgba(251, 191, 36, .6); }
+  50% { box-shadow: 0 0 26px rgba(254, 240, 138, .95); }
+}
+
+/* —— Pine trail —— */
+.scenery-trail-path {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22%;
+  height: 55%;
+  background: linear-gradient(180deg, #a8a29e 0%, #78716c 40%, #57534e 100%);
+  border-radius: 8px 8px 0 0;
+  opacity: .85;
+}
+
+/* —— Honey garden —— */
+.scenery-hive {
+  bottom: 22%;
+  right: 12%;
+  width: 48px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    180deg,
+    #fbbf24 0 6px,
+    #f59e0b 6px 12px
+  );
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px #92400e;
+}
+
+.scenery-hive::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 10px;
+  background: #78350f;
+  border-radius: 4px 4px 0 0;
+}
+
+.scenery-bee {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fbbf24;
+  animation: beeBuzz 2.5s ease-in-out infinite;
+}
+
+.scenery-bee::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: repeating-linear-gradient(180deg, #1c1917 0 2px, #fbbf24 2px 4px);
+  border-radius: 50%;
+}
+
+.scenery-bee--1 { top: 38%; left: 35%; }
+.scenery-bee--2 { top: 48%; left: 55%; animation-delay: .6s; }
+.scenery-bee--3 { top: 42%; left: 72%; animation-delay: 1.2s; }
+
+@keyframes beeBuzz {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(8px, -6px); }
+  50% { transform: translate(16px, 2px); }
+  75% { transform: translate(6px, 8px); }
+}
+
+/* —— Meadow / spring —— */
+.scenery-meadow-ground {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, #d9f99d 0%, #86efac 50%, #4ade80 100%);
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+}
+
+.scenery-sheep {
+  bottom: 28%;
+  width: 32px;
+  height: 22px;
+  background: #f8fafc;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: inset -4px -2px 0 #e2e8f0;
+}
+
+.scenery-sheep::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1c1917;
+}
+
+.scenery-sheep::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f8fafc;
+}
+
+.scenery-sheep--1 { left: 22%; }
+.scenery-sheep--2 { left: 58%; transform: scale(.9); }
+
+.scenery-sunset-glow {
+  top: 18%;
+  right: 16%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, #fb923c 45%, #ea580c 70%, transparent 72%);
+  box-shadow: 0 0 40px rgba(251, 146, 60, .65);
+}
+
+/* ===== Theme visibility — remaining locations ===== */
+
+.duo-scenery--rainbow-valley .scenery-rainbow,
+.duo-scenery--rainbow-valley .scenery-rainbow-hill--1,
+.duo-scenery--rainbow-valley .scenery-rainbow-hill--2,
+.duo-scenery--rainbow-valley .scenery-rainbow-hill--3,
+.duo-scenery--rainbow-valley .scenery-cloud--1,
+.duo-scenery--rainbow-valley .scenery-cloud--2,
+.duo-scenery--rainbow-valley .scenery-sun { display: block; }
+
+.duo-scenery--lily-pond .scenery-pond,
+.duo-scenery--lily-pond .scenery-lily--1,
+.duo-scenery--lily-pond .scenery-lily--2,
+.duo-scenery--lily-pond .scenery-lily--3,
+.duo-scenery--lily-pond .scenery-lily--4,
+.duo-scenery--lily-pond .scenery-lily--5,
+.duo-scenery--lily-pond .scenery-hill--back { display: block; }
+
+.duo-scenery--market-square .scenery-market-stall--1,
+.duo-scenery--market-square .scenery-market-stall--2,
+.duo-scenery--market-square .scenery-market-stall--3,
+.duo-scenery--market-square .scenery-market-stall--4,
+.duo-scenery--market-square .scenery-courtyard-paving,
+.duo-scenery--market-square .scenery-masjid-folk { display: block; }
+
+.duo-scenery--market-square .scenery-masjid-building { display: none !important; }
+
+.duo-scenery--river-bank .scenery-river,
+.duo-scenery--river-bank .scenery-river-bank,
+.duo-scenery--river-bank .scenery-tree--1,
+.duo-scenery--river-bank .scenery-tree--2,
+.duo-scenery--river-bank .scenery-pine--1 { display: block; }
+
+.duo-scenery--crescent-meadow .scenery-crescent,
+.duo-scenery--crescent-meadow .scenery-meadow-ground,
+.duo-scenery--crescent-meadow .scenery-flower--1,
+.duo-scenery--crescent-meadow .scenery-flower--2,
+.duo-scenery--crescent-meadow .scenery-flower--3,
+.duo-scenery--crescent-meadow .scenery-flower--4,
+.duo-scenery--crescent-meadow .scenery-flower--5 { display: block; }
+
+.duo-scenery--crescent-meadow .scenery-sun { display: none !important; }
+
+.duo-scenery--spring-meadow .scenery-meadow-ground,
+.duo-scenery--spring-meadow .scenery-flower--1,
+.duo-scenery--spring-meadow .scenery-flower--2,
+.duo-scenery--spring-meadow .scenery-flower--3,
+.duo-scenery--spring-meadow .scenery-flower--4,
+.duo-scenery--spring-meadow .scenery-flower--5,
+.duo-scenery--spring-meadow .scenery-butterflies,
+.duo-scenery--spring-meadow .scenery-garden-bushes { display: block; }
+
+.duo-scenery--spring-meadow .scenery-tree { display: none !important; }
+
+.duo-scenery--harbor-cove .scenery-beach-sand,
+.duo-scenery--harbor-cove .scenery-ocean,
+.duo-scenery--harbor-cove .scenery-ocean-foam,
+.duo-scenery--harbor-cove .scenery-harbor-pier,
+.duo-scenery--harbor-cove .scenery-harbor-boat--1,
+.duo-scenery--harbor-cove .scenery-harbor-boat--2 { display: block; }
+
+.duo-scenery--harbor-cove .scenery-beach-umbrella,
+.duo-scenery--harbor-cove .scenery-beach-palm { display: none !important; }
+
+.duo-scenery--harbor-cove .scenery-ocean { height: 45%; }
+
+.duo-scenery--lantern-night .scenery-lantern--1,
+.duo-scenery--lantern-night .scenery-lantern--2,
+.duo-scenery--lantern-night .scenery-lantern--3,
+.duo-scenery--lantern-night .scenery-lantern--4,
+.duo-scenery--lantern-night .scenery-lantern--5,
+.duo-scenery--lantern-night .scenery-moon,
+.duo-scenery--lantern-night .scenery-star--1,
+.duo-scenery--lantern-night .scenery-star--2,
+.duo-scenery--lantern-night .scenery-star--3,
+.duo-scenery--lantern-night .scenery-star--4,
+.duo-scenery--lantern-night .scenery-star--5,
+.duo-scenery--lantern-night .scenery-star--6,
+.duo-scenery--lantern-night .scenery-hill--back { display: block; }
+
+.duo-scenery--lantern-night .scenery-sun { display: none !important; }
+.duo-scenery--lantern-night .scenery-cloud { opacity: .12; }
+
+.duo-scenery--pine-trail .scenery-trail-path,
+.duo-scenery--pine-trail .scenery-pine--1,
+.duo-scenery--pine-trail .scenery-pine--2,
+.duo-scenery--pine-trail .scenery-pine--3,
+.duo-scenery--pine-trail .scenery-hill--back { display: block; }
+
+.duo-scenery--pine-trail .scenery-mountain,
+.duo-scenery--pine-trail .scenery-lake { display: none !important; }
+
+.duo-scenery--pine-trail .scenery-pine--1 { left: 4%; transform: scale(1.2); }
+.duo-scenery--pine-trail .scenery-pine--2 { left: 72%; transform: scale(1.35); }
+.duo-scenery--pine-trail .scenery-pine--3 { left: 82%; transform: scale(1.1); }
+
+.duo-scenery--sunset-dunes .scenery-desert-ground,
+.duo-scenery--sunset-dunes .scenery-sand-dune--back,
+.duo-scenery--sunset-dunes .scenery-sand-dune--front,
+.duo-scenery--sunset-dunes .scenery-sunset-glow { display: block; }
+
+.duo-scenery--sunset-dunes .scenery-sun { display: none !important; }
+.duo-scenery--sunset-dunes .scenery-cactus { opacity: .35; display: block; }
+
+.duo-scenery--honey-garden .scenery-hive,
+.duo-scenery--honey-garden .scenery-bee--1,
+.duo-scenery--honey-garden .scenery-bee--2,
+.duo-scenery--honey-garden .scenery-bee--3,
+.duo-scenery--honey-garden .scenery-flower--1,
+.duo-scenery--honey-garden .scenery-flower--2,
+.duo-scenery--honey-garden .scenery-flower--3,
+.duo-scenery--honey-garden .scenery-flower--4,
+.duo-scenery--honey-garden .scenery-garden-bushes { display: block; }
+
+.duo-scenery--honey-garden .scenery-tree,
+.duo-scenery--honey-garden .scenery-butterflies { display: none !important; }
+
+.duo-scenery--peaceful-meadow .scenery-meadow-ground,
+.duo-scenery--peaceful-meadow .scenery-sheep--1,
+.duo-scenery--peaceful-meadow .scenery-sheep--2,
+.duo-scenery--peaceful-meadow .scenery-bench,
+.duo-scenery--peaceful-meadow .scenery-tree--1,
+.duo-scenery--peaceful-meadow .scenery-tree--2,
+.duo-scenery--peaceful-meadow .scenery-hill--back { display: block; }
+
+.duo-scenery--peaceful-meadow .scenery-kids-play { display: none !important; }
+
+/* Shared sky for daytime unique locations */
+.duo-scenery--olive-grove .scenery-sun,
+.duo-scenery--snow-peak .scenery-sun,
+.duo-scenery--village-well .scenery-sun,
+.duo-scenery--school-yard .scenery-sun,
+.duo-scenery--library-garden .scenery-sun,
+.duo-scenery--farm-fields .scenery-sun,
+.duo-scenery--rocky-canyon .scenery-sun,
+.duo-scenery--bamboo-grove .scenery-sun,
+.duo-scenery--cherry-blossom .scenery-sun,
+.duo-scenery--wheat-field .scenery-sun,
+.duo-scenery--coral-bay .scenery-sun,
+.duo-scenery--misty-falls .scenery-sun,
+.duo-scenery--lily-pond .scenery-sun,
+.duo-scenery--market-square .scenery-sun,
+.duo-scenery--river-bank .scenery-sun,
+.duo-scenery--harbor-cove .scenery-sun,
+.duo-scenery--spring-meadow .scenery-sun,
+.duo-scenery--pine-trail .scenery-sun,
+.duo-scenery--honey-garden .scenery-sun,
+.duo-scenery--peaceful-meadow .scenery-sun,
+.duo-scenery--olive-grove .scenery-cloud--1,
+.duo-scenery--olive-grove .scenery-cloud--2,
+.duo-scenery--village-well .scenery-cloud--1,
+.duo-scenery--school-yard .scenery-cloud--1,
+.duo-scenery--farm-fields .scenery-cloud--1,
+.duo-scenery--bamboo-grove .scenery-cloud--1,
+.duo-scenery--cherry-blossom .scenery-cloud--1,
+.duo-scenery--wheat-field .scenery-cloud--1,
+.duo-scenery--library-garden .scenery-cloud--1,
+.duo-scenery--river-bank .scenery-cloud--1,
+.duo-scenery--spring-meadow .scenery-cloud--1,
+.duo-scenery--peaceful-meadow .scenery-cloud--1,
+.duo-scenery--peaceful-meadow .scenery-cloud--2 { display: block; }
