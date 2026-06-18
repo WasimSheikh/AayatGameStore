@@ -229,11 +229,17 @@ function showRewardToast(message, ok = true) {
   showRewardToast._timer = setTimeout(() => { toast.hidden = true; }, 2600);
 }
 
+function getOwnedRewards() {
+  const p = typeof getAppProgress === 'function' ? getAppProgress() : progress;
+  return p?.ownedRewards || [];
+}
+
 function applyRewardCosmetics() {
-  const owned = (typeof progress !== 'undefined' ? progress.ownedRewards : []) || [];
+  const owned = getOwnedRewards();
+  const hasRainbowWorld = owned.includes('rainbow-world');
   const body = document.body;
   if (body) {
-    body.classList.toggle('reward-rainbow', owned.includes('rainbow-world'));
+    body.classList.toggle('reward-rainbow', hasRainbowWorld);
     body.classList.toggle('reward-golden-path', owned.includes('golden-path'));
     body.classList.toggle('reward-jannah', owned.includes('jannah-garden'));
     body.classList.toggle('reward-party', owned.includes('party-pop'));
@@ -241,6 +247,7 @@ function applyRewardCosmetics() {
   }
   const home = document.getElementById('homeScreen');
   if (home) {
+    home.classList.toggle('reward-rainbow-world', hasRainbowWorld);
     home.classList.toggle('reward-sparkle-home', owned.includes('sparkle-trail'));
     home.classList.toggle('reward-dua-bubbles', owned.includes('dua-bubbles'));
   }
@@ -255,6 +262,9 @@ function applyRewardCosmetics() {
   });
   document.querySelectorAll('.streak-stat').forEach((el) => {
     el.classList.toggle('reward-fire-boost', owned.includes('fire-boost'));
+  });
+  document.querySelectorAll('.duo-path-scene').forEach((el) => {
+    el.classList.toggle('has-rainbow-world', hasRainbowWorld);
   });
 }
 

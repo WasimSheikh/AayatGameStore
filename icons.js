@@ -54,7 +54,11 @@ function getNameArabic(node) {
 function pathNodeIcon(node, unlocked, completed) {
   if (!unlocked) return icon('lock', 'nq-icon--tile nq-icon--muted');
   if (completed) return icon('star', 'nq-icon--tile nq-icon--gold');
-  if (node.kind === 'name') {
+  if (node.kind === 'name' || node.kind === 'alphabet') {
+    const letter = node.icon || node.title;
+    if (node.kind === 'alphabet' && letter) {
+      return `<span class="node-arabic">${letter}</span>`;
+    }
     return `<span class="node-arabic">${getNameArabic(node)}</span>`;
   }
   const iconName = KIND_ICON_MAP[node.kind] || 'book';

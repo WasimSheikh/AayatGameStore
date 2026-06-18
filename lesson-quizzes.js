@@ -23,7 +23,7 @@ function firstStorySentence(story) {
 function pickWrongStoryOptions(learn, lesson) {
   const key = lesson.lessonKey || '';
   if (lesson.lessonType === 'salah') {
-    if (key === 'salah-1') {
+    if (key === 'salah-1' || learn.name === 'Wudu') {
       return [
         quizT('lesson.wrongSalahWudu1', {}, 'Wudu means eating before bed.'),
         quizT('lesson.wrongSalahWudu2', {}, 'We do Wudu after Salah.')
@@ -54,15 +54,10 @@ function pickWrongStoryOptions(learn, lesson) {
 
 function getMeaningDistractors(learn, lesson) {
   if (lesson.lessonType === 'salah') {
-    return lesson.lessonKey === 'salah-1'
-      ? [
-        quizT('lesson.wrongMeaningSleep', {}, 'Sleep'),
-        quizT('lesson.wrongMeaningFood', {}, 'Food')
-      ]
-      : [
-        quizT('lesson.wrongMeaningFood', {}, 'Food'),
-        quizT('lesson.wrongMeaningSleep', {}, 'Sleep')
-      ];
+    return [
+      quizT('lesson.wrongMeaningFood', {}, 'Food'),
+      quizT('lesson.wrongMeaningSleep', {}, 'Sleep')
+    ];
   }
   if (lesson.lessonType === 'manners') {
     return [
@@ -109,7 +104,7 @@ function makeMeaningQuiz(learn, lesson) {
 }
 
 function makeStoryRecallQuiz(learn, lesson) {
-  const story = learn.story || '';
+  const story = learn.story || learn.memoryHint || '';
   if (story.length < 12) return null;
 
   const correct = firstStorySentence(story);
@@ -133,6 +128,25 @@ function makeStoryRecallQuiz(learn, lesson) {
 }
 
 function makeSalahFactQuiz(learn, lesson) {
+  if (learn.reviewQuestion && learn.reviewOptions?.length) {
+    const options = [...learn.reviewOptions];
+    const answer = typeof learn.reviewAnswer === 'number'
+      ? learn.reviewAnswer
+      : options.indexOf(learn.reviewAnswer);
+    const isTrueFalse = options.length === 2 &&
+      options.every(o => /^(true|false|صح|خط|benar|salah|betul)/i.test(String(o)));
+    return {
+      type: 'quiz',
+      prompt: isTrueFalse
+        ? quizT('lesson.trueOrFalse', {}, 'True or false?')
+        : quizT('lesson.fromWhatYouLearned', {}, 'From what you learned'),
+      question: learn.reviewQuestion,
+      options,
+      answer: answer >= 0 ? answer : 0,
+      illustration: learn.illustration
+    };
+  }
+
   const key = lesson.lessonKey || (learn.name === 'Wudu' ? 'salah-1' : 'salah-0');
   if (key === 'salah-1') {
     const options = [
@@ -150,20 +164,7 @@ function makeSalahFactQuiz(learn, lesson) {
     };
   }
 
-  const options = [
-    quizT('lesson.salahTimes3', {}, '3 times'),
-    quizT('lesson.salahTimes5', {}, '5 times'),
-    quizT('lesson.salahTimes7', {}, '7 times')
-  ];
-  return {
-    type: 'quiz',
-    prompt: quizT('lesson.fromWhatYouLearned', {}, 'From what you learned'),
-    question: quizT('lesson.salahTimesQuestion', {},
-      () => 'How many times do Muslims pray each day?'),
-    options,
-    answer: 1,
-    illustration: learn.illustration
-  };
+  return makeStoryRecallQuiz(learn, lesson);
 }
 
 function makeMannersFactQuiz(learn, lesson) {
@@ -256,6 +257,7 @@ function alignLessonQuizzesFromLearn(lesson) {
   if (!lesson?.exercises?.length) return lesson;
   if (lesson.isCycleReview || lesson.lessonType === 'cycle-review') return lesson;
   if (lesson.isPostStoryGame || lesson.lessonType === 'story-game') return lesson;
+  if (lesson.lessonType === 'alphabet') return lesson;
 
   const learn = getLearnExercise(lesson);
   if (!learn) return lesson;

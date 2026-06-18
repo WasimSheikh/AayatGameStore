@@ -1,4 +1,4 @@
-/* ===== Interactive tile games — match, tap & story challenges ===== */
+/* ===== Interactive tile games — quizzes & story challenges ===== */
 
 function tileGamePrompt(key) {
   if (typeof I18n !== 'undefined') {
@@ -6,22 +6,15 @@ function tileGamePrompt(key) {
     if (line && line !== `games.${key}`) return line;
   }
   const fallbacks = {
-    nameMatch: 'Match each Name to its meaning!',
+    nameMatch: 'Link the Name to its meaning!',
     salahMatch: 'Match the Salah words!',
-    wuduMatch: 'Match Wudu steps!',
+    wuduMatch: 'Match the Wudu words!',
     mannersMatch: 'Match the manners!',
-    storyMatch: 'Match what you learned from the story!',
+    storyMatch: 'What did you learn from the story?',
     storyCharacter: 'Match the character!',
-    storyTap: 'Build the lesson phrase!',
-    reviewMatch: 'Quick match review!'
+    reviewMatch: 'Quick review!'
   };
-  return fallbacks[key] || 'Tap matching pairs!';
-}
-
-function truncateGameText(text, max = 42) {
-  const t = String(text || '').trim();
-  if (t.length <= max) return t;
-  return `${t.slice(0, max - 1)}…`;
+  return fallbacks[key] || 'Select the correct answer';
 }
 
 function pickDistractorNames(name, count = 2) {
@@ -32,45 +25,36 @@ function pickDistractorNames(name, count = 2) {
   return typeof shuffle === 'function' ? shuffle(source).slice(0, count) : source.slice(0, count);
 }
 
-function makeNameMatchExercise(name) {
+function makeOptionsQuiz(prompt, question, correct, wrongOptions) {
+  const options = typeof shuffle === 'function'
+    ? shuffle([correct, ...wrongOptions.slice(0, 2)])
+    : [correct, ...wrongOptions.slice(0, 2)];
+  return {
+    type: 'quiz',
+    prompt,
+    question,
+    options,
+    answer: options.indexOf(correct)
+  };
+}
+
+function makeNameLinkQuiz(name) {
   if (!name) return null;
   const loc = typeof getLocalizedName === 'function' ? getLocalizedName(name) : name;
   const distractors = pickDistractorNames(loc, 2).map(n =>
     (typeof getLocalizedName === 'function' ? getLocalizedName(n) : n)
   );
-  const names = [loc, ...distractors];
+  const prompt = tileGamePrompt('nameMatch');
+  const question = typeof I18n !== 'undefined'
+    ? I18n.t('games.nameLinkQuestion', { arabic: loc.arabic, name: loc.transliteration })
+    : `What is the meaning of ${loc.arabic} (${loc.transliteration})?`;
   return {
-    type: 'match',
-    prompt: tileGamePrompt('nameMatch'),
-    pairs: names.map(n => ({ left: n.arabic, right: n.meaning })),
+    ...makeOptionsQuiz(prompt, question, loc.meaning, distractors.map(d => d.meaning)),
     nameId: loc.id
   };
 }
 
-function makeNameTapExercise(name) {
-  if (!name) return null;
-  const loc = typeof getLocalizedName === 'function' ? getLocalizedName(name) : name;
-  const parts = loc.transliteration.split(/[\s-]+/).filter(Boolean);
-  if (parts.length < 2) return null;
-  const extra = pickDistractorNames(loc, 1).map(n =>
-    (typeof getLocalizedName === 'function' ? getLocalizedName(n) : n).transliteration.split(/[\s-]+/)[0]
-  ).filter(Boolean);
-  const words = typeof shuffle === 'function'
-    ? shuffle([...parts, ...extra, 'The', 'Allah'])
-    : [...parts, ...extra, 'The', 'Allah'];
-  return {
-    type: 'tap',
-    prompt: tileGamePrompt('nameMatch'),
-    question: typeof I18n !== 'undefined'
-      ? I18n.t('games.nameTapQuestion', { name: loc.transliteration })
-      : `Build the name: ${loc.transliteration}`,
-    words,
-    answer: parts,
-    nameId: loc.id
-  };
-}
-
-const SALAH_MATCH_PACKS = {
+const SALAH_LINK_PACKS = {
   'salah-0': [
     { left: 'صَلَاة', right: 'Salah (Prayer)' },
     { left: 'الله أكبر', right: 'Allahu Akbar' },
@@ -83,7 +67,7 @@ const SALAH_MATCH_PACKS = {
   ]
 };
 
-const MANNERS_MATCH_PACKS = {
+const MANNERS_LINK_PACKS = {
   'manners-0': [
     { left: 'السَّلَامُ عَلَيْكُمْ', right: 'Peace be upon you' },
     { left: 'Wa alaikum assalam', right: 'Reply to Salam' },
@@ -96,53 +80,56 @@ const MANNERS_MATCH_PACKS = {
   ]
 };
 
-function getSalahMatchPack(lesson) {
-  const key = lesson.lessonKey || (lesson.exercises?.[0]?.name === 'Wudu' ? 'salah-1' : 'salah-0');
-  return SALAH_MATCH_PACKS[key] || SALAH_MATCH_PACKS['salah-0'];
-}
-
-function getMannersMatchPack(lesson) {
-  const key = lesson.lessonKey || (lesson.icon === '🤗' ? 'manners-1' : 'manners-0');
-  return MANNERS_MATCH_PACKS[key] || MANNERS_MATCH_PACKS['manners-0'];
-}
-
-function makeSalahMatchExercise(lesson) {
-  const key = lesson.lessonKey || (lesson.exercises?.[0]?.name === 'Wudu' ? 'salah-1' : 'salah-0');
+function getSalahLinkPack(lesson) {
   const learn = lesson.exercises?.find(ex => ex.type === 'learn');
-  const pairs = getSalahMatchPack(lesson).map(p => ({ ...p }));
   if (learn?.arabic) {
-    pairs[0] = { left: learn.arabic, right: learn.meaning || learn.name };
+    const pack = [{ left: learn.arabic, right: learn.meaning || learn.name }];
+    (learn.linkPairs || []).forEach((pair) => pack.push({ ...pair }));
+    if (pack.length >= 2) return pack;
   }
-  return {
-    type: 'match',
-    prompt: key === 'salah-1' ? tileGamePrompt('wuduMatch') : tileGamePrompt('salahMatch'),
-    pairs
-  };
+  const key = lesson.lessonKey || (lesson.exercises?.[0]?.name === 'Wudu' ? 'salah-1' : 'salah-0');
+  return SALAH_LINK_PACKS[key] || SALAH_LINK_PACKS['salah-0'];
+}
+
+function getMannersLinkPack(lesson) {
+  const key = lesson.lessonKey || (lesson.icon === '🤗' ? 'manners-1' : 'manners-0');
+  return MANNERS_LINK_PACKS[key] || MANNERS_LINK_PACKS['manners-0'];
+}
+
+function makePairLinkQuiz(pair, pack, prompt) {
+  const wrong = pack.filter(p => p.right !== pair.right).map(p => p.right);
+  const question = /[\u0600-\u06FF]/.test(pair.left)
+    ? (typeof I18n !== 'undefined'
+      ? I18n.t('games.arabicMeaningQuestion', { arabic: pair.left })
+      : `What does ${pair.left} mean?`)
+    : (typeof I18n !== 'undefined'
+      ? I18n.t('games.goesWithQuestion', { text: pair.left })
+      : `What goes with "${pair.left}"?`);
+  return makeOptionsQuiz(prompt, question, pair.right, wrong);
+}
+
+function makeSalahLinkQuiz(lesson) {
+  const learn = lesson.exercises?.find(ex => ex.type === 'learn');
+  const pack = getSalahLinkPack(lesson).map(p => ({ ...p }));
+  if (!pack.length) return null;
+  const prompt = (learn?.name === 'Wudu' || lesson.lessonKey === 'salah-1')
+    ? tileGamePrompt('wuduMatch')
+    : tileGamePrompt('salahMatch');
+  return makePairLinkQuiz(pack[0], pack, prompt);
 }
 
 function makeSalahTapExercise(lesson) {
-  const key = lesson.lessonKey || (lesson.exercises?.[0]?.name === 'Wudu' ? 'salah-1' : 'salah-0');
-  if (key === 'salah-1') return null;
-  return {
-    type: 'tap',
-    prompt: tileGamePrompt('salahMatch'),
-    question: typeof I18n !== 'undefined' ? I18n.t('games.salahTapQuestion') : 'We pray...',
-    words: ['before', '5', 'times', 'every', 'day', 'night', 'once', 'Allah'],
-    answer: ['5', 'times', 'every', 'day']
-  };
+  if (lesson.exercises?.some(ex => ex.type === 'tap')) return null;
+  return null;
 }
 
-function makeMannersMatchExercise(lesson) {
+function makeMannersLinkQuiz(lesson) {
   const learn = lesson.exercises?.find(ex => ex.type === 'learn');
-  const pairs = getMannersMatchPack(lesson).map(p => ({ ...p }));
+  const pack = getMannersLinkPack(lesson).map(p => ({ ...p }));
   if (learn?.arabic) {
-    pairs[0] = { left: learn.arabic, right: learn.meaning || learn.name };
+    pack[0] = { left: learn.arabic, right: learn.meaning || learn.name };
   }
-  return {
-    type: 'match',
-    prompt: tileGamePrompt('mannersMatch'),
-    pairs
-  };
+  return makePairLinkQuiz(pack[0], pack, tileGamePrompt('mannersMatch'));
 }
 
 function makeMannersTapExercise(lesson) {
@@ -176,9 +163,12 @@ function enrichLessonWithTileGames(lesson) {
   if (!lesson?.exercises?.length) return lesson;
   if (lesson.isCycleReview || lesson.lessonType === 'cycle-review') return lesson;
   if (lesson.isPostStoryGame || lesson.lessonType === 'story-game') return lesson;
+  if (lesson.lessonType === 'alphabet') return lesson;
 
   const exercises = [...lesson.exercises];
-  const hasMatch = exercises.some(ex => ex.type === 'match');
+  const hasLinkQuiz = exercises.some(ex =>
+    ex.type === 'quiz' && ex.prompt === tileGamePrompt('nameMatch')
+  );
   const hasTap = exercises.some(ex => ex.type === 'tap');
 
   if (lesson.lessonType === 'name' || lesson.nameId) {
@@ -186,17 +176,20 @@ function enrichLessonWithTileGames(lesson) {
       ? getLocalizedName(lesson.nameId)
       : (typeof getNameById === 'function' ? getNameById(lesson.nameId) : null);
     const games = [];
-    if (!hasMatch && name) games.push(makeNameMatchExercise(name));
-    if (!hasTap && name) games.push(makeNameTapExercise(name));
+    if (!hasLinkQuiz && name) games.push(makeNameLinkQuiz(name));
     insertBeforeLastQuiz(exercises, games);
   } else if (lesson.lessonType === 'salah') {
     const games = [];
-    if (!hasMatch) games.push(makeSalahMatchExercise(lesson));
+    if (!exercises.some(ex => ex.type === 'quiz' && ex.prompt === tileGamePrompt('salahMatch'))) {
+      games.push(makeSalahLinkQuiz(lesson));
+    }
     if (!hasTap) games.push(makeSalahTapExercise(lesson));
     insertAfterLearn(exercises, games);
   } else if (lesson.lessonType === 'manners') {
     const games = [];
-    if (!hasMatch) games.push(makeMannersMatchExercise(lesson));
+    if (!exercises.some(ex => ex.type === 'quiz' && ex.prompt === tileGamePrompt('mannersMatch'))) {
+      games.push(makeMannersLinkQuiz(lesson));
+    }
     if (!hasTap) games.push(makeMannersTapExercise(lesson));
     insertAfterLearn(exercises, games);
   }
@@ -215,90 +208,33 @@ function getLocalizedStoryScene(story, sceneIndex) {
   return scene;
 }
 
-function buildStoryCharacterMatch(story) {
-  const pairs = [];
-  const seen = new Set();
-  story.scenes.forEach((rawScene, sceneIndex) => {
-    if (rawScene.type !== 'dialogue') return;
-    const scene = getLocalizedStoryScene(story, sceneIndex);
-    const character = scene.character || 'Friend';
-    if (seen.has(character)) return;
-    seen.add(character);
-    pairs.push({
-      left: character,
-      right: scene.avatar || '💬'
-    });
-  });
-  if (pairs.length < 2) return null;
-  return {
-    type: 'match',
-    prompt: tileGamePrompt('storyCharacter'),
-    pairs: pairs.slice(0, 3)
-  };
-}
-
-function buildStoryQuestionMatch(story) {
-  const pairs = [];
-  story.scenes.forEach((rawScene, sceneIndex) => {
-    if (rawScene.type !== 'question') return;
-    const scene = getLocalizedStoryScene(story, sceneIndex);
-    if (!scene.options?.length || typeof scene.answer !== 'number') return;
-    pairs.push({
-      left: truncateGameText(scene.question, 38),
-      right: truncateGameText(scene.options[scene.answer], 38)
-    });
-  });
-  if (pairs.length < 2) return null;
-  return {
-    type: 'match',
-    prompt: tileGamePrompt('storyMatch'),
-    pairs: pairs.slice(0, 3)
-  };
-}
-
 function buildStoryPostGames(story) {
   if (!story?.scenes?.length) return [];
 
-  const exercises = [];
-  const characterMatch = buildStoryCharacterMatch(story);
-  const questionMatch = buildStoryQuestionMatch(story);
+  for (let i = 0; i < story.scenes.length; i++) {
+    const raw = story.scenes[i];
+    if (raw.type !== 'question') continue;
+    const scene = getLocalizedStoryScene(story, i);
+    if (!scene?.options?.length || typeof scene.answer !== 'number') continue;
+    return [{
+      type: 'quiz',
+      prompt: tileGamePrompt('storyMatch'),
+      question: scene.question,
+      options: [...scene.options],
+      answer: scene.answer
+    }];
+  }
 
-  if (questionMatch) exercises.push(questionMatch);
-  else if (characterMatch) exercises.push(characterMatch);
-
-  // Skip "build the lesson phrase" tap — first words of long lesson text were too hard for kids.
-
-  return exercises.slice(0, 2);
+  return [];
 }
 
-function buildReviewMatchQuestions(cycleNum) {
-  const nodes = typeof getCyclePathNodes === 'function'
-    ? getCyclePathNodes(cycleNum)
-    : [];
-  const pairs = [];
-
-  nodes.forEach((node) => {
-    if (node.kind === 'name' && node.nameId) {
-      const name = typeof getLocalizedName === 'function'
-        ? getLocalizedName(node.nameId)
-        : (typeof getNameById === 'function' ? getNameById(node.nameId) : null);
-      if (name) pairs.push({ left: name.arabic, right: name.meaning });
-    }
-  });
-
-  if (pairs.length < 3) return [];
-
-  const picked = typeof shuffle === 'function' ? shuffle(pairs).slice(0, 3) : pairs.slice(0, 3);
-  return [{
-    type: 'match',
-    prompt: tileGamePrompt('reviewMatch'),
-    pairs: picked
-  }];
+function buildReviewMatchQuestions() {
+  return [];
 }
 
 if (typeof window !== 'undefined') {
   window.enrichLessonWithTileGames = enrichLessonWithTileGames;
   window.buildStoryPostGames = buildStoryPostGames;
   window.buildReviewMatchQuestions = buildReviewMatchQuestions;
-  window.makeNameMatchExercise = makeNameMatchExercise;
+  window.makeNameLinkQuiz = makeNameLinkQuiz;
 }

@@ -37,10 +37,20 @@ function localizeMeaningQuiz(name, prompts) {
 }
 
 function localizeAssociationQuiz(name, prompts) {
-  const related = (name.relatedIds || []).map(id => getLocalizedName(id)).filter(Boolean);
-  if (!related.length) return null;
-  const partner = related[0];
-  const distractors = (typeof getDistractors === 'function' ? getDistractors(partner) : [])
+  const baseName = typeof getNameById === 'function' ? getNameById(name.id) : name;
+  const pickPartner = typeof pickRelatedPartner === 'function'
+    ? pickRelatedPartner
+    : (n) => {
+      const related = (n.relatedIds || []).map(id => getLocalizedName(id)).filter(Boolean);
+      return related.length ? related[0] : null;
+    };
+  const partnerBase = pickPartner(baseName || name);
+  if (!partnerBase) return null;
+  const partner = getLocalizedName(partnerBase);
+  const getDistractorFn = typeof getAssociationDistractors === 'function'
+    ? getAssociationDistractors
+    : getDistractors;
+  const distractors = getDistractorFn(baseName || name, partnerBase)
     .map(getLocalizedName);
   const options = typeof shuffle === 'function'
     ? shuffle([partner.meaning, ...distractors.map(d => d.meaning)])
@@ -54,7 +64,8 @@ function localizeAssociationQuiz(name, prompts) {
     }),
     options,
     answer: options.indexOf(partner.meaning),
-    nameId: partner.id
+    nameId: partner.id,
+    quizKind: 'association'
   };
 }
 
@@ -70,7 +81,6 @@ function localizeNameLesson(lesson) {
         ...ex,
         prompt: prompts.learn || I18n.t('lesson.learnTheName'),
         meaning: name.meaning,
-        story: name.story,
         association: name.association,
         memoryHint: name.memoryHint,
         illustration: ex.illustration || (typeof getNameIllustrationKey === 'function'

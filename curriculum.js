@@ -22,6 +22,54 @@ function getDistractors(name, count = 2) {
   return shuffle(source).slice(0, count);
 }
 
+function pickRelatedPartner(name) {
+  const related = (name.relatedIds || [])
+    .map(getNameById)
+    .filter(n => n && n.id !== name.id);
+  if (!related.length) return null;
+  return shuffle(related)[0];
+}
+
+function getAssociationDistractors(name, partner, count = 2) {
+  const excludeIds = new Set([name.id, partner.id]);
+  const excludeMeanings = new Set([name.meaning, partner.meaning]);
+  (name.relatedIds || []).forEach((id) => {
+    const related = getNameById(id);
+    if (related) excludeMeanings.add(related.meaning);
+  });
+
+  const otherUnits = NAMES_99.filter(n =>
+    !excludeIds.has(n.id) &&
+    n.unit !== name.unit &&
+    !excludeMeanings.has(n.meaning)
+  );
+  const sameUnit = NAMES_99.filter(n =>
+    !excludeIds.has(n.id) &&
+    n.unit === name.unit &&
+    !excludeMeanings.has(n.meaning)
+  );
+
+  const picked = [];
+  const seenMeanings = new Set(excludeMeanings);
+  for (const n of shuffle([...otherUnits, ...sameUnit])) {
+    if (seenMeanings.has(n.meaning)) continue;
+    seenMeanings.add(n.meaning);
+    picked.push(n);
+    if (picked.length >= count) break;
+  }
+
+  if (picked.length < count) {
+    for (const n of shuffle(NAMES_99)) {
+      if (excludeIds.has(n.id) || seenMeanings.has(n.meaning)) continue;
+      seenMeanings.add(n.meaning);
+      picked.push(n);
+      if (picked.length >= count) break;
+    }
+  }
+
+  return picked;
+}
+
 function makeQuiz(question, correctName, distractorNames, prompt = 'Select the correct answer') {
   const options = shuffle([
     correctName.meaning,
@@ -47,15 +95,40 @@ function makeNameQuiz(name, prompt) {
 }
 
 function makeAssociationQuiz(name) {
-  const related = name.relatedIds.map(getNameById).filter(Boolean);
-  if (!related.length) return null;
-  const partner = related[0];
-  return makeQuiz(
-    ` ${name.transliteration} connects with ${partner.transliteration}. What does ${partner.transliteration} mean?`,
-    partner,
-    getDistractors(partner),
-    'Association — connect the Names'
-  );
+  const partner = pickRelatedPartner(name);
+  if (!partner) return null;
+  return {
+    ...makeQuiz(
+      `${name.transliteration} connects with ${partner.transliteration}. What does ${partner.transliteration} mean?`,
+      partner,
+      getAssociationDistractors(name, partner),
+      'Association — connect the Names'
+    ),
+    quizKind: 'association'
+  };
+}
+
+function refreshDynamicQuizzes(lesson) {
+  if (!lesson || (lesson.lessonType !== 'name' && !lesson.nameId)) return lesson;
+  const name = typeof getLocalizedName === 'function'
+    ? getLocalizedName(lesson.nameId)
+    : getNameById(lesson.nameId);
+  if (!name) return lesson;
+
+  const exercises = lesson.exercises.map((ex) => {
+    const isAssociation = ex.type === 'quiz' && (
+      ex.quizKind === 'association' ||
+      /connects with/i.test(ex.question || '')
+    );
+    if (!isAssociation) return ex;
+    if (typeof I18n !== 'undefined' && I18n.getLang() !== 'en' && typeof localizeAssociationQuiz === 'function') {
+      const prompts = typeof getNameLessonPrompts === 'function' ? getNameLessonPrompts() : {};
+      return localizeAssociationQuiz(name, prompts) || ex;
+    }
+    return makeAssociationQuiz(name) || ex;
+  });
+
+  return { ...lesson, exercises };
 }
 
 function buildNameLesson(name, colorIdx) {
@@ -69,7 +142,6 @@ function buildNameLesson(name, colorIdx) {
       arabic: name.arabic,
       name: name.transliteration,
       meaning: name.meaning,
-      story: name.story,
       association: name.association,
       memoryHint: name.memoryHint,
       nameId: name.id,
@@ -92,44 +164,8 @@ function buildNameLesson(name, colorIdx) {
 }
 
 function getSalahPool() {
-  return [
-    {
-      title: 'Salah Basics',
-      icon: '🕌',
-      color: '#1cb0f6',
-      xp: 20,
-      lessonType: 'salah',
-      lessonKey: 'salah-0',
-      exercises: [
-        { type: 'learn', prompt: 'Did you know?', arabic: 'صَلَاة', name: 'Salah', meaning: 'Prayer',
-          illustration: 'masjid',
-          story: 'Muslims pray 5 times a day to remember Allah. Salah connects our heart to our Creator!' },
-        { type: 'quiz', prompt: 'Select the correct answer', illustration: 'masjid',
-          question: 'How many times do Muslims pray each day?',
-          options: ['3 times', '5 times', '7 times'], answer: 1 },
-        { type: 'quiz', prompt: 'Select the correct answer', illustration: 'dua-hands',
-          question: 'What do we say to start prayer?',
-          options: ['Bismillah', 'Allahu Akbar', 'Alhamdulillah'], answer: 1 }
-      ]
-    },
-    {
-      title: 'Salah Basics',
-      icon: '🕌',
-      color: '#2dd4bf',
-      xp: 20,
-      lessonType: 'salah',
-      lessonKey: 'salah-1',
-      exercises: [
-        { type: 'learn', prompt: 'New word', arabic: 'وُضُوء', name: 'Wudu', meaning: 'Ablution (washing before prayer)',
-          illustration: 'wudu-home',
-          story: 'Before Salah, we wash our hands, mouth, nose, face, arms, head, and feet. Wudu makes us clean for Allah!' },
-        { type: 'tap', prompt: 'Put in order', illustration: 'wudu-home', question: 'We do Wudu BEFORE...',
-          words: ['eating', 'Salah', 'sleeping', 'playing'], answer: ['Salah'] },
-        { type: 'quiz', prompt: 'True or false?', illustration: 'wudu-home', question: 'Wudu means washing before prayer.',
-          options: ['True', 'False'], answer: 0 }
-      ]
-    }
-  ];
+  if (typeof getSalahLessonPool === 'function') return getSalahLessonPool();
+  return [];
 }
 
 function getProphetPool() {
@@ -247,7 +283,7 @@ function buildLearningPath() {
       xp: story.xp || 25
     });
 
-    const salah = salahPool[c % salahPool.length];
+    const salah = salahPool[c] || salahPool[c % salahPool.length];
     nodes.push({
       id: `path-c${c}-salah`,
       kind: 'salah',
@@ -256,7 +292,7 @@ function buildLearningPath() {
       icon: salah.icon,
       color: salah.color,
       xp: salah.xp,
-      lesson: { ...salah, id: `path-c${c}-salah`, lessonKey: `salah-${c % salahPool.length}` }
+      lesson: { ...salah, id: `path-c${c}-salah` }
     });
 
     const prophet = prophetPool[c % prophetPool.length];
@@ -305,5 +341,6 @@ function initLearningPath() {
 if (typeof window !== 'undefined') {
   window.buildLearningPath = buildLearningPath;
   window.initLearningPath = initLearningPath;
+  window.refreshDynamicQuizzes = refreshDynamicQuizzes;
   window.LEARNING_PATH = LEARNING_PATH;
 }

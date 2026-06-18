@@ -76,6 +76,8 @@ const ProgressStore = (() => {
     if (!Array.isArray(merged.expandedUnits)) merged.expandedUnits = [1];
     if (typeof merged.stars !== 'number') merged.stars = 0;
     if (!Array.isArray(merged.ownedRewards)) merged.ownedRewards = [];
+    if (!Array.isArray(merged.completedAlphabetPath)) merged.completedAlphabetPath = [];
+    if (!Array.isArray(merged.masteredLetters)) merged.masteredLetters = [];
     return merged;
   }
 

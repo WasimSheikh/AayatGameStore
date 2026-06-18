@@ -1026,26 +1026,26 @@
 
 /* —— Rainbow valley —— */
 .scenery-rainbow {
-  top: 8%;
+  top: 6%;
   left: 50%;
   transform: translateX(-50%);
-  width: 75%;
-  height: 38%;
+  width: 62%;
+  height: 28%;
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    #ef4444 12%,
-    #f97316 22%,
-    #eab308 32%,
-    #22c55e 42%,
-    #3b82f6 52%,
-    #8b5cf6 62%,
-    #ec4899 72%,
-    transparent 88%
+    rgba(255, 228, 230, 0.5) 10%,
+    rgba(255, 237, 213, 0.42) 22%,
+    rgba(254, 249, 195, 0.36) 34%,
+    rgba(209, 250, 229, 0.36) 46%,
+    rgba(186, 230, 253, 0.4) 58%,
+    rgba(233, 213, 255, 0.42) 70%,
+    rgba(252, 231, 243, 0.34) 82%,
+    transparent 94%
   );
-  opacity: .75;
-  filter: blur(1px);
+  opacity: .48;
+  filter: blur(14px);
 }
 
 .scenery-rainbow-hill {

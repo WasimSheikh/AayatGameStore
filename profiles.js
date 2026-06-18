@@ -186,7 +186,9 @@ const ProfileManager = {
         masteredNames: [],
         expandedUnits: [1],
         stars: 0,
-        ownedRewards: []
+        ownedRewards: [],
+        completedAlphabetPath: [],
+        masteredLetters: []
       });
     }
 

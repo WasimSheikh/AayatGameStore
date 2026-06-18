@@ -13,7 +13,9 @@ const DEFAULT_PROGRESS = {
   masteredNames: [],
   expandedUnits: [1],
   stars: 0,
-  ownedRewards: []
+  ownedRewards: [],
+  completedAlphabetPath: [],
+  masteredLetters: []
 };
 
 let progress = loadProgress();
@@ -28,6 +30,48 @@ let matchState = { selected: null, matched: new Set(), pairs: [] };
 let tapState = { answer: [], available: [] };
 let lastCompleteSession = null;
 let appHomeReady = false;
+let activeLearningTrack = 'names';
+
+function loadActiveTrack() {
+  try {
+    const saved = localStorage.getItem('noorquest_track');
+    if (saved === 'alphabet' || saved === 'names') activeLearningTrack = saved;
+  } catch { /* ignore */ }
+}
+
+function getActiveTrack() {
+  return activeLearningTrack;
+}
+
+function setActiveTrack(track) {
+  if (track !== 'alphabet' && track !== 'names') return;
+  activeLearningTrack = track;
+  try { localStorage.setItem('noorquest_track', track); } catch { /* ignore */ }
+  renderTrackSlider();
+  renderNamesProgress();
+  renderPath({ scrollSmooth: false });
+  rotateHomeSpeech();
+}
+
+function getPathDataRaw() {
+  if (getActiveTrack() === 'alphabet') {
+    return window.ALPHABET_PATH || [];
+  }
+  return window.LEARNING_PATH || (typeof LEARNING_PATH !== 'undefined' ? LEARNING_PATH : []);
+}
+
+function getPathCompletedIds() {
+  if (getActiveTrack() === 'alphabet') {
+    if (!Array.isArray(progress.completedAlphabetPath)) progress.completedAlphabetPath = [];
+    return progress.completedAlphabetPath;
+  }
+  return progress.completedPath || [];
+}
+
+function incrementLessonCorrect() {
+  lessonCorrect++;
+}
+
 let pendingStoryCompletion = null;
 
 function isAppHomeReady() {
@@ -46,10 +90,27 @@ function loadProgress() {
     if (!merged.completedPath?.length) merged.completedPath = [];
     if (typeof merged.stars !== 'number') merged.stars = 0;
     if (!Array.isArray(merged.ownedRewards)) merged.ownedRewards = [];
-    return merged;
+    if (!Array.isArray(merged.completedAlphabetPath)) merged.completedAlphabetPath = [];
+    if (!Array.isArray(merged.masteredLetters)) merged.masteredLetters = [];
+    return mergeLegacyOwnedRewards(merged);
   } catch {
     return { ...defaults };
   }
+}
+
+function mergeLegacyOwnedRewards(merged) {
+  if (Array.isArray(merged.ownedRewards) && merged.ownedRewards.length) return merged;
+  try {
+    const activeKey = typeof ProgressStore !== 'undefined' ? ProgressStore.getStorageKey() : STORAGE_KEY;
+    if (activeKey === STORAGE_KEY) return merged;
+    const legacyRaw = localStorage.getItem(STORAGE_KEY);
+    if (!legacyRaw) return merged;
+    const legacy = JSON.parse(legacyRaw);
+    if (Array.isArray(legacy.ownedRewards) && legacy.ownedRewards.length) {
+      merged.ownedRewards = [...legacy.ownedRewards];
+    }
+  } catch { /* ignore */ }
+  return merged;
 }
 
 function saveProgress() {
@@ -103,9 +164,13 @@ const completeScreen = $('#completeScreen');
 const rewardsScreen = $('#rewardsScreen');
 
 function init() {
+  loadActiveTrack();
   ensureLearningPath();
   restoreProgressBackup();
   if (typeof UserSettings !== 'undefined') UserSettings.load();
+  const prevRewardCount = progress.ownedRewards?.length || 0;
+  progress = loadProgress();
+  if ((progress.ownedRewards?.length || 0) > prevRewardCount) saveProgress();
   if (typeof I18n !== 'undefined' && typeof UserSettings !== 'undefined') {
     I18n.lang = UserSettings.getLanguage();
   }
@@ -123,6 +188,7 @@ function init() {
 function initHomeScreen() {
   appHomeReady = true;
   showScreen('home');
+  renderTrackSlider();
   renderNamesProgress();
   renderPath();
   rotateHomeSpeech();
@@ -218,6 +284,7 @@ function reloadAppForProfile() {
   renderStats();
   renderLessonHearts();
   if (appHomeReady) {
+    renderTrackSlider();
     renderNamesProgress();
     renderPath();
     rotateHomeSpeech();
@@ -270,6 +337,12 @@ function bindEvents() {
     }
   });
 
+  document.getElementById('trackSlider')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-track]');
+    if (!btn?.dataset.track) return;
+    setActiveTrack(btn.dataset.track);
+  });
+
   if (typeof bindArabicReadButtons === 'function') {
     bindArabicReadButtons(document.getElementById('lessonScreen'));
   }
@@ -285,6 +358,7 @@ function showScreen(name) {
   if (name === 'lesson') lessonScreen.classList.add('active');
   if (name === 'complete') completeScreen.classList.add('active');
   if (name === 'rewards') rewardsScreen?.classList.add('active');
+  if (name === 'home' && typeof applyRewardCosmetics === 'function') applyRewardCosmetics();
 }
 
 if (typeof window !== 'undefined') {
@@ -300,6 +374,10 @@ function ensureLearningPath() {
   }
   if (typeof LEARNING_PATH === 'undefined' || !LEARNING_PATH.length) {
     LEARNING_PATH = window.LEARNING_PATH || [];
+  }
+  if (typeof initAlphabetPath === 'function') initAlphabetPath();
+  else if (typeof buildAlphabetPath === 'function') {
+    window.ALPHABET_PATH = buildAlphabetPath();
   }
 }
 
@@ -343,10 +421,38 @@ function renderHeartsRow(el, count, max = 5) {
     : `${count} hearts remaining`);
 }
 
+function renderTrackSlider() {
+  const slider = document.getElementById('trackSlider');
+  if (!slider) return;
+  const track = getActiveTrack();
+  slider.querySelectorAll('[data-track]').forEach((btn) => {
+    const active = btn.dataset.track === track;
+    btn.classList.toggle('track-slider__option--active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  slider.dataset.track = track;
+}
+
 function renderNamesProgress() {
   if (!appHomeReady) return;
   const el = $('#namesProgress');
   if (!el) return;
+
+  if (getActiveTrack() === 'alphabet') {
+    const total = (window.ARABIC_LETTERS || []).length || 28;
+    const completed = (progress.completedAlphabetPath || []).length;
+    const pct = Math.round((completed / total) * 100);
+    el.innerHTML = `
+      <div class="names-progress-header">
+        <span>${typeof I18n !== 'undefined' ? I18n.t('alphabet.journey') : 'Arabic Alphabet'}</span>
+        <span class="names-count">${typeof I18n !== 'undefined' ? I18n.t('alphabet.count', { completed, total }) : `${completed} / ${total}`}</span>
+      </div>
+      <div class="names-progress-bar"><div class="names-progress-fill names-progress-fill--alphabet" style="width:${pct}%"></div></div>
+      <p class="names-strategy">${icon('book', 'nq-icon--inline')} ${typeof I18n !== 'undefined' ? I18n.t('alphabet.strategy') : 'Swipe to meet each letter, trace on the gray line, then write it yourself!'}</p>
+    `;
+    return;
+  }
+
   const completed = progress.completedPath.filter(id => /-n\d$/.test(id)).length;
   const pct = Math.round((completed / 99) * 100);
   el.innerHTML = `
@@ -363,11 +469,13 @@ function renderNamesProgress() {
 let glowPathNodeId = null;
 
 function isPathNodeCompleted(nodeId) {
-  return (progress.completedPath || []).includes(nodeId);
+  return getPathCompletedIds().includes(nodeId);
 }
 
 function getCurrentPathNodeId() {
-  const path = window.LEARNING_PATH || LEARNING_PATH || [];
+  const path = typeof getLocalizedPathData === 'function' && getActiveTrack() === 'names'
+    ? getLocalizedPathData()
+    : getPathDataRaw();
   for (const node of path) {
     if (!isPathNodeCompleted(node.id)) return node.id;
   }
@@ -387,9 +495,10 @@ function isPathNodeLocked(nodeId) {
 }
 
 function markPathComplete(nodeId) {
-  const wasNew = !progress.completedPath.includes(nodeId);
+  const arr = getPathCompletedIds();
+  const wasNew = !arr.includes(nodeId);
   if (wasNew) {
-    progress.completedPath.push(nodeId);
+    arr.push(nodeId);
     const nextId = getCurrentPathNodeId();
     if (nextId) glowPathNodeId = nextId;
   }
@@ -434,9 +543,9 @@ function renderPath(options = {}) {
   if (!appHomeReady) return;
   const path = $('#learningPath');
   if (!path) return;
-  const pathData = typeof getLocalizedPathData === 'function'
+  const pathData = getActiveTrack() === 'names' && typeof getLocalizedPathData === 'function'
     ? getLocalizedPathData()
-    : (window.LEARNING_PATH || LEARNING_PATH || []);
+    : getPathDataRaw();
   const currentId = getCurrentPathNodeId();
   path.innerHTML = '';
 
@@ -457,6 +566,7 @@ function renderPath(options = {}) {
   } else {
     scrollToCurrentPathTile({ smooth: !!options.scrollSmooth });
   }
+  if (typeof applyRewardCosmetics === 'function') applyRewardCosmetics();
 }
 
 const TILE_ROW_HEIGHT = 112;
@@ -782,6 +892,7 @@ function buildNodeCircleClass(node) {
     salah: 'node-circle--salah',
     prophet: 'node-circle--prophet',
     manners: 'node-circle--manners',
+    alphabet: 'node-circle--alphabet',
     'cycle-review': 'node-circle--review'
   };
   return `node-circle ${map[node.kind] || ''}`.trim();
@@ -803,6 +914,7 @@ function buildPathTile(node, index, currentId, totalInUnit, stepNum) {
   if (node.kind === 'prophet') cls += ' path-node--prophet';
   if (node.kind === 'manners') cls += ' path-node--manners';
   if (node.kind === 'cycle-review') cls += ' path-node--review';
+  if (node.kind === 'alphabet') cls += ' path-node--alphabet';
   if (locked) cls += ' locked';
   if (completed) cls += ' completed replayable';
   if (isCurrent) cls += ' current';
@@ -888,6 +1000,7 @@ function getNodeKindLabel(kind) {
     salah: 'Salah',
     prophet: 'Prophet Story',
     manners: 'Manners',
+    alphabet: 'Alphabet',
     'cycle-review': 'Level Review'
   };
   return labels[kind] || 'Lesson';
@@ -903,9 +1016,9 @@ function shadeColor(hex, percent) {
 }
 
 function startPathNode(nodeId) {
-  const pathData = typeof getLocalizedPathData === 'function'
+  const pathData = getActiveTrack() === 'names' && typeof getLocalizedPathData === 'function'
     ? getLocalizedPathData()
-    : (window.LEARNING_PATH || LEARNING_PATH || []);
+    : getPathDataRaw();
   const node = pathData.find(n => n.id === nodeId);
   if (!node || !isPathNodeClickable(nodeId)) return;
 
@@ -926,7 +1039,7 @@ function startPathNode(nodeId) {
   }
 
   if (node.lesson) {
-    const rawNode = (window.LEARNING_PATH || LEARNING_PATH || []).find(n => n.id === nodeId);
+    const rawNode = getPathDataRaw().find(n => n.id === nodeId);
     startLesson(rawNode?.lesson || node.lesson);
     return;
   }
@@ -934,7 +1047,7 @@ function startPathNode(nodeId) {
 
 // ===== Lesson Flow =====
 function findLessonRaw(id) {
-  const pathData = window.LEARNING_PATH || LEARNING_PATH || [];
+  const pathData = getPathDataRaw();
   const node = pathData.find(n => n.lesson?.id === id || n.id === id);
   if (node?.lesson) return node.lesson;
   for (const n of pathData) {
@@ -953,6 +1066,9 @@ function startLesson(lessonOrId) {
   if (!raw || !raw.exercises?.length) return;
 
   raw = typeof localizeLesson === 'function' ? localizeLesson(raw) : raw;
+  if (typeof refreshDynamicQuizzes === 'function') {
+    raw = refreshDynamicQuizzes(raw);
+  }
   if (typeof enrichLessonWithTileGames === 'function') {
     raw = enrichLessonWithTileGames(raw);
   }
@@ -1016,7 +1132,7 @@ function redoFromBeginning() {
   const session = lastCompleteSession;
   if (!session?.pathNodeId) return;
 
-  const rawNode = (window.LEARNING_PATH || LEARNING_PATH || []).find(n => n.id === session.pathNodeId);
+  const rawNode = getPathDataRaw().find(n => n.id === session.pathNodeId);
   if (!rawNode) return;
 
   activePathNode = { ...(typeof localizePathNode === 'function' ? localizePathNode(rawNode) : rawNode), isReplay: true };
@@ -1054,6 +1170,8 @@ function renderExercise() {
   matchState = {
     selected: null,
     matched: new Set(),
+    left: [],
+    right: [],
     pairs: ex.type === 'match' && ex.pairs ? shuffleMatchPairs(ex) : []
   };
   tapState = { answer: [], available: ex.words ? [...ex.words] : [] };
@@ -1065,6 +1183,15 @@ function renderExercise() {
   if ($('#checkBtn') && typeof I18n !== 'undefined') $('#checkBtn').textContent = I18n.t('lesson.check');
   if ($('#continueBtn') && typeof I18n !== 'undefined') $('#continueBtn').textContent = I18n.t('lesson.continue');
   $('#continueBtn').hidden = ex.type !== 'learn';
+  if (ex.type === 'letter-slide') {
+    $('#checkBtn').hidden = true;
+    $('#continueBtn').hidden = true;
+  }
+  const isDrawEx = ex.type === 'trace' || ex.type === 'write';
+  if (isDrawEx) {
+    $('#checkBtn').hidden = true;
+    $('#continueBtn').hidden = true;
+  }
 
   const body = $('#exerciseBody');
   body.innerHTML = '';
@@ -1073,6 +1200,7 @@ function renderExercise() {
   const lessonScreen = document.getElementById('lessonScreen');
   card?.classList.toggle('exercise-card--match', ex.type === 'match');
   lessonScreen?.classList.toggle('lesson-screen--match', ex.type === 'match');
+  lessonScreen?.classList.toggle('lesson-screen--draw', isDrawEx);
 
   switch (ex.type) {
     case 'learn': renderLearn(body, ex); break;
@@ -1080,6 +1208,18 @@ function renderExercise() {
     case 'match': renderMatch(body, ex); break;
     case 'tap': renderTap(body, ex); break;
     case 'story-recall': renderStoryRecall(body, ex); break;
+    case 'letter-slide':
+      if (typeof renderLetterSlideExercise === 'function') renderLetterSlideExercise(body, ex);
+      else body.innerHTML = '<p>Letter slide loading…</p>';
+      break;
+    case 'trace':
+      if (typeof renderTraceExercise === 'function') renderTraceExercise(body, ex);
+      else body.innerHTML = '<p>Trace exercise loading…</p>';
+      break;
+    case 'write':
+      if (typeof renderWriteExercise === 'function') renderWriteExercise(body, ex);
+      else body.innerHTML = '<p>Write exercise loading…</p>';
+      break;
     default:
       body.innerHTML = `<p>${typeof I18n !== 'undefined' ? I18n.t('lesson.unknownType') : 'Unknown exercise type.'}</p>`;
   }
@@ -1103,7 +1243,12 @@ function renderLearn(body, ex) {
   const tipLabel = typeof I18n !== 'undefined' ? I18n.t('lesson.tip') : 'Tip:';
   const hint = ex.memoryHint
     ? `<div class="memory-hint"><strong>${tipLabel}</strong> ${ex.memoryHint}</div>` : '';
-  const noStory = typeof I18n !== 'undefined' ? I18n.t('lesson.noStory') : 'No story available.';
+  const storyBlock = ex.story
+    ? `<div class="story-card">
+      ${icon('book', 'nq-icon--learn')}
+      ${ex.story}
+    </div>`
+    : '';
 
   body.innerHTML = `
     ${exerciseImageBlock(ex, false)}
@@ -1114,10 +1259,7 @@ function renderLearn(body, ex) {
     <div class="exercise-question" style="text-align:center">${ex.name || ''}</div>
     <div class="exercise-meaning">${ex.meaning || ''}</div>
     ${assoc}
-    <div class="story-card">
-      ${icon('book', 'nq-icon--learn')}
-      ${ex.story || noStory}
-    </div>
+    ${storyBlock}
     ${hint}
   `;
   const learnSpeech = typeof I18n !== 'undefined'
@@ -1183,6 +1325,48 @@ function selectOption(btn, index) {
   $('#checkBtn').disabled = false;
 }
 
+function buildMatchColumns(ex) {
+  const left = ex.pairs.map((p, i) => ({
+    text: p.left,
+    pairId: i,
+    side: 'left'
+  }));
+  const right = ex.pairs.map((p, i) => ({
+    text: p.right,
+    pairId: i,
+    side: 'right'
+  }));
+  return {
+    left: shuffle(left),
+    right: shuffle(right)
+  };
+}
+
+function renderMatchCard(card, ex) {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'match-card' + (card.side === 'left' && /[\u0600-\u06FF]/.test(card.text) ? ' arabic-match' : '');
+  const readBtn = typeof arabicReadButtonHtml === 'function' && (card.side === 'left' || (typeof hasArabicText === 'function' && hasArabicText(card.text)))
+    ? arabicReadButtonHtml(card.text, 'arabic-read-btn--match')
+    : '';
+  if (readBtn) {
+    el.innerHTML = `<span class="match-card-text">${card.text}</span>${readBtn}`;
+  } else {
+    el.textContent = card.text;
+  }
+  el.dataset.pairId = card.pairId;
+  el.dataset.side = card.side;
+  if (matchState.matched.has(card.pairId)) {
+    el.classList.add('matched');
+    el.disabled = true;
+  }
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('.arabic-read-btn')) return;
+    handleMatchClick(el, card, ex);
+  });
+  return el;
+}
+
 function renderMatch(body, ex) {
   if (!ex.pairs?.length) {
     body.innerHTML = `<p class="error-msg">${typeof I18n !== 'undefined' ? I18n.t('lesson.matchMissing') : 'Match data missing. Press Continue.'}</p>`;
@@ -1190,40 +1374,49 @@ function renderMatch(body, ex) {
     $('#checkBtn').hidden = true;
     return;
   }
-  body.innerHTML = `<div class="exercise-question">${typeof I18n !== 'undefined' ? I18n.t('lesson.tapMatch') : 'Tap matching pairs!'}</div><div class="match-grid-scroll"><div class="match-grid" id="matchGrid"></div></div>`;
-  const grid = body.querySelector('#matchGrid');
-  matchState.pairs.forEach((card, i) => {
-    const el = document.createElement('button');
-    el.className = 'match-card' + (card.side === 'arabic' ? ' arabic-match' : '');
-    const readBtn = typeof arabicReadButtonHtml === 'function' && (card.side === 'arabic' || (typeof hasArabicText === 'function' && hasArabicText(card.text)))
-      ? arabicReadButtonHtml(card.text, 'arabic-read-btn--match')
-      : '';
-    if (readBtn) {
-      el.innerHTML = `<span class="match-card-text">${card.text}</span>${readBtn}`;
-    } else {
-      el.textContent = card.text;
-    }
-    el.dataset.index = i;
-    el.dataset.pairId = card.pairId;
-    if (matchState.matched.has(card.pairId)) {
-      el.classList.add('matched');
-      el.disabled = true;
-    }
-    el.addEventListener('click', (e) => {
-      if (e.target.closest('.arabic-read-btn')) return;
-      handleMatchClick(el, card, ex);
-    });
-    grid.appendChild(el);
-  });
+
+  const leftLabel = typeof I18n !== 'undefined' ? I18n.t('lesson.matchLeft') : 'Pick one';
+  const rightLabel = typeof I18n !== 'undefined' ? I18n.t('lesson.matchRight') : 'Then match it';
+  const hint = typeof I18n !== 'undefined' ? I18n.t('lesson.tapMatch') : 'Tap one from each column to make a pair!';
+
+  body.innerHTML = `
+    <div class="exercise-question">${hint}</div>
+    <div class="match-board">
+      <div class="match-col">
+        <p class="match-col__label">${leftLabel}</p>
+        <div class="match-col__list" id="matchLeft"></div>
+      </div>
+      <div class="match-col">
+        <p class="match-col__label">${rightLabel}</p>
+        <div class="match-col__list" id="matchRight"></div>
+      </div>
+    </div>
+    <p class="match-progress" id="matchProgress"></p>
+  `;
+
+  const leftCol = body.querySelector('#matchLeft');
+  const rightCol = body.querySelector('#matchRight');
+  matchState.left.forEach((card) => leftCol.appendChild(renderMatchCard(card, ex)));
+  matchState.right.forEach((card) => rightCol.appendChild(renderMatchCard(card, ex)));
+  updateMatchProgress(ex);
+  setSpeech('lessonSpeech', hint);
+}
+
+function updateMatchProgress(ex) {
+  const el = document.getElementById('matchProgress');
+  if (!el || !ex?.pairs?.length) return;
+  const done = matchState.matched.size;
+  const total = ex.pairs.length;
+  el.textContent = typeof I18n !== 'undefined'
+    ? I18n.t('lesson.matchProgress', { done, total })
+    : `${done} of ${total} pairs matched`;
 }
 
 function shuffleMatchPairs(ex) {
-  const left = ex.pairs.map((p, i) => ({
-    text: p.left, pairId: i,
-    side: /[\u0600-\u06FF]/.test(p.left) ? 'arabic' : 'left'
-  }));
-  const right = ex.pairs.map((p, i) => ({ text: p.right, pairId: i, side: 'right' }));
-  return shuffle([...left, ...right]);
+  const cols = buildMatchColumns(ex);
+  matchState.left = cols.left;
+  matchState.right = cols.right;
+  return [...cols.left, ...cols.right];
 }
 
 function handleMatchClick(el, card, ex) {
@@ -1242,10 +1435,22 @@ function handleMatchClick(el, card, ex) {
     return;
   }
 
+  if (prev.card.side === card.side) {
+    prev.el.classList.remove('selected');
+    matchState.selected = { el, card };
+    el.classList.add('selected');
+    return;
+  }
+
   if (prev.card.pairId === card.pairId && prev.card.side !== card.side) {
     matchState.matched.add(card.pairId);
-    [el, prev.el].forEach(e => { e.classList.add('matched'); e.disabled = true; });
+    document.querySelectorAll(`.match-card[data-pair-id="${card.pairId}"]`).forEach((btn) => {
+      btn.classList.add('matched');
+      btn.disabled = true;
+      btn.classList.remove('selected');
+    });
     matchState.selected = null;
+    updateMatchProgress(ex);
 
     if (matchState.matched.size === ex.pairs.length) {
       selectedAnswer = 'complete';
@@ -1345,6 +1550,9 @@ function checkAnswer() {
     markOptionsCorrect(ex);
     if (ex.nameId && !progress.masteredNames.includes(ex.nameId)) {
       progress.masteredNames.push(ex.nameId);
+    }
+    if (ex.letterId && !progress.masteredLetters.includes(ex.letterId)) {
+      progress.masteredLetters.push(ex.letterId);
     }
   } else {
     if (!activeLesson?.isCycleReview) {
@@ -1677,6 +1885,9 @@ if (typeof window !== 'undefined') {
   window.grantCompletionStars = grantCompletionStars;
   window.reloadAppForProfile = reloadAppForProfile;
   window.startPostStoryGames = startPostStoryGames;
+  window.incrementLessonCorrect = incrementLessonCorrect;
+  window.getActiveTrack = getActiveTrack;
+  window.setActiveTrack = setActiveTrack;
 }
 
 init();

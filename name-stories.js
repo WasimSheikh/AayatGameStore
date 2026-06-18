@@ -24,7 +24,7 @@ function lessonScene(name, extra) {
   return {
     type: 'lesson',
     title: `Meet ${name.transliteration}`,
-    text: extra || `${name.transliteration} (${name.arabic}) means "${name.meaning}." ${name.story} Next, learn the Name and try a quick quiz!`
+    text: extra || `Great job! Tap the ${name.transliteration} lesson next to learn the Arabic and try a quiz!`
   };
 }
 
