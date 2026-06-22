@@ -183,6 +183,8 @@ function updateStarsDisplay() {
   if (shopBalance) {
     shopBalance.textContent = shopT('rewards.balance', { count }, `${count} stars`);
   }
+  const topStars = document.getElementById('starsCount');
+  if (topStars) topStars.textContent = count;
 }
 
 function awardStars(amount) {

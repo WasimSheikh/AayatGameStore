@@ -15,7 +15,15 @@ const DEFAULT_PROGRESS = {
   stars: 0,
   ownedRewards: [],
   completedAlphabetPath: [],
-  masteredLetters: []
+  masteredLetters: [],
+  mosqueHome: {
+    carpet: 0,
+    walls: 0,
+    lights: 0,
+    mihrab: 0,
+    windows: 0,
+    plants: 0
+  }
 };
 
 let progress = loadProgress();
@@ -92,6 +100,9 @@ function loadProgress() {
     if (!Array.isArray(merged.ownedRewards)) merged.ownedRewards = [];
     if (!Array.isArray(merged.completedAlphabetPath)) merged.completedAlphabetPath = [];
     if (!Array.isArray(merged.masteredLetters)) merged.masteredLetters = [];
+    if (!merged.mosqueHome || typeof merged.mosqueHome !== 'object') {
+      merged.mosqueHome = { carpet: 0, walls: 0, lights: 0, mihrab: 0, windows: 0, plants: 0 };
+    }
     return mergeLegacyOwnedRewards(merged);
   } catch {
     return { ...defaults };
@@ -162,6 +173,7 @@ const storyScreen = $('#storyScreen');
 const lessonScreen = $('#lessonScreen');
 const completeScreen = $('#completeScreen');
 const rewardsScreen = $('#rewardsScreen');
+const mosqueHomeScreen = $('#mosqueHomeScreen');
 
 function init() {
   loadActiveTrack();
@@ -194,6 +206,8 @@ function initHomeScreen() {
   rotateHomeSpeech();
   if (typeof initBadges === 'function') initBadges();
   if (typeof initRewardsShop === 'function') initRewardsShop();
+  if (typeof initMosqueHome === 'function') initMosqueHome();
+  if (typeof updateBottomNavVisibility === 'function') updateBottomNavVisibility('home');
 }
 
 function getAppProgress() {
@@ -294,6 +308,9 @@ function reloadAppForProfile() {
     if (modal && !modal.hidden) renderBadgesModal();
   }
   if (typeof applyRewardCosmetics === 'function') applyRewardCosmetics();
+  if (appHomeReady && typeof renderMosqueHome === 'function' && mosqueHomeScreen?.classList.contains('active')) {
+    renderMosqueHome();
+  }
   if (appHomeReady) showScreen('home');
 }
 
@@ -350,7 +367,7 @@ function bindEvents() {
 
 function showScreen(name) {
   if (name !== 'story') Voiceover?.stop();
-  [homeScreen, storyScreen, lessonScreen, completeScreen, rewardsScreen].forEach(s => {
+  [homeScreen, storyScreen, lessonScreen, completeScreen, rewardsScreen, mosqueHomeScreen].forEach(s => {
     if (s) s.classList.remove('active');
   });
   if (name === 'home') homeScreen.classList.add('active');
@@ -358,7 +375,10 @@ function showScreen(name) {
   if (name === 'lesson') lessonScreen.classList.add('active');
   if (name === 'complete') completeScreen.classList.add('active');
   if (name === 'rewards') rewardsScreen?.classList.add('active');
+  if (name === 'mosque') mosqueHomeScreen?.classList.add('active');
+  if (typeof updateBottomNavVisibility === 'function') updateBottomNavVisibility(name);
   if (name === 'home' && typeof applyRewardCosmetics === 'function') applyRewardCosmetics();
+  if (name === 'mosque' && typeof renderMosqueHome === 'function') renderMosqueHome();
 }
 
 if (typeof window !== 'undefined') {
@@ -393,7 +413,6 @@ function grantCompletionStars(kind, isReplay) {
 }
 
 function renderStats() {
-  $('#xpCount').textContent = progress.xp;
   $('#streakCount').textContent = progress.streak;
   $('#heartsCount').textContent = progress.hearts;
   if (typeof updateStarsDisplay === 'function') updateStarsDisplay();
@@ -1065,18 +1084,10 @@ function startLesson(lessonOrId) {
   let raw = typeof lessonOrId === 'string' ? findLessonRaw(lessonOrId) : lessonOrId;
   if (!raw || !raw.exercises?.length) return;
 
-  raw = typeof localizeLesson === 'function' ? localizeLesson(raw) : raw;
-  if (typeof refreshDynamicQuizzes === 'function') {
-    raw = refreshDynamicQuizzes(raw);
-  }
-  if (typeof enrichLessonWithTileGames === 'function') {
-    raw = enrichLessonWithTileGames(raw);
-  }
-  if (typeof alignLessonQuizzesFromLearn === 'function') {
-    raw = alignLessonQuizzesFromLearn(raw);
-  }
-
   activeLessonSource = typeof lessonOrId === 'string' ? findLessonRaw(lessonOrId) : lessonOrId;
+  raw = typeof prepareLessonForPlay === 'function'
+    ? prepareLessonForPlay(activeLessonSource)
+    : raw;
   activeLesson = raw;
   activeLesson.isCycleReview = !!(raw.isCycleReview || raw.lessonType === 'cycle-review');
   exerciseIndex = 0;

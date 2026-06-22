@@ -188,7 +188,8 @@ const ProfileManager = {
         stars: 0,
         ownedRewards: [],
         completedAlphabetPath: [],
-        masteredLetters: []
+        masteredLetters: [],
+        mosqueHome: { carpet: 0, walls: 0, lights: 0, mihrab: 0, windows: 0, plants: 0 }
       });
     }
 

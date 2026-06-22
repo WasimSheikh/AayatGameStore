@@ -75,7 +75,7 @@ const NAME_STORY_CUSTOM = {
       { type: 'title', title: 'The Clean Heart', subtitle: 'Wudu before maghrib' },
       { type: 'narration', text: 'Amina splashed water during wudu and giggled. Yusuf had mud on his elbows, knees, and somehow his EARS from soccer — classic Yusuf.', cast: ['Amina', 'Yusuf'], pose: 'walk' },
       { type: 'dialogue', character: 'Mama', side: 'right', text: 'We wash to get clean for salah. Allah is Al-Quddus — perfectly Pure. No sin, no flaw, no mistake. The angels praise Him day and night — probably on beat.' },
-      { type: 'dialogue', character: 'Amina', side: 'left', text: 'So when I feel messy inside after being mean, I can say sorry to Allah? Even if I accidentally called Yusuf "stinky feet"?' },
+      { type: 'dialogue', character: 'Amina', side: 'left', text: 'So when I feel messy inside after being mean, I can say sorry to Allah? Even if I accidentally called Yusuf "stinky feet" — which I totally did not do, ever, definitely not twice?' },
       { type: 'dialogue', character: 'Mama', side: 'right', text: 'Yes! He loves when we come back with a clean heart.' },
       { type: 'question', question: 'Al-Quddus means Allah is…', options: ['Sometimes forgetful', 'Perfectly Pure and Holy', 'Only kind on Fridays'], answer: 1 },
       lessonScene(name, 'Al-Quddus means The Pure and Holy. Allah is perfectly clean from any fault. We try to keep our hearts clean too — with sorry, salah, and good deeds.')

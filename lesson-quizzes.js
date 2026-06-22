@@ -266,18 +266,31 @@ function alignLessonQuizzesFromLearn(lesson) {
   if (!newQuizzes.length) return lesson;
 
   let quizIdx = 0;
-  const exercises = lesson.exercises.map(ex => {
-    if (ex.type !== 'quiz') return ex;
-    if (quizIdx >= newQuizzes.length) return ex;
-    const next = { ...newQuizzes[quizIdx], prompt: ex.prompt || newQuizzes[quizIdx].prompt };
-    quizIdx++;
-    return next;
-  });
+  const exercises = lesson.exercises
+    .map((ex) => {
+      if (ex.type !== 'quiz') return ex;
+      if (ex.options?.length && typeof ex.answer === 'number') return ex;
+      if (quizIdx >= newQuizzes.length) return null;
+      const next = { ...newQuizzes[quizIdx], prompt: ex.prompt || newQuizzes[quizIdx].prompt };
+      quizIdx++;
+      return next;
+    })
+    .filter(Boolean);
 
   return { ...lesson, exercises: alignTapFromLearn(exercises, learn, lesson) };
+}
+
+function prepareLessonForPlay(lesson) {
+  if (!lesson?.exercises?.length) return lesson;
+  let raw = lesson;
+  if (typeof localizeLesson === 'function') raw = localizeLesson(raw);
+  if (typeof refreshDynamicQuizzes === 'function') raw = refreshDynamicQuizzes(raw);
+  if (typeof enrichLessonWithTileGames === 'function') raw = enrichLessonWithTileGames(raw);
+  return alignLessonQuizzesFromLearn(raw);
 }
 
 if (typeof window !== 'undefined') {
   window.alignLessonQuizzesFromLearn = alignLessonQuizzesFromLearn;
   window.buildQuizzesFromLearn = buildQuizzesFromLearn;
+  window.prepareLessonForPlay = prepareLessonForPlay;
 }

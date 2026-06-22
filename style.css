@@ -810,6 +810,12 @@ body.opening-active #heartsModal {
   border: 2px solid #fda4af;
 }
 
+.stars-stat {
+  color: #a16207;
+  background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+  border: 2px solid #facc15;
+}
+
 .stat-graphic--heart svg {
   animation: heartBeat 1.8s ease-in-out infinite;
   transform-origin: center;

@@ -78,6 +78,9 @@ const ProgressStore = (() => {
     if (!Array.isArray(merged.ownedRewards)) merged.ownedRewards = [];
     if (!Array.isArray(merged.completedAlphabetPath)) merged.completedAlphabetPath = [];
     if (!Array.isArray(merged.masteredLetters)) merged.masteredLetters = [];
+    if (!merged.mosqueHome || typeof merged.mosqueHome !== 'object') {
+      merged.mosqueHome = { carpet: 0, walls: 0, lights: 0, mihrab: 0, windows: 0, plants: 0 };
+    }
     return merged;
   }
 

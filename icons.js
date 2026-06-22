@@ -21,7 +21,9 @@ const NQ_ICON_SVGS = {
   chat: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6h20v14H12l-6 6V6z" fill="currentColor" rx="3"/><circle cx="12" cy="13" r="1.5" fill="#fff"/><circle cx="16" cy="13" r="1.5" fill="#fff"/><circle cx="20" cy="13" r="1.5" fill="#fff"/></svg>`,
   party: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 24l4-16 4 8 4-12 4 20H8z" fill="currentColor"/><circle cx="8" cy="8" r="2" fill="currentColor" opacity=".7"/><circle cx="24" cy="6" r="1.5" fill="currentColor" opacity=".7"/><circle cx="26" cy="14" r="1.5" fill="currentColor" opacity=".7"/></svg>`,
   badges: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="18" r="11" fill="#fef08a" stroke="#eab308" stroke-width="2"/><path d="M16 4l3.2 5.8L26 11l-4.5 4.8 1.1 6.5L16 19.5 9.4 22.3l1.1-6.5L6 11l6.8-1.2L16 4z" fill="#ffc800" stroke="#ca8a04" stroke-width="1.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="5.5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/><path d="M13.5 18.2l1.8 1.8 4-4.2" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  shop: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12h20l-2 14H8L6 12z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><path d="M10 12V9a6 6 0 0112 0v3" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><circle cx="13" cy="18" r="1.5" fill="#f59e0b"/><circle cx="19" cy="18" r="1.5" fill="#f59e0b"/><path d="M16 3l1.2 2.2 2.5.4-1.8 1.7.4 2.5L16 8.5 13.7 10l.4-2.5L12.3 5.6l2.5-.4L16 3z" fill="#ffc800" stroke="#ca8a04" stroke-width=".8"/></svg>`
+  shop: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12h20l-2 14H8L6 12z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><path d="M10 12V9a6 6 0 0112 0v3" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><circle cx="13" cy="18" r="1.5" fill="#f59e0b"/><circle cx="19" cy="18" r="1.5" fill="#f59e0b"/><path d="M16 3l1.2 2.2 2.5.4-1.8 1.7.4 2.5L16 8.5 13.7 10l.4-2.5L12.3 5.6l2.5-.4L16 3z" fill="#ffc800" stroke="#ca8a04" stroke-width=".8"/></svg>`,
+  home: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4L5 14v12h7v-8h8v8h7V14L16 4z" fill="currentColor" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 26v-8h8v8" fill="rgba(255,255,255,.35)"/><circle cx="16" cy="12" r="2" fill="#fff" opacity=".6"/></svg>`,
+  mosque: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3v4M16 3l-1 2h2L16 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="16" cy="14" rx="10" ry="7" fill="currentColor" opacity=".9"/><rect x="6" y="14" width="20" height="12" rx="2" fill="currentColor"/><rect x="13" y="18" width="6" height="8" rx="1" fill="rgba(255,255,255,.35)"/><path d="M4 26h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 26V20M24 26V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
 };
 
 const KIND_ICON_MAP = {
@@ -96,6 +98,18 @@ function initUiIcons() {
   const rewardsBtn = document.getElementById('rewardsBtn');
   if (rewardsBtn && !rewardsBtn.querySelector('.nq-icon')) {
     rewardsBtn.innerHTML = icon('shop', 'nq-icon--rewards-btn');
+  }
+  const mosqueHomeBtn = document.getElementById('mosqueHomeBtn');
+  if (mosqueHomeBtn && !mosqueHomeBtn.querySelector('.nq-icon')) {
+    mosqueHomeBtn.innerHTML = icon('mosque', 'nq-icon--mosque-btn');
+  }
+  const navPathBtn = document.getElementById('navPathBtn');
+  if (navPathBtn && !navPathBtn.querySelector('.nq-icon')) {
+    navPathBtn.insertAdjacentHTML('afterbegin', icon('book', 'app-bottom-nav__icon'));
+  }
+  const navMosqueBtn = document.getElementById('navMosqueBtn');
+  if (navMosqueBtn && !navMosqueBtn.querySelector('.nq-icon')) {
+    navMosqueBtn.insertAdjacentHTML('afterbegin', icon('mosque', 'app-bottom-nav__icon'));
   }
   document.querySelectorAll('.back-btn').forEach(btn => {
     if (!btn.querySelector('.nq-icon')) btn.innerHTML = icon('close', 'nq-icon--btn');

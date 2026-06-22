@@ -1,0 +1,1410 @@
+/* ===== My Mosque — full-screen interior & hotspot pins ===== */
+
+#mosqueHomeScreen {
+  padding: 0;
+  margin: 0;
+  min-height: calc(100vh - var(--top-bar-height, 56px));
+  background: #1e293b;
+}
+
+#mosqueHomeScreen.mosque-screen--glow {
+  background: #fef9c3;
+}
+
+.mosque-scene {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--top-bar-height, 56px));
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.mosque-room {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, .25);
+  transition: box-shadow .6s ease, filter .6s ease;
+}
+
+.mosque-room--celebrate {
+  animation: mosqueCelebrate .9s ease;
+}
+
+@keyframes mosqueCelebrate {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.02); filter: brightness(1.15); }
+}
+
+/* —— Back wall —— */
+.mosque-part-wall {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .04) 0 2px, transparent 2px 48px),
+    linear-gradient(180deg, #57534e 0%, #44403c 48%, #292524 100%);
+  transition: background .6s ease;
+}
+
+.mosque-part-wall[data-level="1"] {
+  background:
+    radial-gradient(ellipse 120% 40% at 50% 0%, rgba(255, 255, 255, .35) 0, transparent 55%),
+    linear-gradient(180deg, #fafaf9 0%, #e7e5e4 52%, #d6d3d1 100%);
+}
+
+.mosque-part-wall[data-level="2"] {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(20, 184, 166, .18) 16px 18px),
+    linear-gradient(180deg, #ecfdf5 0%, #99f6e4 55%, #5eead4 100%);
+}
+
+.mosque-part-wall[data-level="3"] {
+  background:
+    radial-gradient(circle at 15% 22%, rgba(251, 191, 36, .18) 0, transparent 32%),
+    radial-gradient(circle at 85% 18%, rgba(251, 191, 36, .14) 0, transparent 28%),
+    repeating-linear-gradient(90deg, transparent 0 24px, rgba(180, 83, 9, .08) 24px 26px),
+    linear-gradient(180deg, #fef3c7 0%, #fde68a 42%, #fcd34d 100%);
+}
+
+.mosque-part-wall[data-level="4"] {
+  background:
+    radial-gradient(ellipse 90% 35% at 50% 8%, rgba(255, 255, 255, .22) 0, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(251, 191, 36, .12) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(90deg, rgba(30, 58, 138, .85) 0 20px, rgba(29, 78, 216, .92) 20px 40px),
+    linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 45%, #172554 100%);
+}
+
+/* —— Ceiling & dome —— */
+.mosque-part-ceiling {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 34%;
+  pointer-events: none;
+}
+
+.mosque-dome {
+  position: absolute;
+  top: -8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 72%;
+  border-radius: 50% 50% 42% 42% / 55% 55% 45% 45%;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .25) 0, transparent 42%),
+    linear-gradient(180deg, #44403c 0%, #292524 100%);
+  box-shadow: inset 0 -20px 40px rgba(0, 0, 0, .35);
+  transition: all .6s ease;
+}
+
+.mosque-dome-ring {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid rgba(255, 255, 255, .08);
+  border-radius: 50%;
+  opacity: .5;
+  transition: all .6s ease;
+}
+
+.mosque-dome-ring--1 { top: 8%; width: 48%; height: 28%; }
+.mosque-dome-ring--2 { top: 16%; width: 36%; height: 20%; opacity: .35; }
+
+.mosque-dome-star {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.mosque-dome-star::before,
+.mosque-dome-star::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fbbf24;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.mosque-room[data-walls-tier="1"] .mosque-dome,
+.mosque-room[data-walls-tier="2"] .mosque-dome,
+.mosque-room[data-walls-tier="3"] .mosque-dome,
+.mosque-room[data-walls-tier="4"] .mosque-dome {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, .4) 0, transparent 45%),
+    linear-gradient(180deg, #ecfdf5 0%, #5eead4 100%);
+}
+
+.mosque-room[data-walls-tier="3"] .mosque-dome,
+.mosque-room[data-walls-tier="4"] .mosque-dome {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, .45) 0, transparent 40%),
+    linear-gradient(180deg, #fde68a 0%, #1d4ed8 55%, #1e3a8a 100%);
+  box-shadow: inset 0 -12px 30px rgba(251, 191, 36, .35), 0 0 40px rgba(251, 191, 36, .2);
+}
+
+.mosque-room[data-walls-tier="2"] .mosque-dome-star,
+.mosque-room[data-walls-tier="3"] .mosque-dome-star,
+.mosque-room[data-walls-tier="4"] .mosque-dome-star {
+  opacity: 1;
+}
+
+/* —— Columns —— */
+.mosque-part-columns {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mosque-column {
+  position: absolute;
+  top: 22%;
+  width: 7%;
+  height: 52%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(90deg, #44403c 0%, #57534e 35%, #292524 100%);
+  box-shadow: inset -4px 0 8px rgba(0, 0, 0, .25);
+  opacity: .75;
+  transition: all .6s ease;
+}
+
+.mosque-column::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -15%;
+  right: -15%;
+  height: 8%;
+  border-radius: 4px;
+  background: inherit;
+  filter: brightness(1.1);
+}
+
+.mosque-column::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -20%;
+  right: -20%;
+  height: 6%;
+  border-radius: 3px;
+  background: inherit;
+}
+
+.mosque-column--left { left: 3%; }
+.mosque-column--right { right: 3%; }
+
+.mosque-room[data-walls-tier="1"] .mosque-column,
+.mosque-room[data-walls-tier="2"] .mosque-column,
+.mosque-room[data-walls-tier="3"] .mosque-column,
+.mosque-room[data-walls-tier="4"] .mosque-column {
+  background: linear-gradient(90deg, #99f6e4 0%, #ccfbf1 40%, #14b8a6 100%);
+  opacity: .9;
+}
+
+.mosque-room[data-walls-tier="3"] .mosque-column,
+.mosque-room[data-walls-tier="4"] .mosque-column {
+  background: linear-gradient(90deg, #fde68a 0%, #fbbf24 35%, #1d4ed8 100%);
+}
+
+/* —— Calligraphy frieze —— */
+.mosque-part-calligraphy {
+  position: absolute;
+  top: 38%;
+  left: 12%;
+  right: 12%;
+  height: 5%;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity .6s ease;
+  background:
+    repeating-linear-gradient(90deg, rgba(251, 191, 36, .85) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, transparent, rgba(251, 191, 36, .25) 15%, rgba(251, 191, 36, .25) 85%, transparent);
+  box-shadow: 0 2px 8px rgba(251, 191, 36, .2);
+}
+
+.mosque-room[data-walls-tier="2"] .mosque-part-calligraphy,
+.mosque-room[data-walls-tier="3"] .mosque-part-calligraphy,
+.mosque-room[data-walls-tier="4"] .mosque-part-calligraphy {
+  opacity: .85;
+}
+
+.mosque-part-cracks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .5s ease;
+  background:
+    linear-gradient(125deg, transparent 42%, rgba(0, 0, 0, .35) 42.5%, transparent 43%),
+    linear-gradient(55deg, transparent 58%, rgba(0, 0, 0, .28) 58.5%, transparent 59%),
+    linear-gradient(170deg, transparent 35%, rgba(0, 0, 0, .2) 35.5%, transparent 36%),
+    radial-gradient(circle at 72% 45%, rgba(0, 0, 0, .15) 0, transparent 8%);
+}
+
+.mosque-room:not([data-walls="0"]) .mosque-part-cracks {
+  opacity: 0;
+}
+
+.mosque-part-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(120, 113, 108, .45) 0%, transparent 70%),
+    radial-gradient(circle at 20% 60%, rgba(120, 113, 108, .12) 0, transparent 25%);
+  opacity: .85;
+  transition: opacity .5s ease;
+}
+
+.mosque-room--clean .mosque-part-dust,
+.mosque-room--restored .mosque-part-dust {
+  opacity: 0;
+}
+
+/* —— Windows —— */
+.mosque-part-windows {
+  position: absolute;
+  top: 10%;
+  left: 6%;
+  right: 6%;
+  height: 30%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.mosque-window {
+  position: relative;
+  width: 24%;
+  height: 100%;
+}
+
+.mosque-window-arch {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 4px 4px / 42% 42% 4px 4px;
+  border: 4px solid #44403c;
+  background: #57534e;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, .45);
+  transition: all .5s ease;
+}
+
+.mosque-window-pane {
+  position: absolute;
+  inset: 8% 10% 6%;
+  border-radius: 50% 50% 2px 2px / 38% 38% 2px 2px;
+  background: repeating-linear-gradient(90deg, #57534e 0 8px, #44403c 8px 10px);
+  transition: all .5s ease;
+}
+
+.mosque-window-lattice {
+  position: absolute;
+  inset: 10% 12% 8%;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .5s ease;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 10px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 10px);
+}
+
+.mosque-part-windows[data-level="1"] .mosque-window-arch { border-color: #94a3b8; }
+.mosque-part-windows[data-level="1"] .mosque-window-pane {
+  background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 55%, #38bdf8 100%);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, .6);
+}
+
+.mosque-part-windows[data-level="2"] .mosque-window-pane {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(251, 191, 36, .7) 0, transparent 35%),
+    radial-gradient(circle at 70% 60%, rgba(244, 114, 182, .55) 0, transparent 40%),
+    linear-gradient(180deg, #fef3c7 0%, #ddd6fe 100%);
+  border: 1px solid rgba(255, 255, 255, .4);
+}
+
+.mosque-part-windows[data-level="3"] .mosque-window-arch { border-color: #fbbf24; }
+.mosque-part-windows[data-level="3"] .mosque-window-pane {
+  background: linear-gradient(180deg, rgba(254, 249, 195, .5) 0%, rgba(56, 189, 248, .35) 100%);
+}
+.mosque-part-windows[data-level="3"] .mosque-window-lattice { opacity: .75; }
+
+.mosque-part-windows[data-level="4"] .mosque-window-arch {
+  border-color: #fde68a;
+  box-shadow: 0 0 20px rgba(251, 191, 36, .45);
+}
+.mosque-part-windows[data-level="4"] .mosque-window-pane {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .9) 0, transparent 18%),
+    radial-gradient(circle at 50% 35%, rgba(251, 191, 36, .8) 0, transparent 35%),
+    linear-gradient(180deg, #1e3a8a 0%, #312e81 100%);
+  box-shadow: 0 0 24px rgba(251, 191, 36, .5);
+}
+.mosque-part-windows[data-level="4"] .mosque-window-lattice {
+  opacity: .5;
+  background:
+    repeating-linear-gradient(45deg, rgba(251, 191, 36, .5) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-45deg, rgba(251, 191, 36, .5) 0 2px, transparent 2px 8px);
+}
+
+/* —— Mihrab —— */
+.mosque-part-mihrab {
+  position: absolute;
+  bottom: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 40%;
+  pointer-events: none;
+  transition: all .5s ease;
+}
+
+.mosque-mihrab-frame {
+  position: absolute;
+  inset: -4% -6%;
+  border: 3px solid transparent;
+  border-radius: 50% 50% 6px 6px / 62% 62% 6px 6px;
+  opacity: 0;
+  transition: all .5s ease;
+}
+
+.mosque-mihrab-arch {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 4px 4px / 65% 65% 4px 4px;
+  background: linear-gradient(180deg, #44403c 0%, #292524 100%);
+  box-shadow: inset 0 8px 20px rgba(0, 0, 0, .5);
+}
+
+.mosque-part-mihrab[data-level="1"] .mosque-mihrab-arch {
+  background: linear-gradient(180deg, #d6d3d1 0%, #78716c 100%);
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+.mosque-part-mihrab[data-level="2"] .mosque-mihrab-arch {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 4px, transparent 4px 8px),
+    linear-gradient(180deg, #5eead4 0%, #0d9488 100%);
+  box-shadow: 0 0 24px rgba(20, 184, 166, .4);
+}
+
+.mosque-part-mihrab[data-level="2"] .mosque-mihrab-frame {
+  opacity: 1;
+  border-color: rgba(20, 184, 166, .5);
+}
+
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-arch {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .55) 0, transparent 42%),
+    linear-gradient(180deg, #fde68a 0%, #f59e0b 48%, #92400e 100%);
+  box-shadow: 0 0 32px rgba(251, 191, 36, .55);
+}
+
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-frame {
+  opacity: 1;
+  border-color: #fbbf24;
+}
+
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-arch {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, .65) 0, transparent 38%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 3px, transparent 3px 6px),
+    linear-gradient(180deg, #fff7ed 0%, #fcd34d 35%, #b45309 100%);
+  box-shadow: 0 0 40px rgba(251, 191, 36, .7);
+}
+
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-frame {
+  opacity: 1;
+  border-color: #fde68a;
+  box-shadow: 0 0 16px rgba(251, 191, 36, .45);
+}
+
+.mosque-mihrab-inner {
+  position: absolute;
+  bottom: 8%;
+  left: 18%;
+  right: 18%;
+  height: 55%;
+  border-radius: 50% 50% 2px 2px / 60% 60% 2px 2px;
+  background: rgba(0, 0, 0, .35);
+  transition: background .5s ease;
+}
+
+.mosque-part-mihrab[data-level="2"] .mosque-mihrab-inner,
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-inner,
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-inner {
+  background: rgba(255, 255, 255, .22);
+}
+
+.mosque-mihrab-ornament {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fbbf24;
+  opacity: 0;
+  transition: opacity .5s ease;
+  box-shadow: 0 0 8px rgba(251, 191, 36, .6);
+}
+
+.mosque-mihrab-ornament--1 { top: 18%; left: 12%; }
+.mosque-mihrab-ornament--2 { top: 18%; right: 12%; }
+
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-ornament {
+  opacity: 1;
+}
+
+.mosque-mihrab-lamp {
+  position: absolute;
+  top: -8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10%;
+  height: 14%;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.mosque-mihrab-lamp::before {
+  content: '';
+  position: absolute;
+  inset: 20% 10% 0;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(180deg, #fff 0%, #fbbf24 100%);
+  box-shadow: 0 0 16px rgba(251, 191, 36, .75);
+}
+
+.mosque-mihrab-lamp::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 22%;
+  background: #78716c;
+  border-radius: 2px;
+}
+
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-lamp {
+  opacity: 1;
+  animation: mosqueLanternGlow 2s ease-in-out infinite;
+}
+
+/* —— Lights —— */
+.mosque-part-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  pointer-events: none;
+}
+
+.mosque-lantern {
+  position: absolute;
+  top: 0;
+  width: 12%;
+  height: 28%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mosque-lantern-chain {
+  width: 2px;
+  height: 28%;
+  background: linear-gradient(180deg, #78716c, #44403c);
+  opacity: .6;
+}
+
+.mosque-lantern-body {
+  position: relative;
+  width: 100%;
+  height: 72%;
+  border-radius: 4px 4px 14px 14px;
+  background: #44403c;
+  opacity: .45;
+  transition: all .5s ease;
+}
+
+.mosque-lantern-body::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 8px;
+  background: #57534e;
+  border-radius: 2px;
+}
+
+.mosque-lantern--1 { left: 16%; }
+.mosque-lantern--2 { left: 44%; }
+.mosque-lantern--3 { right: 16%; }
+
+.mosque-part-lights[data-level="1"] .mosque-lantern-body {
+  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
+  opacity: .9;
+  box-shadow: 0 0 18px rgba(251, 191, 36, .5);
+}
+
+.mosque-part-lights[data-level="2"] .mosque-lantern-body {
+  background: linear-gradient(180deg, #fff 0%, #fde68a 45%, #f59e0b 100%);
+  opacity: 1;
+  box-shadow: 0 0 26px rgba(251, 191, 36, .65);
+  animation: mosqueLanternGlow 2.5s ease-in-out infinite;
+}
+
+.mosque-part-lights[data-level="3"] .mosque-lantern-body {
+  background:
+    radial-gradient(circle at 50% 30%, #fff 0, transparent 45%),
+    linear-gradient(180deg, #fffbeb 0%, #fcd34d 40%, #f59e0b 100%);
+  opacity: 1;
+  box-shadow: 0 0 34px rgba(251, 191, 36, .85);
+  animation: mosqueLanternGlow 1.8s ease-in-out infinite;
+}
+
+.mosque-part-lights[data-level="4"] .mosque-lantern {
+  opacity: .35;
+}
+
+.mosque-chandelier {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22%;
+  height: 0;
+  opacity: 0;
+  transition: all .6s ease;
+}
+
+.mosque-chandelier::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 18%;
+  background: #b45309;
+}
+
+.mosque-chandelier::after {
+  content: '';
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 55%;
+  border-radius: 50% 50% 20% 20%;
+  background:
+    radial-gradient(circle at 50% 20%, #fff 0, transparent 35%),
+    radial-gradient(circle at 20% 70%, rgba(251, 191, 36, .9) 0, transparent 25%),
+    radial-gradient(circle at 50% 75%, rgba(251, 191, 36, .9) 0, transparent 25%),
+    radial-gradient(circle at 80% 70%, rgba(251, 191, 36, .9) 0, transparent 25%),
+    linear-gradient(180deg, #fde68a, #f59e0b);
+  box-shadow: 0 0 40px rgba(251, 191, 36, .75);
+  animation: mosqueLanternGlow 2s ease-in-out infinite;
+}
+
+.mosque-part-lights[data-level="4"] .mosque-chandelier {
+  height: 32%;
+  opacity: 1;
+}
+
+.mosque-room[data-lights="3"] .mosque-room-glow,
+.mosque-room[data-lights="4"] .mosque-room-glow {
+  opacity: .65;
+}
+
+.mosque-room-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+  background: radial-gradient(ellipse 90% 70% at 50% 40%, rgba(254, 249, 195, .45) 0%, transparent 65%);
+}
+
+.mosque-room[data-lights="2"] .mosque-room-glow {
+  opacity: .45;
+}
+
+@keyframes mosqueLanternGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}
+
+.mosque-room--restored .mosque-room-glow {
+  opacity: 1;
+  background: radial-gradient(ellipse 90% 70% at 50% 35%, rgba(254, 249, 195, .65) 0%, rgba(167, 243, 208, .25) 50%, transparent 70%);
+}
+
+/* —— Carpet / floor —— */
+.mosque-part-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 34%;
+  transform: perspective(140px) rotateX(10deg);
+  transform-origin: bottom center;
+  overflow: hidden;
+}
+
+.mosque-floor-tiles {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .06) 0 1px, transparent 1px 32px),
+    linear-gradient(180deg, #44403c 0%, #292524 100%);
+}
+
+.mosque-room[data-carpet="2"] .mosque-floor-tiles,
+.mosque-room[data-carpet="3"] .mosque-floor-tiles,
+.mosque-room[data-carpet="4"] .mosque-floor-tiles {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, #78716c 0%, #57534e 100%);
+}
+
+.mosque-part-carpet {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74%;
+  height: 24%;
+  border-radius: 10px;
+  background: repeating-linear-gradient(90deg, #57534e 0 6px, #44403c 6px 12px);
+  opacity: .75;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+  transition: all .5s ease;
+  overflow: hidden;
+}
+
+.mosque-carpet-border,
+.mosque-carpet-pattern,
+.mosque-carpet-qibla {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.mosque-carpet-border {
+  border: 3px solid transparent;
+  border-radius: inherit;
+}
+
+.mosque-carpet-pattern {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .07) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 8px, transparent 8px 16px);
+}
+
+.mosque-carpet-qibla {
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: 55%;
+  inset: auto;
+  border-radius: 50% 50% 8px 8px / 70% 70% 8px 8px;
+  border: 2px solid rgba(251, 191, 36, .45);
+  background: rgba(251, 191, 36, .08);
+}
+
+.mosque-part-carpet[data-level="1"] {
+  background: linear-gradient(180deg, #166534 0%, #14532d 100%);
+  opacity: .92;
+}
+
+.mosque-part-carpet[data-level="2"] {
+  background: linear-gradient(180deg, #15803d 0%, #7f1d1d 55%, #166534 100%);
+}
+.mosque-part-carpet[data-level="2"] .mosque-carpet-border {
+  opacity: 1;
+  border-color: #4ade80;
+}
+.mosque-part-carpet[data-level="2"] .mosque-carpet-pattern { opacity: .7; }
+
+.mosque-part-carpet[data-level="3"] {
+  background: linear-gradient(180deg, #065f46 0%, #047857 50%, #064e3b 100%);
+  box-shadow: 0 0 22px rgba(251, 191, 36, .22);
+}
+.mosque-part-carpet[data-level="3"] .mosque-carpet-border {
+  opacity: 1;
+  border-color: #fbbf24;
+}
+.mosque-part-carpet[data-level="3"] .mosque-carpet-pattern { opacity: .85; }
+.mosque-part-carpet[data-level="3"] .mosque-carpet-qibla { opacity: 1; }
+
+.mosque-part-carpet[data-level="4"] {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(251, 191, 36, .45) 0, transparent 48%),
+    linear-gradient(180deg, #064e3b 0%, #065f46 45%, #78350f 100%);
+  box-shadow: 0 0 28px rgba(251, 191, 36, .35);
+}
+.mosque-part-carpet[data-level="4"] .mosque-carpet-border {
+  opacity: 1;
+  border-color: #fde68a;
+  border-width: 4px;
+}
+.mosque-part-carpet[data-level="4"] .mosque-carpet-pattern {
+  opacity: 1;
+  background:
+    repeating-linear-gradient(45deg, rgba(251, 191, 36, .15) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .08) 0 6px, transparent 6px 12px);
+}
+.mosque-part-carpet[data-level="4"] .mosque-carpet-qibla {
+  opacity: 1;
+  border-color: #fde68a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, .35);
+}
+
+/* —— Plants —— */
+.mosque-part-plants {
+  position: absolute;
+  bottom: 16%;
+  left: 0;
+  right: 0;
+  height: 22%;
+  pointer-events: none;
+}
+
+.mosque-plant {
+  position: absolute;
+  bottom: 0;
+  width: 11%;
+  height: 0;
+  opacity: 0;
+  transition: all .5s ease;
+}
+
+.mosque-plant::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 28px;
+  background: linear-gradient(180deg, #78716c, #57534e);
+  border-radius: 4px;
+}
+
+.mosque-plant::after {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 40% 40%;
+  background: #57534e;
+  box-shadow: -14px 4px 0 -8px #57534e, 14px 4px 0 -8px #57534e;
+}
+
+.mosque-plant--1 { left: 4%; }
+.mosque-plant--2 { right: 4%; }
+.mosque-plant--3 {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9%;
+  opacity: 0;
+}
+
+.mosque-fountain {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16%;
+  height: 0;
+  opacity: 0;
+  transition: all .6s ease;
+}
+
+.mosque-fountain::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 35%;
+  border-radius: 50% 50% 8px 8px;
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, .25);
+}
+
+.mosque-fountain::after {
+  content: '';
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(186, 230, 253, .9), rgba(56, 189, 248, .4));
+  border-radius: 999px;
+  animation: mosqueFountainSpray 2.2s ease-in-out infinite;
+}
+
+@keyframes mosqueFountainSpray {
+  0%, 100% { transform: translateX(-50%) scaleY(1); opacity: .85; }
+  50% { transform: translateX(-50%) scaleY(1.12); opacity: 1; }
+}
+
+.mosque-part-plants[data-level="1"] .mosque-plant {
+  height: 52%;
+  opacity: .8;
+}
+.mosque-part-plants[data-level="1"] .mosque-plant::after {
+  background: #4ade80;
+  box-shadow: -12px 2px 0 -6px #22c55e, 12px 2px 0 -6px #22c55e;
+}
+
+.mosque-part-plants[data-level="2"] .mosque-plant {
+  height: 68%;
+  opacity: .92;
+}
+.mosque-part-plants[data-level="2"] .mosque-plant::after {
+  background: radial-gradient(circle at 40% 30%, #fde68a 0, #f472b6 42%, #4ade80 100%);
+  width: 36px;
+  height: 36px;
+}
+
+.mosque-part-plants[data-level="3"] .mosque-plant,
+.mosque-part-plants[data-level="4"] .mosque-plant {
+  height: 82%;
+  opacity: 1;
+}
+.mosque-part-plants[data-level="3"] .mosque-plant::after {
+  background: radial-gradient(circle at 35% 25%, #fef08a 0, #f472b6 35%, #22c55e 70%, #14b8a6 100%);
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 0 14px rgba(74, 222, 128, .4);
+}
+
+.mosque-part-plants[data-level="3"] .mosque-plant--3 {
+  height: 60%;
+  opacity: .85;
+}
+
+.mosque-part-plants[data-level="4"] .mosque-plant--3 {
+  height: 72%;
+  opacity: 1;
+}
+
+.mosque-part-plants[data-level="4"] .mosque-fountain {
+  height: 55%;
+  opacity: 1;
+}
+
+/* —— Mascot stage —— */
+.mosque-mascot-stage {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mosque-mascot-stage .mascot {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .35));
+}
+
+.mosque-speech {
+  position: relative;
+  margin-top: 4px;
+  max-width: 200px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 14px;
+  font-size: .78rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  transition: transform .2s ease;
+}
+
+.mosque-speech::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom-color: #fff;
+}
+
+.mosque-speech--pop {
+  transform: scale(1.06);
+}
+
+.mosque-beauty-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  max-width: 220px;
+}
+
+.mosque-scene-hud {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 8;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, .55);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
+
+.mosque-beauty-bar__track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mosque-beauty-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4ade80, #fbbf24);
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+
+.mosque-beauty-bar__label {
+  font-size: .72rem;
+  font-weight: 800;
+  color: #fef9c3;
+  white-space: nowrap;
+}
+
+/* —— Hotspot pins —— */
+.mosque-hotspot {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transform: translate(-50%, -50%);
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.mosque-hotspot:active {
+  transform: translate(-50%, -50%) scale(.94);
+}
+
+.mosque-hotspot--dim {
+  opacity: .45;
+  pointer-events: auto;
+}
+
+.mosque-hotspot--dim .mosque-hotspot__pin {
+  animation: none;
+}
+
+.mosque-hotspot__pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fef08a 0%, #f59e0b 100%);
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 3px rgba(251, 191, 36, .45),
+    0 4px 12px rgba(0, 0, 0, .35);
+  position: relative;
+  animation: mosquePinPulse 1.6s ease-in-out infinite;
+}
+
+.mosque-hotspot__pin::before {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #f59e0b;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
+}
+
+.mosque-hotspot__pin::after {
+  content: '✦';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+}
+
+.mosque-hotspot--afford .mosque-hotspot__pin {
+  animation: mosquePinPulse 1s ease-in-out infinite;
+  box-shadow:
+    0 0 0 4px rgba(74, 222, 128, .55),
+    0 0 20px rgba(251, 191, 36, .65),
+    0 4px 12px rgba(0, 0, 0, .35);
+}
+
+.mosque-hotspot__label {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .75);
+  color: #fef9c3;
+  font-size: .68rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+
+.mosque-hotspot--walls { top: 18%; left: 50%; }
+.mosque-hotspot--windows { top: 22%; left: 18%; }
+.mosque-hotspot--lights { top: 8%; left: 78%; }
+.mosque-hotspot--mihrab { top: 42%; left: 50%; }
+.mosque-hotspot--carpet { top: 78%; left: 50%; }
+.mosque-hotspot--plants { top: 68%; left: 12%; }
+
+@keyframes mosquePinPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* —— Style picker modal —— */
+.mosque-picker-modal .modal-card {
+  max-width: 440px;
+  width: calc(100% - 24px);
+  max-height: min(88vh, 640px);
+  display: flex;
+  flex-direction: column;
+}
+
+.mosque-picker-card {
+  overflow: hidden;
+}
+
+.mosque-picker-hint {
+  font-size: .82rem;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.mosque-picker-scroll {
+  overflow-y: auto;
+  max-height: min(52vh, 420px);
+  padding-right: 4px;
+  margin: 0 -2px;
+}
+
+.mosque-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mosque-picker-option {
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  padding: 8px 6px 10px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.mosque-picker-option--buy {
+  border-color: #4ade80;
+  background: linear-gradient(180deg, #ecfdf5 0%, #fff 100%);
+}
+
+.mosque-picker-option--current {
+  border-color: #fbbf24;
+  background: linear-gradient(180deg, #fffbeb 0%, #fff 100%);
+}
+
+.mosque-picker-option--owned {
+  opacity: .85;
+}
+
+.mosque-picker-option--locked,
+.mosque-picker-option--need {
+  opacity: .72;
+}
+
+.mosque-picker-option__preview {
+  width: 100%;
+  height: 64px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, .12);
+  position: relative;
+}
+
+.mosque-picker-preview--walls[data-level="1"] {
+  background: linear-gradient(180deg, #fafaf9, #d6d3d1);
+}
+.mosque-picker-preview--walls[data-level="2"] {
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 4px, transparent 4px 8px), repeating-linear-gradient(90deg, transparent 0 6px, rgba(20,184,166,.2) 6px 8px), linear-gradient(180deg, #ecfdf5, #5eead4);
+}
+.mosque-picker-preview--walls[data-level="3"] {
+  background: linear-gradient(180deg, #fef3c7, #fcd34d);
+}
+.mosque-picker-preview--walls[data-level="4"] {
+  background: repeating-linear-gradient(90deg, #1e3a8a 0 10px, #1d4ed8 10px 20px), linear-gradient(180deg, #172554, #1d4ed8);
+}
+
+.mosque-picker-preview--windows[data-level="1"] {
+  background: radial-gradient(ellipse 40% 70% at 50% 50%, #7dd3fc, #38bdf8), #64748b;
+}
+.mosque-picker-preview--windows[data-level="2"] {
+  background: radial-gradient(circle at 30% 40%, #f472b6, transparent 35%), linear-gradient(180deg, #fef3c7, #ddd6fe);
+}
+.mosque-picker-preview--windows[data-level="3"] {
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.4) 0 2px, transparent 2px 8px), repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 2px, transparent 2px 8px), #bae6fd;
+}
+.mosque-picker-preview--windows[data-level="4"] {
+  background: radial-gradient(circle at 50% 35%, #fde68a 0, transparent 22%), linear-gradient(180deg, #1e3a8a, #312e81);
+}
+
+.mosque-picker-preview--lights[data-level="1"] {
+  background: radial-gradient(circle at 30% 35%, rgba(251,191,36,.9), transparent 40%), radial-gradient(circle at 70% 35%, rgba(251,191,36,.9), transparent 40%), #44403c;
+}
+.mosque-picker-preview--lights[data-level="2"] {
+  background: radial-gradient(circle at 50% 30%, #fff 0, rgba(251,191,36,.95) 35%, transparent 55%), #57534e;
+}
+.mosque-picker-preview--lights[data-level="3"] {
+  background: radial-gradient(circle at 50% 25%, #fff 0, rgba(251,191,36,.85) 30%, transparent 50%), linear-gradient(180deg, #44403c, #292524);
+}
+.mosque-picker-preview--lights[data-level="4"] {
+  background: radial-gradient(circle at 50% 30%, #fff 0, #fbbf24 25%, transparent 45%), radial-gradient(circle at 25% 75%, #fbbf24, transparent 20%), radial-gradient(circle at 75% 75%, #fbbf24, transparent 20%), #78350f;
+}
+
+.mosque-picker-preview--mihrab[data-level="1"] {
+  background: radial-gradient(ellipse 45% 85% at 50% 100%, #a8a29e, #57534e);
+}
+.mosque-picker-preview--mihrab[data-level="2"] {
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 3px, transparent 3px 6px), radial-gradient(ellipse 45% 85% at 50% 100%, #14b8a6, #0f766e);
+}
+.mosque-picker-preview--mihrab[data-level="3"] {
+  background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.5), transparent 35%), radial-gradient(ellipse 45% 85% at 50% 100%, #f59e0b, #92400e);
+}
+.mosque-picker-preview--mihrab[data-level="4"] {
+  background: radial-gradient(circle at 50% 20%, #fff 0, transparent 25%), radial-gradient(ellipse 45% 85% at 50% 100%, #fcd34d, #b45309);
+}
+
+.mosque-picker-preview--carpet[data-level="1"] {
+  background: linear-gradient(180deg, #166534, #14532d);
+}
+.mosque-picker-preview--carpet[data-level="2"] {
+  background: linear-gradient(180deg, #15803d 0%, #7f1d1d 50%, #166534 100%);
+}
+.mosque-picker-preview--carpet[data-level="3"] {
+  background: radial-gradient(circle at 50% 25%, rgba(251,191,36,.35), transparent 45%), linear-gradient(180deg, #065f46, #064e3b);
+}
+.mosque-picker-preview--carpet[data-level="4"] {
+  background: radial-gradient(circle at 50% 20%, rgba(251,191,36,.5), transparent 40%), repeating-linear-gradient(45deg, rgba(251,191,36,.15) 0 3px, transparent 3px 6px), #064e3b;
+}
+
+.mosque-picker-preview--plants[data-level="1"] {
+  background: radial-gradient(circle at 25% 80%, #4ade80 0, transparent 18%), radial-gradient(circle at 75% 80%, #4ade80 0, transparent 18%), linear-gradient(180deg, #78716c 65%, #57534e 65%);
+}
+.mosque-picker-preview--plants[data-level="2"] {
+  background: radial-gradient(circle at 20% 75%, #f472b6 0, transparent 20%), radial-gradient(circle at 80% 75%, #4ade80 0, transparent 20%), #78716c;
+}
+.mosque-picker-preview--plants[data-level="3"] {
+  background: radial-gradient(circle at 15% 70%, #22c55e 0, transparent 22%), radial-gradient(circle at 50% 65%, #14b8a6 0, transparent 18%), radial-gradient(circle at 85% 70%, #f472b6 0, transparent 22%), #57534e;
+}
+.mosque-picker-preview--plants[data-level="4"] {
+  background: radial-gradient(circle at 50% 55%, rgba(186,230,253,.8) 0, transparent 12%), radial-gradient(circle at 20% 75%, #22c55e 0, transparent 18%), radial-gradient(circle at 80% 75%, #22c55e 0, transparent 18%), linear-gradient(180deg, #64748b 50%, #475569 50%);
+}
+
+.mosque-picker-option__title {
+  font-size: .68rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+  min-height: 2.4em;
+  line-height: 1.2;
+}
+
+.mosque-picker-option__price {
+  font-size: .68rem;
+  font-weight: 800;
+  color: #ca8a04;
+  margin: 0 0 6px;
+}
+
+.mosque-picker-option__star svg {
+  width: .85em;
+  height: .85em;
+  vertical-align: -2px;
+}
+
+.mosque-picker-option__btn {
+  width: 100%;
+  padding: 6px 4px;
+  border: none;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-size: .68rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--green-dark);
+}
+
+.mosque-picker-option__btn:disabled {
+  background: #d1d5db;
+  box-shadow: 0 2px 0 #9ca3af;
+  cursor: default;
+}
+
+body.mosque-picker-open {
+  overflow: hidden;
+}
+
+@media (max-width: 380px) {
+  .mosque-hotspot__label {
+    font-size: .62rem;
+  }
+}
+
+@media (min-width: 520px) {
+  .mosque-picker-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mosque-hotspot__pin {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* —— Bottom nav —— */
+.app-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid rgba(0, 0, 0, .06);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, .08);
+  backdrop-filter: blur(10px);
+}
+
+.app-bottom-nav[hidden] {
+  display: none;
+}
+
+body.has-bottom-nav #homeScreen,
+body.has-bottom-nav #mosqueHomeScreen {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+.app-bottom-nav__btn {
+  flex: 1;
+  max-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  font-family: inherit;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.app-bottom-nav__btn--active {
+  background: #ecfdf5;
+  color: var(--green-dark);
+}
+
+.app-bottom-nav__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.app-bottom-nav__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.app-bottom-nav__btn--active .app-bottom-nav__icon {
+  color: var(--green);
+}
+
+.mosque-home-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid #99f6e4;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ecfdf5 0%, #ccfbf1 100%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #14b8a6, var(--shadow-sm);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.mosque-home-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 0 #14b8a6, 0 4px 12px rgba(20, 184, 166, .28);
+}
+
+.mosque-home-btn .nq-icon--mosque-btn svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}

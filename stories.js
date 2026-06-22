@@ -159,8 +159,8 @@ var ISLAMIC_STORIES = [
       },
       {
         type: 'narration',
-        text: 'Long ago, Prophet Yunus (AS) was sent to teach his people to worship Allah alone.',
-        speak: 'Long ago, Prophet Yunus, peace be upon him, was sent to teach his people to worship Allah alone.'
+        text: 'Long ago, Prophet Yunus (AS) was sent to teach his people to worship Allah alone. (Spoiler: they did NOT listen the first time — human beings, right?)',
+        speak: 'Long ago, Prophet Yunus, peace be upon him, was sent to teach his people to worship Allah alone. Spoiler: they did not listen the first time.'
       },
       {
         type: 'narration',
@@ -169,8 +169,8 @@ var ISLAMIC_STORIES = [
       },
       {
         type: 'narration',
-        text: 'Allah sent a great whale! Yunus (AS) was inside its belly, in the deep dark ocean.',
-        speak: 'Allah sent a great whale! Yunus, peace be upon him, was inside its belly, in the deep dark ocean.'
+        text: 'Allah sent a great whale! Yunus (AS) was inside its belly, in the deep dark ocean. No windows. No snacks. Very bad vacation.',
+        speak: 'Allah sent a great whale! Yunus, peace be upon him, was inside its belly, in the deep dark ocean. No windows. No snacks. Very bad vacation.'
       },
       {
         type: 'dialogue',
@@ -200,7 +200,7 @@ var ISLAMIC_STORIES = [
       {
         type: 'lesson',
         title: 'What we learned',
-        text: 'No matter how dark things feel, keep making dua. Allah is Ar-Rahman — the Most Merciful — and He always hears you.',
+        text: 'No matter how dark things feel — even whale-belly dark — keep making dua. Allah is Ar-Rahman and He always hears you.',
         emoji: '🌟'
       }
     ]
@@ -234,8 +234,8 @@ var ISLAMIC_STORIES = [
         character: 'Anas',
         avatar: '👦',
         side: 'left',
-        text: 'Ya Rasulullah, I brought you some fresh dates!',
-        speak: 'Ya Rasulullah, I brought you some fresh dates!'
+        text: 'Ya Rasulullah, I brought you fresh dates! I may have taste-tested ONE. For quality control.',
+        speak: 'Ya Rasulullah, I brought you fresh dates! I may have taste-tested one. For quality control.'
       },
       {
         type: 'dialogue',

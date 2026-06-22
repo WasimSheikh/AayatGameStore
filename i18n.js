@@ -118,10 +118,10 @@ const I18n = {
       if (typeof renderNamesProgress === 'function') renderNamesProgress();
     }
     if (typeof updateCompleteRedoButton === 'function') updateCompleteRedoButton();
-    if (typeof activeLessonSource !== 'undefined' && activeLessonSource && typeof localizeLesson === 'function') {
-      activeLesson = localizeLesson(activeLessonSource);
-    } else if (typeof activeLessonSource !== 'undefined' && activeLessonSource) {
-      activeLesson = activeLessonSource;
+    if (typeof activeLessonSource !== 'undefined' && activeLessonSource) {
+      activeLesson = typeof prepareLessonForPlay === 'function'
+        ? prepareLessonForPlay(activeLessonSource)
+        : (typeof localizeLesson === 'function' ? localizeLesson(activeLessonSource) : activeLessonSource);
     }
     if (typeof activeLesson !== 'undefined' && activeLesson && typeof renderExercise === 'function') {
       renderExercise();

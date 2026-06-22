@@ -1,0 +1,245 @@
+/* Auto-generated mosque theme levels 1–10 */
+
+/* —— walls —— */
+.mosque-part-wall[data-level="1"] { background: linear-gradient(180deg,#fafaf9,#d6d3d1); }
+.mosque-picker-preview--walls[data-level="1"] { background: linear-gradient(180deg,#fafaf9,#d6d3d1); }
+.mosque-part-wall[data-level="2"] { background: repeating-linear-gradient(90deg,transparent 0 16px,rgba(20,184,166,.18) 16px 18px),linear-gradient(180deg,#ecfdf5,#5eead4); }
+.mosque-picker-preview--walls[data-level="2"] { background: repeating-linear-gradient(90deg,transparent 0 16px,rgba(20,184,166,.18) 16px 18px),linear-gradient(180deg,#ecfdf5,#5eead4); }
+.mosque-part-wall[data-level="3"] { background: linear-gradient(180deg,#fef3c7,#fcd34d); }
+.mosque-picker-preview--walls[data-level="3"] { background: linear-gradient(180deg,#fef3c7,#fcd34d); }
+.mosque-part-wall[data-level="4"] { background: repeating-linear-gradient(90deg,#1e3a8a 0 20px,#1d4ed8 20px 40px),linear-gradient(180deg,#1e3a8a,#172554); }
+.mosque-picker-preview--walls[data-level="4"] { background: repeating-linear-gradient(90deg,#1e3a8a 0 20px,#1d4ed8 20px 40px),linear-gradient(180deg,#1e3a8a,#172554); }
+.mosque-part-wall[data-level="5"] { background: linear-gradient(180deg,#ffe4e6,#fda4af); }
+.mosque-picker-preview--walls[data-level="5"] { background: linear-gradient(180deg,#ffe4e6,#fda4af); }
+.mosque-part-wall[data-level="6"] { background: repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px),linear-gradient(180deg,#ecfccb,#84cc16); }
+.mosque-picker-preview--walls[data-level="6"] { background: repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px),linear-gradient(180deg,#ecfccb,#84cc16); }
+.mosque-part-wall[data-level="7"] { background: linear-gradient(180deg,#ede9fe,#7c3aed); }
+.mosque-picker-preview--walls[data-level="7"] { background: linear-gradient(180deg,#ede9fe,#7c3aed); }
+.mosque-part-wall[data-level="8"] { background: linear-gradient(180deg,#f8fafc,#cbd5e1); }
+.mosque-picker-preview--walls[data-level="8"] { background: linear-gradient(180deg,#f8fafc,#cbd5e1); }
+.mosque-part-wall[data-level="9"] { background: repeating-linear-gradient(45deg,rgba(251,191,36,.15) 0 8px,transparent 8px 16px),linear-gradient(180deg,#fef9c3,#eab308); }
+.mosque-picker-preview--walls[data-level="9"] { background: repeating-linear-gradient(45deg,rgba(251,191,36,.15) 0 8px,transparent 8px 16px),linear-gradient(180deg,#fef9c3,#eab308); }
+.mosque-part-wall[data-level="10"] { background: radial-gradient(circle at 50% 10%,rgba(255,255,255,.35),transparent 50%),repeating-linear-gradient(90deg,rgba(14,165,233,.4) 0 12px,rgba(99,102,241,.5) 12px 24px),linear-gradient(180deg,#0f172a,#312e81); }
+.mosque-picker-preview--walls[data-level="10"] { background: radial-gradient(circle at 50% 10%,rgba(255,255,255,.35),transparent 50%),repeating-linear-gradient(90deg,rgba(14,165,233,.4) 0 12px,rgba(99,102,241,.5) 12px 24px),linear-gradient(180deg,#0f172a,#312e81); }
+
+/* —— windows —— */
+.mosque-part-windows[data-level="1"] .mosque-window-pane { background: linear-gradient(180deg,#e0f2fe,#38bdf8); }
+.mosque-picker-preview--windows[data-level="1"] { background: linear-gradient(180deg,#e0f2fe,#38bdf8); }
+.mosque-part-windows[data-level="2"] .mosque-window-pane { background: radial-gradient(circle at 30% 30%,#f472b6,transparent 35%),linear-gradient(180deg,#fef3c7,#ddd6fe); }
+.mosque-picker-preview--windows[data-level="2"] { background: radial-gradient(circle at 30% 30%,#f472b6,transparent 35%),linear-gradient(180deg,#fef3c7,#ddd6fe); }
+.mosque-part-windows[data-level="3"] .mosque-window-pane { background: repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,transparent 2px 8px),#bae6fd; }
+.mosque-picker-preview--windows[data-level="3"] { background: repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,transparent 2px 8px),#bae6fd; }
+.mosque-part-windows[data-level="4"] .mosque-window-pane { background: radial-gradient(circle at 50% 35%,#fde68a,transparent 22%),linear-gradient(180deg,#1e3a8a,#312e81); }
+.mosque-picker-preview--windows[data-level="4"] { background: radial-gradient(circle at 50% 35%,#fde68a,transparent 22%),linear-gradient(180deg,#1e3a8a,#312e81); }
+.mosque-part-windows[data-level="5"] .mosque-window-pane { background: linear-gradient(180deg,#cffafe,#0891b2); }
+.mosque-picker-preview--windows[data-level="5"] { background: linear-gradient(180deg,#cffafe,#0891b2); }
+.mosque-part-windows[data-level="6"] .mosque-window-pane { background: linear-gradient(180deg,#fed7aa,#ea580c); }
+.mosque-picker-preview--windows[data-level="6"] { background: linear-gradient(180deg,#fed7aa,#ea580c); }
+.mosque-part-windows[data-level="7"] .mosque-window-pane { background: linear-gradient(180deg,#bbf7d0,#15803d); }
+.mosque-picker-preview--windows[data-level="7"] { background: linear-gradient(180deg,#bbf7d0,#15803d); }
+.mosque-part-windows[data-level="8"] .mosque-window-pane { background: linear-gradient(180deg,#e0e7ff,#6366f1); }
+.mosque-picker-preview--windows[data-level="8"] { background: linear-gradient(180deg,#e0e7ff,#6366f1); }
+.mosque-part-windows[data-level="9"] .mosque-window-pane { background: linear-gradient(180deg,#fae8ff,#c026d3); }
+.mosque-picker-preview--windows[data-level="9"] { background: linear-gradient(180deg,#fae8ff,#c026d3); }
+.mosque-part-windows[data-level="10"] .mosque-window-pane { background: conic-gradient(from 180deg,#fde68a,#f472b6,#38bdf8,#4ade80,#fde68a); }
+.mosque-picker-preview--windows[data-level="10"] { background: conic-gradient(from 180deg,#fde68a,#f472b6,#38bdf8,#4ade80,#fde68a); }
+
+/* —— mihrab —— */
+.mosque-part-mihrab[data-level="1"] .mosque-mihrab-arch { background: linear-gradient(180deg,#d6d3d1,#78716c); }
+.mosque-picker-preview--mihrab[data-level="1"] { background: linear-gradient(180deg,#d6d3d1,#78716c); }
+.mosque-part-mihrab[data-level="2"] .mosque-mihrab-arch { background: repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 4px,transparent 4px 8px),linear-gradient(180deg,#5eead4,#0d9488); }
+.mosque-picker-preview--mihrab[data-level="2"] { background: repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 4px,transparent 4px 8px),linear-gradient(180deg,#5eead4,#0d9488); }
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-arch { background: radial-gradient(circle at 50% 28%,rgba(255,255,255,.55),transparent 42%),linear-gradient(180deg,#fde68a,#92400e); }
+.mosque-picker-preview--mihrab[data-level="3"] { background: radial-gradient(circle at 50% 28%,rgba(255,255,255,.55),transparent 42%),linear-gradient(180deg,#fde68a,#92400e); }
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-arch { background: radial-gradient(circle at 50% 22%,rgba(255,255,255,.65),transparent 38%),linear-gradient(180deg,#fff7ed,#b45309); }
+.mosque-picker-preview--mihrab[data-level="4"] { background: radial-gradient(circle at 50% 22%,rgba(255,255,255,.65),transparent 38%),linear-gradient(180deg,#fff7ed,#b45309); }
+.mosque-part-mihrab[data-level="5"] .mosque-mihrab-arch { background: linear-gradient(180deg,#fecdd3,#be123c); }
+.mosque-picker-preview--mihrab[data-level="5"] { background: linear-gradient(180deg,#fecdd3,#be123c); }
+.mosque-part-mihrab[data-level="6"] .mosque-mihrab-arch { background: linear-gradient(180deg,#bbf7d0,#166534); }
+.mosque-picker-preview--mihrab[data-level="6"] { background: linear-gradient(180deg,#bbf7d0,#166534); }
+.mosque-part-mihrab[data-level="7"] .mosque-mihrab-arch { background: linear-gradient(180deg,#ddd6fe,#5b21b6); }
+.mosque-picker-preview--mihrab[data-level="7"] { background: linear-gradient(180deg,#ddd6fe,#5b21b6); }
+.mosque-part-mihrab[data-level="8"] .mosque-mihrab-arch { background: linear-gradient(180deg,#e2e8f0,#475569); }
+.mosque-picker-preview--mihrab[data-level="8"] { background: linear-gradient(180deg,#e2e8f0,#475569); }
+.mosque-part-mihrab[data-level="9"] .mosque-mihrab-arch { background: linear-gradient(180deg,#fef08a,#ca8a04); }
+.mosque-picker-preview--mihrab[data-level="9"] { background: linear-gradient(180deg,#fef08a,#ca8a04); }
+.mosque-part-mihrab[data-level="10"] .mosque-mihrab-arch { background: radial-gradient(circle at 50% 20%,#fff,transparent 30%),linear-gradient(180deg,#fef3c7,#f59e0b 40%,#7c2d12); }
+.mosque-picker-preview--mihrab[data-level="10"] { background: radial-gradient(circle at 50% 20%,#fff,transparent 30%),linear-gradient(180deg,#fef3c7,#f59e0b 40%,#7c2d12); }
+
+/* —— lights —— */
+.mosque-part-lights[data-level="1"] .mosque-lantern-body { background: linear-gradient(180deg,#fef08a,#fbbf24); }
+.mosque-picker-preview--lights[data-level="1"] { background: linear-gradient(180deg,#fef08a,#fbbf24); }
+.mosque-part-lights[data-level="2"] .mosque-lantern-body { background: radial-gradient(circle at 50% 30%,#fff,transparent 45%),linear-gradient(180deg,#fff,#f59e0b); }
+.mosque-picker-preview--lights[data-level="2"] { background: radial-gradient(circle at 50% 30%,#fff,transparent 45%),linear-gradient(180deg,#fff,#f59e0b); }
+.mosque-part-lights[data-level="3"] .mosque-lantern-body { background: radial-gradient(circle at 50% 25%,#fff,rgba(251,191,36,.85) 30%,transparent 50%),linear-gradient(180deg,#44403c,#292524); }
+.mosque-picker-preview--lights[data-level="3"] { background: radial-gradient(circle at 50% 25%,#fff,rgba(251,191,36,.85) 30%,transparent 50%),linear-gradient(180deg,#44403c,#292524); }
+.mosque-part-lights[data-level="4"] .mosque-lantern-body { background: radial-gradient(circle at 50% 20%,#fff,transparent 35%),linear-gradient(180deg,#fde68a,#b45309); }
+.mosque-picker-preview--lights[data-level="4"] { background: radial-gradient(circle at 50% 20%,#fff,transparent 35%),linear-gradient(180deg,#fde68a,#b45309); }
+.mosque-part-lights[data-level="5"] .mosque-lantern-body { background: linear-gradient(180deg,#bae6fd,#0284c7); }
+.mosque-picker-preview--lights[data-level="5"] { background: linear-gradient(180deg,#bae6fd,#0284c7); }
+.mosque-part-lights[data-level="6"] .mosque-lantern-body { background: linear-gradient(180deg,#fbcfe8,#db2777); }
+.mosque-picker-preview--lights[data-level="6"] { background: linear-gradient(180deg,#fbcfe8,#db2777); }
+.mosque-part-lights[data-level="7"] .mosque-lantern-body { background: linear-gradient(180deg,#d9f99d,#65a30d); }
+.mosque-picker-preview--lights[data-level="7"] { background: linear-gradient(180deg,#d9f99d,#65a30d); }
+.mosque-part-lights[data-level="8"] .mosque-lantern-body { background: linear-gradient(180deg,#f5f3ff,#7c3aed); }
+.mosque-picker-preview--lights[data-level="8"] { background: linear-gradient(180deg,#f5f3ff,#7c3aed); }
+.mosque-part-lights[data-level="9"] .mosque-lantern-body { background: conic-gradient(from 0deg,#fde68a,#f472b6,#38bdf8,#4ade80,#fde68a); }
+.mosque-picker-preview--lights[data-level="9"] { background: conic-gradient(from 0deg,#fde68a,#f472b6,#38bdf8,#4ade80,#fde68a); }
+.mosque-part-lights[data-level="10"] .mosque-lantern-body { background: radial-gradient(circle at 50% 15%,#fff,#fde68a 25%,transparent 45%),linear-gradient(180deg,#78350f,#451a03); }
+.mosque-picker-preview--lights[data-level="10"] { background: radial-gradient(circle at 50% 15%,#fff,#fde68a 25%,transparent 45%),linear-gradient(180deg,#78350f,#451a03); }
+
+/* —— carpet —— */
+.mosque-part-carpet[data-level="1"] { background: linear-gradient(180deg,#166534,#14532d); }
+.mosque-picker-preview--carpet[data-level="1"] { background: linear-gradient(180deg,#166534,#14532d); }
+.mosque-part-carpet[data-level="2"] { background: linear-gradient(180deg,#15803d,#7f1d1d 50%,#166534); }
+.mosque-picker-preview--carpet[data-level="2"] { background: linear-gradient(180deg,#15803d,#7f1d1d 50%,#166534); }
+.mosque-part-carpet[data-level="3"] { background: radial-gradient(circle at 50% 25%,rgba(251,191,36,.35),transparent 45%),linear-gradient(180deg,#065f46,#064e3b); }
+.mosque-picker-preview--carpet[data-level="3"] { background: radial-gradient(circle at 50% 25%,rgba(251,191,36,.35),transparent 45%),linear-gradient(180deg,#065f46,#064e3b); }
+.mosque-part-carpet[data-level="4"] { background: radial-gradient(circle at 50% 18%,rgba(251,191,36,.45),transparent 48%),linear-gradient(180deg,#064e3b,#78350f); }
+.mosque-picker-preview--carpet[data-level="4"] { background: radial-gradient(circle at 50% 18%,rgba(251,191,36,.45),transparent 48%),linear-gradient(180deg,#064e3b,#78350f); }
+.mosque-part-carpet[data-level="5"] { background: linear-gradient(180deg,#991b1b,#450a0a); }
+.mosque-picker-preview--carpet[data-level="5"] { background: linear-gradient(180deg,#991b1b,#450a0a); }
+.mosque-part-carpet[data-level="6"] { background: linear-gradient(180deg,#1e3a8a,#172554); }
+.mosque-picker-preview--carpet[data-level="6"] { background: linear-gradient(180deg,#1e3a8a,#172554); }
+.mosque-part-carpet[data-level="7"] { background: repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 4px,transparent 4px 8px),linear-gradient(180deg,#854d0e,#422006); }
+.mosque-picker-preview--carpet[data-level="7"] { background: repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 4px,transparent 4px 8px),linear-gradient(180deg,#854d0e,#422006); }
+.mosque-part-carpet[data-level="8"] { background: linear-gradient(180deg,#134e4a,#042f2e); }
+.mosque-picker-preview--carpet[data-level="8"] { background: linear-gradient(180deg,#134e4a,#042f2e); }
+.mosque-part-carpet[data-level="9"] { background: repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px),linear-gradient(180deg,#581c87,#3b0764); }
+.mosque-picker-preview--carpet[data-level="9"] { background: repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px),linear-gradient(180deg,#581c87,#3b0764); }
+.mosque-part-carpet[data-level="10"] { background: radial-gradient(circle at 50% 15%,rgba(253,224,71,.55),transparent 40%),repeating-linear-gradient(45deg,rgba(251,191,36,.2) 0 5px,transparent 5px 10px),linear-gradient(180deg,#422006,#713f12); }
+.mosque-picker-preview--carpet[data-level="10"] { background: radial-gradient(circle at 50% 15%,rgba(253,224,71,.55),transparent 40%),repeating-linear-gradient(45deg,rgba(251,191,36,.2) 0 5px,transparent 5px 10px),linear-gradient(180deg,#422006,#713f12); }
+
+/* —— plants —— */
+.mosque-part-plants[data-level="1"] { background: radial-gradient(circle at 25% 80%,#4ade80,transparent 18%),radial-gradient(circle at 75% 80%,#4ade80,transparent 18%),#78716c; }
+.mosque-picker-preview--plants[data-level="1"] { background: radial-gradient(circle at 25% 80%,#4ade80,transparent 18%),radial-gradient(circle at 75% 80%,#4ade80,transparent 18%),#78716c; }
+.mosque-part-plants[data-level="2"] { background: radial-gradient(circle at 20% 75%,#f472b6,transparent 20%),radial-gradient(circle at 80% 75%,#4ade80,transparent 20%),#78716c; }
+.mosque-picker-preview--plants[data-level="2"] { background: radial-gradient(circle at 20% 75%,#f472b6,transparent 20%),radial-gradient(circle at 80% 75%,#4ade80,transparent 20%),#78716c; }
+.mosque-part-plants[data-level="3"] { background: radial-gradient(circle at 15% 70%,#22c55e,transparent 22%),radial-gradient(circle at 50% 65%,#14b8a6,transparent 18%),radial-gradient(circle at 85% 70%,#f472b6,transparent 22%),#57534e; }
+.mosque-picker-preview--plants[data-level="3"] { background: radial-gradient(circle at 15% 70%,#22c55e,transparent 22%),radial-gradient(circle at 50% 65%,#14b8a6,transparent 18%),radial-gradient(circle at 85% 70%,#f472b6,transparent 22%),#57534e; }
+.mosque-part-plants[data-level="4"] { background: radial-gradient(circle at 50% 55%,rgba(186,230,253,.8),transparent 12%),radial-gradient(circle at 20% 75%,#22c55e,transparent 18%),radial-gradient(circle at 80% 75%,#22c55e,transparent 18%),linear-gradient(180deg,#64748b,#475569); }
+.mosque-picker-preview--plants[data-level="4"] { background: radial-gradient(circle at 50% 55%,rgba(186,230,253,.8),transparent 12%),radial-gradient(circle at 20% 75%,#22c55e,transparent 18%),radial-gradient(circle at 80% 75%,#22c55e,transparent 18%),linear-gradient(180deg,#64748b,#475569); }
+.mosque-part-plants[data-level="5"] { background: radial-gradient(circle at 30% 75%,#84cc16,transparent 20%),radial-gradient(circle at 70% 75%,#65a30d,transparent 20%),#57534e; }
+.mosque-picker-preview--plants[data-level="5"] { background: radial-gradient(circle at 30% 75%,#84cc16,transparent 20%),radial-gradient(circle at 70% 75%,#65a30d,transparent 20%),#57534e; }
+.mosque-part-plants[data-level="6"] { background: radial-gradient(circle at 25% 70%,#fb7185,transparent 22%),radial-gradient(circle at 75% 70%,#fda4af,transparent 22%),#78716c; }
+.mosque-picker-preview--plants[data-level="6"] { background: radial-gradient(circle at 25% 70%,#fb7185,transparent 22%),radial-gradient(circle at 75% 70%,#fda4af,transparent 22%),#78716c; }
+.mosque-part-plants[data-level="7"] { background: radial-gradient(circle at 20% 72%,#2dd4bf,transparent 20%),radial-gradient(circle at 80% 72%,#059669,transparent 20%),#44403c; }
+.mosque-picker-preview--plants[data-level="7"] { background: radial-gradient(circle at 20% 72%,#2dd4bf,transparent 20%),radial-gradient(circle at 80% 72%,#059669,transparent 20%),#44403c; }
+.mosque-part-plants[data-level="8"] { background: radial-gradient(circle at 50% 60%,#c4b5fd,transparent 15%),radial-gradient(circle at 15% 75%,#4ade80,transparent 18%),radial-gradient(circle at 85% 75%,#4ade80,transparent 18%),#57534e; }
+.mosque-picker-preview--plants[data-level="8"] { background: radial-gradient(circle at 50% 60%,#c4b5fd,transparent 15%),radial-gradient(circle at 15% 75%,#4ade80,transparent 18%),radial-gradient(circle at 85% 75%,#4ade80,transparent 18%),#57534e; }
+.mosque-part-plants[data-level="9"] { background: radial-gradient(circle at 50% 50%,#fde68a,transparent 14%),radial-gradient(circle at 20% 78%,#f97316,transparent 18%),radial-gradient(circle at 80% 78%,#ea580c,transparent 18%),#44403c; }
+.mosque-picker-preview--plants[data-level="9"] { background: radial-gradient(circle at 50% 50%,#fde68a,transparent 14%),radial-gradient(circle at 20% 78%,#f97316,transparent 18%),radial-gradient(circle at 80% 78%,#ea580c,transparent 18%),#44403c; }
+.mosque-part-plants[data-level="10"] { background: radial-gradient(circle at 50% 45%,rgba(125,211,252,.9),transparent 16%),radial-gradient(circle at 15% 75%,#15803d,transparent 20%),radial-gradient(circle at 85% 75%,#166534,transparent 20%),linear-gradient(180deg,#334155,#0f172a); }
+.mosque-picker-preview--plants[data-level="10"] { background: radial-gradient(circle at 50% 45%,rgba(125,211,252,.9),transparent 16%),radial-gradient(circle at 15% 75%,#15803d,transparent 20%),radial-gradient(circle at 85% 75%,#166534,transparent 20%),linear-gradient(180deg,#334155,#0f172a); }
+
+.mosque-part-lights[data-level="8"] .mosque-lantern-body,
+.mosque-part-lights[data-level="9"] .mosque-lantern-body,
+.mosque-part-lights[data-level="10"] .mosque-lantern-body { animation: mosqueLanternGlow 1.6s ease-in-out infinite; box-shadow: 0 0 28px rgba(251,191,36,.75); }
+.mosque-part-lights[data-level="8"] .mosque-chandelier,
+.mosque-part-lights[data-level="9"] .mosque-chandelier,
+.mosque-part-lights[data-level="10"] .mosque-chandelier { height: 32%; opacity: 1; }
+.mosque-part-lights[data-level="5"] .mosque-lantern-body,
+.mosque-part-lights[data-level="6"] .mosque-lantern-body,
+.mosque-part-lights[data-level="7"] .mosque-lantern-body { animation: mosqueLanternGlow 2.2s ease-in-out infinite; }
+.mosque-part-plants[data-level="4"] .mosque-fountain,
+.mosque-part-plants[data-level="5"] .mosque-fountain,
+.mosque-part-plants[data-level="6"] .mosque-fountain,
+.mosque-part-plants[data-level="7"] .mosque-fountain,
+.mosque-part-plants[data-level="8"] .mosque-fountain,
+.mosque-part-plants[data-level="9"] .mosque-fountain,
+.mosque-part-plants[data-level="10"] .mosque-fountain { height: 55%; opacity: 1; }
+.mosque-part-plants[data-level="3"] .mosque-plant--3,
+.mosque-part-plants[data-level="4"] .mosque-plant--3,
+.mosque-part-plants[data-level="5"] .mosque-plant--3,
+.mosque-part-plants[data-level="6"] .mosque-plant--3,
+.mosque-part-plants[data-level="7"] .mosque-plant--3,
+.mosque-part-plants[data-level="8"] .mosque-plant--3,
+.mosque-part-plants[data-level="9"] .mosque-plant--3,
+.mosque-part-plants[data-level="10"] .mosque-plant--3 { height: 65%; opacity: .9; }
+.mosque-part-plants[data-level="8"] .mosque-plant,
+.mosque-part-plants[data-level="9"] .mosque-plant,
+.mosque-part-plants[data-level="10"] .mosque-plant { height: 88%; opacity: 1; }
+
+/* Plant visibility all levels */
+.mosque-part-plants[data-level="1"] .mosque-plant { height: 54%; opacity: 0.78; }
+.mosque-part-plants[data-level="2"] .mosque-plant { height: 58%; opacity: 0.80; }
+.mosque-part-plants[data-level="3"] .mosque-plant { height: 62%; opacity: 0.82; }
+.mosque-part-plants[data-level="4"] .mosque-plant { height: 66%; opacity: 0.85; }
+.mosque-part-plants[data-level="5"] .mosque-plant { height: 70%; opacity: 0.88; }
+.mosque-part-plants[data-level="6"] .mosque-plant { height: 74%; opacity: 0.90; }
+.mosque-part-plants[data-level="7"] .mosque-plant { height: 78%; opacity: 0.93; }
+.mosque-part-plants[data-level="8"] .mosque-plant { height: 82%; opacity: 0.95; }
+.mosque-part-plants[data-level="9"] .mosque-plant { height: 86%; opacity: 0.97; }
+.mosque-part-plants[data-level="10"] .mosque-plant { height: 88%; opacity: 1.00; }
+
+.mosque-part-carpet[data-level="2"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="3"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="4"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="5"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="6"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="7"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="8"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="9"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="10"] .mosque-carpet-border {
+  opacity: 1;
+  border-color: #4ade80;
+}
+
+.mosque-part-carpet[data-level="2"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="3"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="4"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="5"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="6"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="7"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="8"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="9"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="10"] .mosque-carpet-pattern { opacity: .75; }
+.mosque-part-carpet[data-level="3"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="4"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="5"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="6"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="7"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="8"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="9"] .mosque-carpet-qibla,
+.mosque-part-carpet[data-level="10"] .mosque-carpet-qibla { opacity: 1; }
+
+.mosque-part-windows[data-level="3"] .mosque-window-lattice,
+.mosque-part-windows[data-level="4"] .mosque-window-lattice,
+.mosque-part-windows[data-level="5"] .mosque-window-lattice,
+.mosque-part-windows[data-level="6"] .mosque-window-lattice,
+.mosque-part-windows[data-level="7"] .mosque-window-lattice,
+.mosque-part-windows[data-level="8"] .mosque-window-lattice,
+.mosque-part-windows[data-level="9"] .mosque-window-lattice,
+.mosque-part-windows[data-level="10"] .mosque-window-lattice { opacity: .7; }
+.mosque-part-windows[data-level="4"] .mosque-window-arch,
+.mosque-part-windows[data-level="5"] .mosque-window-arch,
+.mosque-part-windows[data-level="6"] .mosque-window-arch,
+.mosque-part-windows[data-level="7"] .mosque-window-arch,
+.mosque-part-windows[data-level="8"] .mosque-window-arch,
+.mosque-part-windows[data-level="9"] .mosque-window-arch,
+.mosque-part-windows[data-level="10"] .mosque-window-arch { border-color: #fbbf24; }
+
+.mosque-part-mihrab[data-level="2"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="5"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="6"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="7"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="8"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="9"] .mosque-mihrab-frame,
+.mosque-part-mihrab[data-level="10"] .mosque-mihrab-frame { opacity: 1; border-color: rgba(20,184,166,.5); }
+.mosque-part-mihrab[data-level="3"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="5"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="6"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="7"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="8"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="9"] .mosque-mihrab-ornament,
+.mosque-part-mihrab[data-level="10"] .mosque-mihrab-ornament { opacity: 1; }
+.mosque-part-mihrab[data-level="4"] .mosque-mihrab-lamp,
+.mosque-part-mihrab[data-level="5"] .mosque-mihrab-lamp,
+.mosque-part-mihrab[data-level="6"] .mosque-mihrab-lamp,
+.mosque-part-mihrab[data-level="7"] .mosque-mihrab-lamp,
+.mosque-part-mihrab[data-level="8"] .mosque-mihrab-lamp,
+.mosque-part-mihrab[data-level="9"] .mosque-mihrab-lamp,
+.mosque-part-mihrab[data-level="10"] .mosque-mihrab-lamp { opacity: 1; }

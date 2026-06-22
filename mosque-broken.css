@@ -1,0 +1,370 @@
+/* ===== My Mosque — broken / damaged default look (not flat grey) ===== */
+
+#mosqueHomeScreen:has(.mosque-room--broken),
+#mosqueHomeScreen:has(.mosque-room[data-walls="0"]) {
+  background: linear-gradient(180deg, #1a0f0a 0%, #2c1810 45%, #1f1108 100%);
+}
+
+.mosque-room--broken {
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, .55);
+}
+
+.mosque-room--broken::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 22%;
+  height: 28%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .45;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(254, 249, 195, .35) 0, transparent 35%),
+    linear-gradient(135deg, transparent 46%, rgba(254, 249, 195, .25) 46.5%, transparent 47%),
+    linear-gradient(45deg, transparent 48%, rgba(254, 249, 195, .2) 48.4%, transparent 49%),
+    linear-gradient(90deg, transparent 49%, rgba(254, 249, 195, .15) 49.3%, transparent 50%),
+    linear-gradient(0deg, transparent 52%, rgba(254, 249, 195, .12) 52.3%, transparent 53%);
+}
+
+.mosque-room--broken::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 45%, transparent 35%, rgba(0, 0, 0, .35) 100%),
+    radial-gradient(ellipse 40% 25% at 18% 12%, rgba(120, 53, 15, .25) 0, transparent 70%),
+    radial-gradient(ellipse 35% 20% at 82% 18%, rgba(153, 27, 27, .15) 0, transparent 65%);
+  z-index: 4;
+}
+
+/* —— Ceiling: water stains + missing plaster —— */
+.mosque-room--broken .mosque-part-ceiling::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 60%, rgba(120, 53, 15, .35) 0, transparent 65%),
+    radial-gradient(circle at 72% 30%, rgba(68, 36, 12, .4) 0, transparent 28%);
+  opacity: .85;
+}
+
+/* —— Walls: peeling plaster + exposed brick (level 0 only) —— */
+.mosque-part-wall[data-level="0"] {
+  background:
+    radial-gradient(ellipse 22% 16% at 14% 42%, #9a3412 0, #7c2d12 35%, transparent 68%),
+    radial-gradient(ellipse 18% 14% at 82% 38%, #92400e 0, #b45309 28%, transparent 62%),
+    radial-gradient(ellipse 20% 14% at 28% 18%, #fef9c3 0, rgba(254, 249, 195, .4) 40%, transparent 70%),
+    radial-gradient(ellipse 28% 20% at 48% 68%, rgba(120, 53, 15, .45) 0, transparent 70%),
+    repeating-linear-gradient(88deg, transparent 0 36px, rgba(120, 53, 15, .3) 36px 38px),
+    linear-gradient(178deg, #fef9c3 0%, #fde68a 10%, #fcd34d 18%, #e7e5e4 32%, #d6d3d1 48%, #ca8a04 58%, #92400e 72%, #7c2d12 100%);
+}
+
+.mosque-part-peeling {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+  background:
+    radial-gradient(ellipse 14% 10% at 24% 28%, rgba(254, 249, 195, .9) 0, transparent 70%),
+    radial-gradient(ellipse 12% 8% at 70% 32%, rgba(253, 230, 138, .75) 0, transparent 68%),
+    linear-gradient(142deg, transparent 44%, rgba(0, 0, 0, .12) 44.3%, transparent 44.6%),
+    linear-gradient(38deg, transparent 62%, rgba(0, 0, 0, .1) 62.4%, transparent 62.8%);
+}
+
+.mosque-room[data-walls="0"] .mosque-part-peeling {
+  opacity: 1;
+}
+
+.mosque-part-cracks {
+  background:
+    linear-gradient(125deg, transparent 41%, rgba(28, 25, 23, .65) 41.4%, rgba(69, 26, 3, .35) 41.8%, transparent 42.2%),
+    linear-gradient(52deg, transparent 57%, rgba(28, 25, 23, .55) 57.4%, transparent 57.8%),
+    linear-gradient(168deg, transparent 33%, rgba(28, 25, 23, .45) 33.4%, transparent 33.8%),
+    linear-gradient(15deg, transparent 72%, rgba(28, 25, 23, .35) 72.3%, transparent 72.6%),
+    radial-gradient(circle at 68% 48%, rgba(0, 0, 0, .25) 0, transparent 9%),
+    radial-gradient(circle at 22% 58%, rgba(0, 0, 0, .2) 0, transparent 7%);
+  opacity: 1;
+}
+
+.mosque-part-dust {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 85%, rgba(68, 36, 12, .5) 0%, transparent 68%),
+    radial-gradient(circle at 15% 55%, rgba(87, 83, 78, .2) 0, transparent 22%),
+    radial-gradient(circle at 88% 62%, rgba(120, 53, 15, .15) 0, transparent 20%);
+  opacity: .92;
+}
+
+/* —— Damaged dome (walls level 0 only) —— */
+.mosque-room[data-walls="0"] .mosque-dome {
+  background:
+    linear-gradient(145deg, transparent 46%, rgba(28, 25, 23, .7) 46.5%, transparent 47%),
+    radial-gradient(circle at 62% 35%, rgba(0, 0, 0, .45) 0, transparent 18%),
+    radial-gradient(circle at 38% 22%, rgba(254, 249, 195, .35) 0, transparent 22%),
+    linear-gradient(180deg, #fde68a 0%, #ca8a04 18%, #92400e 45%, #451a03 75%, #1c1917 100%);
+  box-shadow: inset 0 -24px 50px rgba(0, 0, 0, .5);
+}
+
+.mosque-room[data-walls="0"] .mosque-dome-ring {
+  border-color: rgba(120, 53, 15, .35);
+  opacity: .4;
+}
+
+/* —— Chipped columns (walls level 0 only) —— */
+.mosque-room[data-walls="0"] .mosque-column {
+  background:
+    linear-gradient(90deg, #fde68a 0%, #ca8a04 25%, #92400e 55%, #78350f 100%);
+  opacity: .9;
+  box-shadow: inset -6px 0 12px rgba(0, 0, 0, .35);
+}
+
+.mosque-room[data-walls="0"] .mosque-column--left {
+  transform: rotate(-1.5deg);
+  transform-origin: bottom center;
+}
+
+.mosque-room[data-walls="0"] .mosque-column--right {
+  transform: rotate(1.2deg);
+  transform-origin: bottom center;
+}
+
+.mosque-room[data-walls="0"] .mosque-column::before {
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 80%);
+}
+
+/* —— Boarded / shattered windows (level 0 only) —— */
+.mosque-part-windows[data-level="0"] .mosque-window--left {
+  transform: rotate(-2deg);
+}
+
+.mosque-part-windows[data-level="0"] .mosque-window--right {
+  transform: rotate(1.5deg);
+}
+
+.mosque-part-windows[data-level="0"] .mosque-window-arch {
+  border-color: #78350f;
+  background: linear-gradient(180deg, #92400e, #451a03);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, .55);
+}
+
+.mosque-part-windows[data-level="0"] .mosque-window-pane {
+  background:
+    repeating-linear-gradient(128deg, #92400e 0 10px, #451a03 10px 12px, #1c1917 12px 24px),
+    repeating-linear-gradient(52deg, #78350f 0 8px, #b45309 8px 10px, transparent 10px 20px),
+    radial-gradient(circle at 55% 45%, rgba(0, 0, 0, .85) 0, #0c0a09 100%);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, .7);
+}
+
+.mosque-part-windows[data-level="0"] .mosque-window-pane::after {
+  content: '';
+  position: absolute;
+  inset: 15% 20%;
+  border: 2px dashed rgba(254, 202, 202, .35);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.mosque-part-windows[data-level="0"] .mosque-window-lattice {
+  opacity: 0;
+}
+
+/* —— Crumbled mihrab (level 0 only) —— */
+.mosque-part-mihrab[data-level="0"] .mosque-mihrab-arch {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(254, 249, 195, .5) 0, transparent 28%),
+    linear-gradient(175deg, #fef9c3 0%, #fde68a 20%, #ca8a04 45%, #92400e 70%, #292524 100%);
+  box-shadow: inset 0 14px 28px rgba(0, 0, 0, .55);
+  clip-path: polygon(0 8%, 100% 5%, 98% 100%, 55% 92%, 45% 100%, 2% 100%);
+}
+
+.mosque-part-mihrab[data-level="0"] .mosque-mihrab-frame {
+  opacity: .6;
+  border-color: rgba(120, 53, 15, .5);
+  border-style: dashed;
+}
+
+.mosque-part-mihrab[data-level="0"] .mosque-mihrab-inner {
+  background: radial-gradient(ellipse 80% 90% at 50% 80%, #1c1917 0, #0c0a09 100%);
+  box-shadow: inset 0 8px 20px rgba(0, 0, 0, .8);
+}
+
+.mosque-part-mihrab[data-level="0"]::after {
+  content: '';
+  position: absolute;
+  bottom: -4%;
+  left: 10%;
+  right: 10%;
+  height: 12%;
+  background:
+    radial-gradient(circle at 20% 50%, #ca8a04 0, transparent 18%),
+    radial-gradient(circle at 50% 60%, #92400e 0, transparent 22%),
+    radial-gradient(circle at 78% 45%, #fde68a 0, transparent 16%);
+  opacity: .9;
+}
+
+/* —— Dead / broken lanterns —— */
+.mosque-part-lights[data-level="0"] .mosque-lantern-chain {
+  background: linear-gradient(180deg, #57534e, #292524);
+  opacity: .5;
+}
+
+.mosque-part-lights[data-level="0"] .mosque-lantern-body {
+  background: linear-gradient(180deg, #44403c 0%, #1c1917 100%);
+  opacity: .55;
+  box-shadow: none;
+}
+
+.mosque-part-lights[data-level="0"] .mosque-lantern--1 .mosque-lantern-body {
+  transform: rotate(-12deg);
+}
+
+.mosque-part-lights[data-level="0"] .mosque-lantern--2 .mosque-lantern-body {
+  transform: scale(.85);
+  opacity: .35;
+}
+
+.mosque-part-lights[data-level="0"] .mosque-lantern--3 .mosque-lantern-body {
+  transform: rotate(8deg);
+  background: linear-gradient(180deg, #57534e, #292524);
+}
+
+.mosque-part-lights[data-level="0"] .mosque-lantern--2 .mosque-lantern-chain {
+  height: 18%;
+  opacity: .35;
+}
+
+/* —— Torn carpet (level 0 only) —— */
+.mosque-part-carpet[data-level="0"] {
+  background:
+    radial-gradient(circle at 38% 48%, transparent 6%, rgba(0, 0, 0, .5) 7%, transparent 10%),
+    radial-gradient(circle at 62% 35%, transparent 4%, rgba(0, 0, 0, .45) 5%, transparent 8%),
+    radial-gradient(circle at 50% 70%, transparent 8%, rgba(0, 0, 0, .35) 9%, transparent 12%),
+    repeating-linear-gradient(90deg, #7f1d1d 0 5px, #450a0a 5px 10px, #991b1b 10px 18px, #450a0a 18px 22px);
+  opacity: .92;
+  border: 2px dashed rgba(254, 202, 202, .35);
+  clip-path: polygon(2% 8%, 98% 4%, 96% 92%, 88% 98%, 12% 96%, 4% 88%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}
+
+.mosque-part-carpet[data-level="0"] .mosque-carpet-border,
+.mosque-part-carpet[data-level="0"] .mosque-carpet-pattern,
+.mosque-part-carpet[data-level="0"] .mosque-carpet-qibla {
+  opacity: 0;
+}
+
+/* —— Broken floor tiles —— */
+.mosque-room--broken .mosque-floor-tiles,
+.mosque-room[data-carpet="0"] .mosque-floor-tiles {
+  background:
+    linear-gradient(125deg, transparent 48%, rgba(28, 25, 23, .4) 48.2%, transparent 48.5%),
+    linear-gradient(35deg, transparent 68%, rgba(28, 25, 23, .35) 68.2%, transparent 68.5%),
+    repeating-linear-gradient(90deg, rgba(120, 53, 15, .12) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(0deg, rgba(120, 53, 15, .1) 0 1px, transparent 1px 30px),
+    linear-gradient(180deg, #d6d3d1 0%, #ca8a04 15%, #92400e 40%, #78350f 100%);
+}
+
+/* —— Floor rubble —— */
+.mosque-part-rubble {
+  position: absolute;
+  bottom: 28%;
+  width: 14%;
+  height: 8%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.mosque-rubble--left { left: 4%; }
+.mosque-rubble--right { right: 4%; }
+
+.mosque-part-rubble::before,
+.mosque-part-rubble::after {
+  content: '';
+  position: absolute;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #fde68a, #92400e);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, .35);
+}
+
+.mosque-part-rubble::before {
+  width: 18px;
+  height: 12px;
+  bottom: 0;
+  left: 20%;
+  transform: rotate(-15deg);
+}
+
+.mosque-part-rubble::after {
+  width: 14px;
+  height: 10px;
+  bottom: 4px;
+  right: 15%;
+  transform: rotate(20deg);
+  background: linear-gradient(145deg, #ca8a04, #451a03);
+}
+
+.mosque-room--broken .mosque-part-rubble,
+.mosque-room[data-carpet="0"] .mosque-part-rubble {
+  opacity: 1;
+}
+
+/* —— Dead plants: cracked pots + wilted leaves —— */
+.mosque-part-plants[data-level="0"] .mosque-plant {
+  opacity: 1;
+  height: 38%;
+}
+
+.mosque-part-plants[data-level="0"] .mosque-plant::before {
+  width: 14px;
+  height: 22px;
+  background: linear-gradient(180deg, #fde68a 0%, #92400e 55%, #451a03 100%);
+  border-radius: 3px 3px 6px 6px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25);
+}
+
+.mosque-part-plants[data-level="0"] .mosque-plant::after {
+  width: 28px;
+  height: 22px;
+  bottom: 18px;
+  background: #a16207;
+  box-shadow: -12px 6px 0 -6px #854d0e, 12px 4px 0 -6px #713f12, 0 -2px 0 0 #451a03;
+  border-radius: 50% 50% 35% 35%;
+  opacity: .75;
+}
+
+.mosque-part-plants[data-level="0"] .mosque-plant--3 {
+  opacity: .6;
+  height: 32%;
+}
+
+.mosque-part-plants[data-level="0"] .mosque-plant--2::after {
+  transform: translateX(-50%) rotate(-18deg);
+  opacity: .55;
+}
+
+.mosque-part-plants[data-level="0"] .mosque-plant--3::after {
+  width: 22px;
+  height: 16px;
+  opacity: .45;
+}
+
+.mosque-part-plants[data-level="0"] .mosque-fountain {
+  display: none;
+}
+
+.mosque-part-plants[data-level="0"]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+  height: 18%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 8% 40% at 12% 80%, rgba(120, 53, 15, .5) 0, transparent 100%),
+    radial-gradient(ellipse 6% 35% at 88% 75%, rgba(68, 36, 12, .45) 0, transparent 100%);
+  opacity: .7;
+}

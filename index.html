@@ -7,8 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=80">
+  <link rel="stylesheet" href="style.css?v=84">
   <link rel="stylesheet" href="scenery-places.css?v=52">
+  <link rel="stylesheet" href="mosque-home.css?v=5">
+  <link rel="stylesheet" href="mosque-themes.css?v=2">
+  <link rel="stylesheet" href="mosque-broken.css?v=2">
 </head>
 <body class="opening-active">
 
@@ -57,10 +60,6 @@
       <button class="badges-btn" id="badgesBtn" type="button" data-i18n-title="badges.open" title="Your badges" aria-label="Your badges"></button>
       <button class="language-badge" id="languageBadge" type="button" aria-label="Language" title="Language">🇬🇧</button>
     </div>
-    <div class="top-bar-actions top-bar-actions--left">
-      <button class="settings-btn" id="settingsBtn" type="button" aria-label="Open settings" title="Settings"></button>
-      <button class="rewards-btn" id="rewardsBtn" type="button" data-i18n-title="rewards.open" title="Rewards shop" aria-label="Rewards shop"></button>
-    </div>
     <div class="top-bar-stats">
     <div class="stat stat-pill streak-stat" title="Day streak">
       <span class="stat-graphic stat-graphic--fire" aria-hidden="true">
@@ -80,24 +79,6 @@
       </span>
       <span class="stat-value" id="streakCount">0</span>
     </div>
-    <div class="stat stat-pill xp-stat" title="Total XP">
-      <span class="stat-graphic stat-graphic--star" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 2l4.2 9.5 10.3 1.1-7.7 6.8 2.3 10.1L16 24.5 6.9 29.5l2.3-10.1-7.7-6.8 10.3-1.1L16 2z" fill="url(#starMain)" stroke="#e6a800" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M16 7l2.8 6.4 7 0.8-5.2 4.6 1.5 6.8L16 21l-6.1 4.6 1.5-6.8-5.2-4.6 7-0.8L16 7z" fill="url(#starShine)" opacity=".85"/>
-          <circle cx="12" cy="11" r="2" fill="#fff" opacity=".45"/>
-          <defs>
-            <linearGradient id="starMain" x1="8" y1="2" x2="24" y2="30" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#ffe566"/><stop offset=".45" stop-color="#ffc800"/><stop offset="1" stop-color="#f5a300"/>
-            </linearGradient>
-            <linearGradient id="starShine" x1="16" y1="7" x2="16" y2="21" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#fff9c4"/><stop offset="1" stop-color="#ffd54f"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </span>
-      <span class="stat-value" id="xpCount">0</span>
-    </div>
     <div class="stat stat-pill hearts-stat" title="Hearts remaining">
       <span class="stat-graphic stat-graphic--heart" aria-hidden="true">
         <svg viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -116,6 +97,29 @@
       </span>
       <span class="stat-value" id="heartsCount">5</span>
     </div>
+    <div class="stat stat-pill stars-stat" title="Stars — spend in My Mosque">
+      <span class="stat-graphic stat-graphic--star" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2l4.2 9.5 10.3 1.1-7.7 6.8 2.3 10.1L16 24.5 6.9 29.5l2.3-10.1-7.7-6.8 10.3-1.1L16 2z" fill="url(#starMain)" stroke="#e6a800" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M16 7l2.8 6.4 7 0.8-5.2 4.6 1.5 6.8L16 21l-6.1 4.6 1.5-6.8-5.2-4.6 7-0.8L16 7z" fill="url(#starShine)" opacity=".85"/>
+          <circle cx="12" cy="11" r="2" fill="#fff" opacity=".45"/>
+          <defs>
+            <linearGradient id="starMain" x1="8" y1="2" x2="24" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffe566"/><stop offset=".45" stop-color="#ffc800"/><stop offset="1" stop-color="#f5a300"/>
+            </linearGradient>
+            <linearGradient id="starShine" x1="16" y1="7" x2="16" y2="21" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff9c4"/><stop offset="1" stop-color="#ffd54f"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="stat-value" id="starsCount">0</span>
+    </div>
+    </div>
+    <div class="top-bar-actions top-bar-actions--left">
+      <button class="mosque-home-btn" id="mosqueHomeBtn" type="button" data-i18n-title="mosque.open" title="My Mosque" aria-label="My Mosque"></button>
+      <button class="settings-btn" id="settingsBtn" type="button" aria-label="Open settings" title="Settings"></button>
+      <button class="rewards-btn" id="rewardsBtn" type="button" data-i18n-title="rewards.open" title="Rewards shop" aria-label="Rewards shop"></button>
     </div>
   </header>
 
@@ -223,6 +227,125 @@
       </div>
     </div>
   </main>
+
+  <!-- MY MOSQUE: full-screen interior -->
+  <main class="screen" id="mosqueHomeScreen">
+    <div class="mosque-scene">
+    <div class="mosque-room mosque-room--broken" id="mosqueRoom" data-beauty="0">
+      <div class="mosque-part-wall" data-mosque-part="walls" data-level="0"></div>
+      <div class="mosque-part-ceiling" aria-hidden="true">
+        <div class="mosque-dome"></div>
+        <div class="mosque-dome-ring mosque-dome-ring--1"></div>
+        <div class="mosque-dome-ring mosque-dome-ring--2"></div>
+        <div class="mosque-dome-star"></div>
+      </div>
+      <div class="mosque-part-columns" aria-hidden="true">
+        <div class="mosque-column mosque-column--left"></div>
+        <div class="mosque-column mosque-column--right"></div>
+      </div>
+      <div class="mosque-part-calligraphy" aria-hidden="true"></div>
+      <div class="mosque-part-peeling" aria-hidden="true"></div>
+      <div class="mosque-part-cracks" aria-hidden="true"></div>
+      <div class="mosque-part-dust" aria-hidden="true"></div>
+      <div class="mosque-part-rubble mosque-rubble--left" aria-hidden="true"></div>
+      <div class="mosque-part-rubble mosque-rubble--right" aria-hidden="true"></div>
+      <div class="mosque-part-windows" data-mosque-part="windows" data-level="0">
+        <div class="mosque-window mosque-window--left">
+          <div class="mosque-window-arch"></div>
+          <div class="mosque-window-pane"></div>
+          <div class="mosque-window-lattice"></div>
+        </div>
+        <div class="mosque-window mosque-window--right">
+          <div class="mosque-window-arch"></div>
+          <div class="mosque-window-pane"></div>
+          <div class="mosque-window-lattice"></div>
+        </div>
+      </div>
+      <div class="mosque-part-mihrab" data-mosque-part="mihrab" data-level="0">
+        <div class="mosque-mihrab-frame"></div>
+        <div class="mosque-mihrab-arch"></div>
+        <div class="mosque-mihrab-inner"></div>
+        <div class="mosque-mihrab-ornament mosque-mihrab-ornament--1"></div>
+        <div class="mosque-mihrab-ornament mosque-mihrab-ornament--2"></div>
+        <div class="mosque-mihrab-lamp"></div>
+      </div>
+      <div class="mosque-part-lights" data-mosque-part="lights" data-level="0">
+        <div class="mosque-lantern mosque-lantern--1"><span class="mosque-lantern-chain"></span><span class="mosque-lantern-body"></span></div>
+        <div class="mosque-lantern mosque-lantern--2"><span class="mosque-lantern-chain"></span><span class="mosque-lantern-body"></span></div>
+        <div class="mosque-lantern mosque-lantern--3"><span class="mosque-lantern-chain"></span><span class="mosque-lantern-body"></span></div>
+        <div class="mosque-chandelier" aria-hidden="true"></div>
+      </div>
+      <div class="mosque-room-glow" aria-hidden="true"></div>
+      <div class="mosque-part-floor" aria-hidden="true">
+        <div class="mosque-floor-tiles"></div>
+      </div>
+      <div class="mosque-part-carpet" data-mosque-part="carpet" data-level="0">
+        <div class="mosque-carpet-border"></div>
+        <div class="mosque-carpet-pattern"></div>
+        <div class="mosque-carpet-qibla"></div>
+      </div>
+      <div class="mosque-part-plants" data-mosque-part="plants" data-level="0">
+        <div class="mosque-plant mosque-plant--1"></div>
+        <div class="mosque-plant mosque-plant--2"></div>
+        <div class="mosque-plant mosque-plant--3"></div>
+        <div class="mosque-fountain" aria-hidden="true"></div>
+      </div>
+
+      <button type="button" class="mosque-hotspot mosque-hotspot--walls" data-mosque-hotspot="walls" aria-label="Fix walls">
+        <span class="mosque-hotspot__pin" aria-hidden="true"></span>
+        <span class="mosque-hotspot__label" data-i18n="mosque.item.walls">Walls</span>
+      </button>
+      <button type="button" class="mosque-hotspot mosque-hotspot--windows" data-mosque-hotspot="windows" aria-label="Fix windows">
+        <span class="mosque-hotspot__pin" aria-hidden="true"></span>
+        <span class="mosque-hotspot__label" data-i18n="mosque.item.windows">Windows</span>
+      </button>
+      <button type="button" class="mosque-hotspot mosque-hotspot--lights" data-mosque-hotspot="lights" aria-label="Fix lanterns">
+        <span class="mosque-hotspot__pin" aria-hidden="true"></span>
+        <span class="mosque-hotspot__label" data-i18n="mosque.item.lights">Lanterns</span>
+      </button>
+      <button type="button" class="mosque-hotspot mosque-hotspot--mihrab" data-mosque-hotspot="mihrab" aria-label="Fix mihrab">
+        <span class="mosque-hotspot__pin" aria-hidden="true"></span>
+        <span class="mosque-hotspot__label" data-i18n="mosque.item.mihrab">Mihrab</span>
+      </button>
+      <button type="button" class="mosque-hotspot mosque-hotspot--carpet" data-mosque-hotspot="carpet" aria-label="Fix carpet">
+        <span class="mosque-hotspot__pin" aria-hidden="true"></span>
+        <span class="mosque-hotspot__label" data-i18n="mosque.item.carpet">Carpet</span>
+      </button>
+      <button type="button" class="mosque-hotspot mosque-hotspot--plants" data-mosque-hotspot="plants" aria-label="Fix plants">
+        <span class="mosque-hotspot__pin" aria-hidden="true"></span>
+        <span class="mosque-hotspot__label" data-i18n="mosque.item.plants">Plants</span>
+      </button>
+
+      <div class="mosque-mascot-stage" id="mosqueMascotWrap" role="button" tabindex="0" aria-label="Tap your friend">
+        <div class="mascot mascot--large mascot--idle" id="mosqueMascot" aria-hidden="true"></div>
+        <div class="mosque-speech" id="mosqueSpeech"></div>
+      </div>
+
+      <div class="mosque-scene-hud">
+        <div class="mosque-beauty-bar">
+          <div class="mosque-beauty-bar__track" aria-hidden="true">
+            <div class="mosque-beauty-bar__fill" id="mosqueBeautyFill"></div>
+          </div>
+          <span class="mosque-beauty-bar__label" id="mosqueBeautyScore">0/60</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <!-- Mosque item picker -->
+  <div class="modal mosque-picker-modal" id="mosquePickerModal" hidden>
+    <div class="modal-card mosque-picker-card">
+      <div class="settings-modal-header">
+        <h2 id="mosquePickerTitle">Choose a style</h2>
+        <button class="back-btn" id="mosquePickerClose" type="button" aria-label="Close"></button>
+      </div>
+      <p class="mosque-picker-hint" id="mosquePickerHint" data-i18n="mosque.pickerHint">Pick any style you like — no need to buy them in order!</p>
+      <div class="mosque-picker-scroll">
+      <div class="mosque-picker-grid" id="mosquePickerGrid"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- SETTINGS MODAL -->
   <div class="modal settings-modal" id="settingsModal" hidden>
@@ -333,34 +456,44 @@
     </div>
   </div>
 
-  <script src="progress-store.js?v=65"></script>
+  <!-- Bottom navigation -->
+  <nav class="app-bottom-nav" id="appBottomNav" hidden aria-label="Main navigation">
+    <button type="button" class="app-bottom-nav__btn app-bottom-nav__btn--active" id="navPathBtn" data-nav="path">
+      <span data-i18n="nav.learn">Learn</span>
+    </button>
+    <button type="button" class="app-bottom-nav__btn" id="navMosqueBtn" data-nav="mosque">
+      <span data-i18n="nav.mosque">My Mosque</span>
+    </button>
+  </nav>
+
+  <script src="progress-store.js?v=66"></script>
   <script src="profiles.js?v=65"></script>
   <script src="names99.js?v=32"></script>
   <script src="alphabet.js?v=1"></script>
-  <script src="icons.js?v=67"></script>
-  <script src="name-story-scenarios.js?v=3"></script>
-  <script src="name-stories.js?v=65"></script>
+  <script src="icons.js?v=68"></script>
+  <script src="name-story-scenarios.js?v=4"></script>
+  <script src="name-stories.js?v=66"></script>
   <script src="story-illustrations.js?v=32"></script>
   <script src="tile-images.js?v=70"></script>
   <script src="lesson-images.js?v=61"></script>
   <script src="arabic-speech.js?v=62"></script>
-  <script src="lesson-quizzes.js?v=64"></script>
+  <script src="lesson-quizzes.js?v=65"></script>
   <script src="story-locations.js?v=32"></script>
   <script src="story-characters.js?v=32"></script>
-  <script src="stories.js?v=70"></script>
+  <script src="stories.js?v=71"></script>
   <script src="prophet-stories.js?v=32"></script>
   <script src="salah-curriculum.js?v=1"></script>
   <script src="curriculum.js?v=76"></script>
   <script src="alphabet-curriculum.js?v=2"></script>
   <script src="alphabet-exercises.js?v=2"></script>
   <script src="cycle-review.js?v=58"></script>
-  <script src="i18n.js?v=48"></script>
+  <script src="i18n.js?v=49"></script>
   <script src="i18n-locales.js?v=70"></script>
   <script src="name-meanings-i18n.js?v=47"></script>
   <script src="i18n-prophet-stories.js?v=48"></script>
   <script src="i18n-stories-extended.js?v=49"></script>
   <script src="i18n-lessons.js?v=48"></script>
-  <script src="i18n-ui-extra.js?v=68"></script>
+  <script src="i18n-ui-extra.js?v=69"></script>
   <script src="i18n-places-extra.js?v=47"></script>
   <script src="i18n-extended-langs.js?v=47"></script>
   <script src="i18n-localize.js?v=63"></script>
@@ -369,8 +502,10 @@
   <script src="tile-games.js?v=61"></script>
   <script src="settings.js?v=65"></script>
   <script src="badges.js?v=64"></script>
-  <script src="rewards-shop.js?v=70"></script>
+  <script src="rewards-shop.js?v=73"></script>
+  <script src="mosque-styles-data.js?v=1"></script>
+  <script src="mosque-home.js?v=5"></script>
   <script src="story-player.js?v=65"></script>
-  <script src="script.js?v=79"></script>
+  <script src="script.js?v=82"></script>
 </body>
 </html>
